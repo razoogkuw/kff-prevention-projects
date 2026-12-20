@@ -21,7 +21,16 @@ button{font:inherit;cursor:pointer}
 img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img{transition:opacity .7s var(--ease)}
+img.ld{opacity:0}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation-name:vtOut}
+::view-transition-new(root){animation-name:vtIn}
+@keyframes vtOut{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}
+.reveal{opacity:0;transform:translateY(22px);filter:blur(4px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.reveal.in{filter:none}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
@@ -85,8 +94,12 @@ header nav a:hover{background:var(--soft)}
 .hero-art .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #D5DCE8;animation:spin 60s linear infinite}
 .hero-art .ring.b{inset:14%;border-style:solid;border-color:#EEF1F6}
 .hero-art img.c{position:absolute;inset:24%;width:52%;height:52%;object-fit:contain;filter:drop-shadow(0 18px 30px rgb(15 36 89 / .22))}
-.orb{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 10px 28px rgb(15 36 89 / .14);display:grid;place-items:center;font-weight:800;font-size:clamp(11px,1.4vw,14px);color:var(--navy);text-align:center;line-height:1.2;padding:6px;border:1px solid var(--line);transition:transform .4s var(--ease)}
-.orb:hover{transform:scale(1.08)}
+.orb{position:absolute;width:21%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 10px 28px rgb(15 36 89 / .14);display:grid;place-items:center;font-weight:800;font-size:clamp(11px,1.4vw,14px);color:var(--navy);text-align:center;line-height:1.2;padding:6px;border:1px solid var(--line);text-decoration:none;cursor:pointer;animation:float 6s var(--d,0s) ease-in-out infinite;transition:box-shadow .5s var(--ease),border-color .5s var(--ease),background .5s var(--ease),color .5s var(--ease)}
+.orb span{display:block;transition:transform .6s var(--ease)}
+.orb:hover,.orb:focus-visible,.orb.r:hover,.orb.r:focus-visible{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 18px 40px -10px rgb(15 36 89 / .55);animation-play-state:paused}
+.orb:hover span,.orb:focus-visible span{transform:scale(1.08)}
+.orb:active span{transform:scale(.96)}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
 .orb.r{color:var(--red)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:320px}}
@@ -99,14 +112,14 @@ header nav a:hover{background:var(--soft)}
       <p>أربعة مشاريع أساسية ومشاريع مساندة، لكل منها عرض تقديمي تفاعلي وتقرير مختصر، وكلها مترابطة في منظومة واحدة.</p>
       <div class="nums" id="nums"></div>
     </div>
-    <div class="hero-art reveal" aria-hidden="true">
-      <span class="ring"></span><span class="ring b"></span>
+    <nav class="hero-art reveal" aria-label="المشاريع الأساسية">
+      <span class="ring" aria-hidden="true"></span><span class="ring b" aria-hidden="true"></span>
       <img class="c" src="assets/ikhtabar-emblem.png" alt="">
-      <span class="orb" style="top:0;inset-inline-start:40%">الهوية<br>الرقمية</span>
-      <span class="orb r" style="top:40%;inset-inline-start:0">اختبر</span>
-      <span class="orb" style="bottom:0;inset-inline-start:40%">بلاغ</span>
-      <span class="orb r" style="top:40%;inset-inline-end:0">مصاعد<br>السكن</span>
-    </div>
+      <a class="orb" href="#identity" style="top:0;inset-inline-start:40%;--d:0s"><span>الهوية<br>الرقمية</span></a>
+      <a class="orb r" href="#ikhtabar" style="top:40%;inset-inline-start:0;--d:-1.5s"><span>اختبر</span></a>
+      <a class="orb" href="#balagh" style="bottom:0;inset-inline-start:40%;--d:-3s"><span>بلاغ</span></a>
+      <a class="orb r" href="#lift" style="top:40%;inset-inline-end:0;--d:-4.5s"><span>مصاعد<br>السكن</span></a>
+    </nav>
   </div>
 </section>
 
@@ -116,12 +129,12 @@ header nav a:hover{background:var(--soft)}
 .sec-h h2{font-size:clamp(28px,4vw,42px);font-weight:900;color:var(--navy)}
 .sec-h p{margin:6px 0 0;color:var(--mut)}
 .main-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.pcard{position:relative;display:flex;flex-direction:column;text-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;padding:0;color:inherit;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
-.pcard:hover{transform:translateY(-6px);box-shadow:0 26px 50px -18px rgb(15 36 89 / .32);border-color:transparent}
+.pcard{position:relative;display:flex;flex-direction:column;text-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;padding:0;color:inherit;text-decoration:none;transition:transform .7s var(--ease),box-shadow .7s var(--ease),border-color .5s var(--ease),opacity 1s var(--ease),filter 1s var(--ease)}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 30px 60px -24px rgb(15 36 89 / .35);border-color:transparent}
+.pcard:active,.scard:active{transform:translateY(-1px) scale(.992);transition-duration:.25s}
 .pcard .cover{aspect-ratio:16/9;overflow:hidden;background:var(--soft);position:relative}
-.pcard .cover img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.pcard:hover .cover img{transform:scale(1.05)}
-.pcard .num{position:absolute;top:14px;inset-inline-start:14px;background:var(--red);color:#fff;font-weight:900;border-radius:999px;min-width:38px;height:38px;display:grid;place-items:center;font-size:17px;box-shadow:0 6px 16px rgb(200 16 46 / .35)}
+.pcard .cover img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),opacity .7s var(--ease)}
+.pcard:hover .cover img{transform:scale(1.035)}
 .pcard .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pcard h3{font-size:26px;font-weight:900;color:var(--navy)}
 .pcard .tag{font-size:14px;font-weight:700;color:var(--red)}
@@ -131,8 +144,8 @@ header nav a:hover{background:var(--soft)}
 .pcard:hover .go i{transform:translateX(-6px)}
 @media(max-width:760px){.main-grid{grid-template-columns:1fr}}
 .side-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
-.scard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--soft);border:1px solid transparent;border-radius:18px;padding:0;overflow:hidden;color:inherit;transition:transform .4s var(--ease),background .3s,border-color .3s}
-.scard:hover{transform:translateY(-4px);background:#fff;border-color:var(--line)}
+.scard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--soft);border:1px solid transparent;border-radius:18px;padding:0;overflow:hidden;color:inherit;transition:transform .7s var(--ease),background .5s var(--ease),border-color .5s var(--ease),box-shadow .7s var(--ease),opacity 1s var(--ease),filter 1s var(--ease)}
+.scard:hover{transform:translateY(-3px);background:#fff;border-color:var(--line);box-shadow:0 20px 40px -24px rgb(15 36 89 / .3)}
 .scard .cover{aspect-ratio:16/9;overflow:hidden;background:#E9EDF3}
 .scard .cover img{width:100%;height:100%;object-fit:cover}
 .scard .cover.ph{display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:900;font-size:22px}
@@ -192,7 +205,7 @@ footer small{margin-inline-start:auto;font-size:14px}
 
 <style>
 .view{display:none}
-.view.on{display:block;animation:vin .6s var(--ease)}
+.view.on{display:block}
 @keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 #project .phero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 #project .phero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;padding-block:clamp(34px,6vw,70px)}
@@ -201,8 +214,9 @@ footer small{margin-inline-start:auto;font-size:14px}
 .phero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;margin:8px 0 12px}
 .phero p{color:#C9D4EA;font-size:18px;margin:0;max-width:560px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:17px;border:0;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:17px;border:0;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s var(--ease)}
 .btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97);transition-duration:.2s}
 .btn.p{background:var(--red);color:#fff;box-shadow:0 12px 26px -10px rgb(200 16 46 / .8)}
 .btn.g{background:#fff;color:var(--navy)}
 .btn.o{background:transparent;color:#fff;border:1px solid rgb(255 255 255 / .35)}
@@ -210,6 +224,12 @@ footer small{margin-inline-start:auto;font-size:14px}
 .pcover:hover{transform:scale(1.02) rotate(-.4deg)}
 .pcover img{width:100%;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:860px){#project .phero .wrap{grid-template-columns:1fr}}
+#project.on .phero .wrap>div>*,#project.on .pcover{animation:up .9s var(--ease) both}
+#project.on .phero .wrap>div>*:nth-child(2){animation-delay:.06s}
+#project.on .phero .wrap>div>*:nth-child(3){animation-delay:.12s}
+#project.on .phero .wrap>div>*:nth-child(4){animation-delay:.18s}
+#project.on .phero .wrap>div>*:nth-child(5){animation-delay:.24s}
+#project.on .pcover{animation-delay:.15s}
 .rep{padding:clamp(36px,6vw,70px) 0}
 .rep .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
 @media(max-width:900px){.rep .wrap{grid-template-columns:1fr}}
@@ -257,21 +277,24 @@ aside.card .lk a:hover{border-color:var(--red)}
 
 <style>
 #deck{position:fixed;inset:0;z-index:40;background:#0A1430;display:none;flex-direction:column;color:#fff}
-#deck.on{display:flex;animation:dIn .5s var(--ease)}
+#deck.on{display:flex;animation:dIn .6s var(--ease)}
+#deck.closing{animation:dOut .4s var(--ease) forwards}
+@keyframes dOut{to{opacity:0;transform:scale(.985)}}
 @keyframes dIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 .dbar{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:60px}
 .dbar .t{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dbar .cnt{direction:ltr;unicode-bidi:isolate;margin-right:auto;color:#AFBEDC;font-size:15px;font-variant-numeric:tabular-nums}
-.ib{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgb(255 255 255 / .18);background:rgb(255 255 255 / .06);color:#fff;font-weight:800;display:inline-grid;place-items:center;padding:0 12px}
+.ib{transition:background .4s var(--ease),transform .3s var(--ease);min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgb(255 255 255 / .18);background:rgb(255 255 255 / .06);color:#fff;font-weight:800;display:inline-grid;place-items:center;padding:0 12px}
 .ib:hover{background:rgb(255 255 255 / .14)}
 .stage{position:relative;flex:1;display:grid;place-items:center;padding:0 clamp(8px,5vw,80px);overflow:hidden;touch-action:pan-y}
 .frame{position:relative;width:min(100%,calc((100vh - 170px) * 16 / 9));aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgb(0 0 0 / .5)}
-.frame .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .55s var(--ease),transform .65s var(--ease)}
+.frame .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .8s var(--ease),transform .9s var(--ease)}
 .frame .sl.cur{opacity:1;transform:none}
-.frame .sl.fwd{transform:translateX(-4%) scale(1.02)}
-.frame .sl.bwd{transform:translateX(4%) scale(1.02)}
-.nav{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255 / .12);color:#fff;font-size:22px;font-weight:900;backdrop-filter:blur(6px)}
+.frame .sl.fwd{transform:translateX(-2.5%) scale(1.01)}
+.frame .sl.bwd{transform:translateX(2.5%) scale(1.01)}
+.nav{transition:background .4s var(--ease),transform .4s var(--ease),opacity .4s;display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255 / .12);color:#fff;font-size:22px;font-weight:900;backdrop-filter:blur(6px)}
 .nav:hover{background:var(--red)}
+.nav:active{transform:translateY(-50%) scale(.92)}
 .nav.prev{inset-inline-start:12px}.nav.next{inset-inline-end:12px}
 .prog{height:4px;background:rgb(255 255 255 / .1)}
 .prog i{display:block;height:100%;background:var(--red);transition:width .5s var(--ease)}
@@ -336,7 +359,7 @@ $("skip").addEventListener("click",endIntro);
 const mains=P.filter(p=>p.main), sides=P.filter(p=>!p.main);
 const slideCount=P.reduce((a,p)=>a+(p.deck?p.deck.n:0),0);
 $("nums").innerHTML=[[mains.length,"مشاريع أساسية","r"],[sides.length,"مشاريع مساندة",""],[slideCount,"شريحة عرض تفاعلية",""],[4,"مجموعات عمل",""]].map(([n,l,c])=>`<div><b class="${c}" data-n="${n}">0</b>${l}</div>`).join("");
-$("mainGrid").innerHTML=mains.map((p,i)=>`<a class="pcard reveal" href="#${p.id}" style="transition-delay:${i*90}ms"><div class="cover"><img src="${cover(p)}" alt="" loading="lazy"><span class="num">${i+1}</span></div><div class="body"><span class="tag">${esc(p.group)}</span><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><span class="go">${p.external?"افتح العرض":"ادخل المشروع"} <i>←</i></span></div></a>`).join("");
+$("mainGrid").innerHTML=mains.map((p,i)=>`<a class="pcard reveal" href="#${p.id}" style="transition-delay:${i*90}ms"><div class="cover"><img src="${cover(p)}" alt="" loading="lazy"></div><div class="body"><span class="tag">${esc(p.group)}</span><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><span class="go">${p.external?"افتح العرض":"ادخل المشروع"} <i>←</i></span></div></a>`).join("");
 $("sideGrid").innerHTML=sides.map((p,i)=>`<a class="scard reveal" href="#${p.id}" style="text-decoration:none;transition-delay:${i*60}ms"><div class="cover${cover(p)?"":" ph"}">${cover(p)?`<img src="${cover(p)}" alt="" loading="lazy">`:esc(p.name)}</div><div class="b"><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div></a>`).join("");
 
 /* counters + reveal */
@@ -344,6 +367,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   e.target.querySelectorAll("[data-n]").forEach(b=>{const n=+b.dataset.n;if(rm){b.textContent=n;return}let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.15});
 const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
 watch();
+function fadeImgs(root){root.querySelectorAll("img").forEach(im=>{if(im.complete)return;im.classList.add("ld");im.addEventListener("load",()=>im.classList.remove("ld"),{once:true});im.addEventListener("error",()=>im.classList.remove("ld"),{once:true})})}
+fadeImgs(document);
 addEventListener("scroll",()=>$("hdr").classList.toggle("sc",scrollY>10),{passive:true});
 
 /* map */
@@ -376,7 +401,7 @@ function renderProject(p){
   $("pTag").textContent=(p.main?"مشروع أساسي · ":"مشروع مساند · ")+p.group;
   $("pName").textContent=p.name; $("pShort").textContent=p.short;
   const c=cover(p);
-  $("pCover").style.display=c?"":"none"; if(c)$("pCoverImg").src=c;
+  $("pCover").style.display=c?"":"none"; if(c){const im=$("pCoverImg");im.classList.add("ld");im.onload=()=>im.classList.remove("ld");im.src=c;if(im.complete)im.classList.remove("ld")}
   let cta="";
   if(p.deck)cta+=`<button class="btn p" type="button" data-open>ابدأ العرض التفاعلي ▶</button>`;
   if(p.external)cta+=`<a class="btn p" href="${esc(p.external)}">افتح العرض التفاعلي ▶</a>`;
@@ -402,19 +427,28 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   const p=P.find(x=>x.id===h);
   if(document.getElementById("deck").classList.contains("on"))closeDeck();
-  if(p){$("home").style.display="none";document.querySelector("footer").style.display="";$("project").classList.add("on");renderProject(p);scrollTo({top:0,behavior:"instant"});}
+  if(p){$("home").style.display="none";$("project").classList.remove("on");void $("project").offsetWidth;$("project").classList.add("on");renderProject(p);scrollTo({top:0,behavior:"instant"});}
   else{$("project").classList.remove("on");$("home").style.display="";if(["main","side","links"].includes(h))setTimeout(()=>$(h).scrollIntoView({behavior:rm?"auto":"smooth"}),30);}
   watch();
 }
-addEventListener("hashchange",route);
-document.addEventListener("click",e=>{const g=e.target.closest("[data-go=home]");if(!g)return;const href=g.getAttribute("href")||"#";if(href==="#"){e.preventDefault();history.pushState(null,"",location.pathname);route();scrollTo({top:0,behavior:rm?"auto":"smooth"})}else if(g.classList.contains("back")){history.pushState(null,"",location.pathname);route()}});
-route();
+let lastView=null;
+function smoothRoute(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const v=P.some(x=>x.id===h)?"p:"+h:"home";
+  const swap=v!==lastView&&lastView!==null;lastView=v;
+  if(swap&&!rm&&document.startViewTransition&&!$("deck").classList.contains("on")){document.startViewTransition(()=>route())}else route();
+}
+addEventListener("hashchange",smoothRoute);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go=home]");if(!g)return;const href=g.getAttribute("href")||"#";if(href==="#"){e.preventDefault();const was=location.hash.length>1;history.pushState(null,"",location.pathname);if(was){smoothRoute();scrollTo({top:0,behavior:"instant"})}else scrollTo({top:0,behavior:rm?"auto":"smooth"})}else if(g.classList.contains("back")){history.pushState(null,"",location.pathname);smoothRoute();scrollTo({top:0,behavior:"instant"})}});
+smoothRoute();
 
 /* deck viewer */
 const deck=$("deck"),frame=$("frame"),strip=$("strip"),grid=$("grid");
 let D=null,idx=0,lastFocus=null;
 const src=(d,i)=>`decks/${d.id}/s/${pad(i+1)}.webp`, th=(d,i)=>`decks/${d.id}/s/t${pad(i+1)}.webp`;
+let closeT=null;
 function openDeck(p,i){
+  clearTimeout(closeT);deck.classList.remove("closing");
   D=p.deck;lastFocus=document.activeElement;
   $("dTitle").textContent=p.name;
   frame.innerHTML="";
@@ -424,7 +458,7 @@ function openDeck(p,i){
   deck.classList.add("on");document.body.style.overflow="hidden";
   idx=-1;go(i||0);$("dNext").focus();
 }
-function closeDeck(){deck.classList.remove("on");document.body.style.overflow="";frame.innerHTML="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(lastFocus)lastFocus.focus()}
+function closeDeck(){if(!deck.classList.contains("on"))return;frame.querySelectorAll("video").forEach(v=>v.pause());if(!rm){deck.classList.add("closing");closeT=setTimeout(()=>{deck.classList.remove("on","closing");frame.innerHTML=""},380)}else{deck.classList.remove("on");frame.innerHTML=""}document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(lastFocus)lastFocus.focus()}
 function make(i){
   const v=D.videos&&D.videos[i+1];
   let el;

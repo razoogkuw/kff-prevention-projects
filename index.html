@@ -379,7 +379,7 @@ function renderProject(p){
   $("pCover").style.display=c?"":"none"; if(c)$("pCoverImg").src=c;
   let cta="";
   if(p.deck)cta+=`<button class="btn p" type="button" data-open>ابدأ العرض التفاعلي ▶</button>`;
-  if(p.external)cta+=`<a class="btn p" href="${esc(p.external)}" target="_blank" rel="noopener">افتح العرض التفاعلي ↗</a>`;
+  if(p.external)cta+=`<a class="btn p" href="${esc(p.external)}">افتح العرض التفاعلي ▶</a>`;
   cta+=`<a class="btn o" href="#report">التقرير المختصر ↓</a>`;
   $("pCta").innerHTML=cta;
   const R=p.report;
@@ -390,11 +390,11 @@ function renderProject(p){
   const rel=LINKS.filter(l=>l[0]===p.id||l[1]===p.id).map(l=>{const o=l[0]===p.id?l[1]:l[0];return `<li>• <a href="#${o}">${esc(P.find(x=>x.id===o).name)}</a></li>`}).join("");
   $("pAside").innerHTML=`<h3>فريق العمل</h3><ul>${p.team.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`+
     (rel?`<h3>مرتبط بـ</h3><ul>${rel}</ul>`:"")+
-    (p.links&&p.links.length?`<h3>روابط</h3><div class="lk">${p.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span>↗</span></a>`).join("")}</div>`:"");
+    (p.links&&p.links.length?`<h3>روابط</h3><div class="lk">${p.links.map(([t,u])=>/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span>↗</span></a>`:`<a href="${esc(u)}">${esc(t)}<span>←</span></a>`).join("")}</div>`:"");
   $("copy").addEventListener("click",async()=>{const txt=[p.name,p.group,"",R.summary,"",...(R.kpis||[]).map(([n,l])=>`${n} ${l}`),"",...R.blocks.flatMap(([h,it])=>[h+":",...it.map(t=>"- "+t),""]),"الفريق: "+p.team.join("، ")].join("\n");try{await navigator.clipboard.writeText(txt);$("copy").textContent="تم النسخ ✓"}catch(e){$("copy").textContent="تعذّر النسخ"}});
 }
 $("pCta").addEventListener("click",e=>{if(e.target.closest("[data-open]"))openDeck(cur,0)});
-$("pCover").addEventListener("click",()=>{if(cur.deck)openDeck(cur,0);else if(cur.external)window.open(cur.external,"_blank","noopener")});
+$("pCover").addEventListener("click",()=>{if(cur.deck)openDeck(cur,0);else if(cur.external)location.href=cur.external});
 $("pCover").addEventListener("keydown",e=>{if(e.key==="Enter")$("pCover").click()});
 
 /* router */

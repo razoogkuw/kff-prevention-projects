@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام تتبع المصاعد</title>
+<meta name="claude:search" content="نموذج تفاعلي لنظام تتبع المصاعد بملصق QR مربوط بالرقم الآلي للعنوان. يجرّب المستخدم مسح الرمز من شاشة الراكب ويرى السجل أو تنبيه التلاعب، ويتابع التنبيهات والمصاعد من لوحة قطاع الوقاية، ويسجّل الصيانة من بوابة شركة الصيانة. تصميم أحمر وداكن بالعربية مع إطار جوال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#b3132a;--dark:#16181d;--bg:light-dark(#f4f3ef,#111216);--card:light-dark(#fff,#1b1d23);--soft:light-dark(#efeee9,#24262d);--line:light-dark(#e2e0da,#2e3038);--ink:light-dark(#16181d,#eceae5);--mute:light-dark(#5f636b,#a3a6ad);--ok:light-dark(#1f7a4a,#5fcf94);--okbg:light-dark(#e6f3ec,#173226);--warn:light-dark(#8a5a00,#f0c062);--warnbg:light-dark(#fdf1d8,#3a2e12);--bad:light-dark(#b3132a,#ff8a96);--badbg:light-dark(#fbe7e9,#3a1a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+.mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 16px;font-weight:500}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+.pri{background:var(--red);color:#fff;border-color:var(--red)}
+.blk{background:var(--dark);color:#fff;border-color:var(--dark)}
+select,input,textarea{min-height:44px;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}.warn{color:var(--warn);background:var(--warnbg)}.bad{color:var(--bad);background:var(--badbg)}
+.small{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:start;color:var(--mute);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--dark);color:#fff}
+.hin{max-width:1240px;margin:auto;padding:18px 16px 0}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand h1{font-size:clamp(26px,4vw,38px);font-weight:700}
+.brand p{margin:2px 0 0;color:#b9bcc3;font-size:14px}
+nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
+nav a{color:#c9ccd2;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;white-space:nowrap;min-height:44px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.reset{background:transparent;color:#c9ccd2;border-color:#3a3d45;font-size:14px}
+main{max-width:1240px;margin:auto;padding:24px 16px 48px}
+.note{font-size:13px;color:var(--mute);margin:0 0 16px}
+</style>
+<header>
+ <div class="hin">
+  <div class="brand">
+   <div><p>قوة الإطفاء العام · قطاع الوقاية</p><h1>نظام تتبع المصاعد</h1></div>
+   <button class="reset" id="reset">إعادة البيانات التجريبية</button>
+  </div>
+  <nav id="nav">
+   <a href="#scan">الراكب يمسح الرمز</a>
+   <a href="#sector">لوحة قطاع الوقاية</a>
+   <a href="#company">بوابة شركة الصيانة</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<p class="note">نموذج تجريبي — كل المصاعد والعناوين والبلاغات أمثلة. التغييرات تنحفظ في متصفحك فقط.</p>
+
+<style>
+.scan{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}
+@media(max-width:880px){.scan{grid-template-columns:minmax(0,1fr)}}
+.ctl h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.ctl>p{color:var(--mute);margin:0 0 18px}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.opt input{width:20px;min-height:20px;margin-top:3px;accent-color:var(--red)}
+.opt b{display:block}.opt span{font-size:14px;color:var(--mute)}
+.opt:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.steps{display:grid;gap:8px;margin-top:18px}
+.step{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--dark);color:#fff;flex:none}
+.step.y i{background:var(--ok)}.step.n i{background:var(--red)}
+.phone{border:10px solid var(--dark);border-radius:38px;background:var(--bg);height:760px;overflow-y:auto;position:sticky;top:12px}
+@media(max-width:880px){.phone{height:auto;max-height:none;position:static}}
+.ph{padding:18px 16px;color:#fff;background:var(--red)}.ph.dk{background:var(--dark)}
+.ph small{opacity:.8;font-size:12px}.ph h3{font-size:22px;margin:2px 0}
+.pb{padding:12px;display:grid;gap:10px}
+.banner{border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.banner b{display:block}
+.big{background:var(--red);color:#fff;border-radius:16px;padding:22px 16px;text-align:center}
+.big h3{font-size:22px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv div span{display:block;font-size:12px;color:var(--mute)}.kv div b{font-size:15px}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rows div:last-child{border:0}.rows span{color:var(--mute)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 22px 14px 0;border-inline-start:0}
+.tl li::before{content:"";position:absolute;right:4px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--c,#888)}
+.tl li::after{content:"";position:absolute;right:9px;top:20px;bottom:0;width:1px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl small{color:var(--mute);font-size:12px}.tl b{display:block;font-size:15px}.tl p{margin:0;font-size:13px;color:var(--mute)}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act .pri{grid-column:1/-1}
+.idle{padding:40px 22px;text-align:center;color:var(--mute)}
+.idle .qrbox{margin:20px auto}
+body.direct nav,body.direct .note,body.direct .ctl,body.direct #reset{display:none}
+body.direct .hin{padding-bottom:14px}
+body.direct .scan{grid-template-columns:minmax(0,1fr)}
+body.direct .phone{border:0;border-radius:16px;height:auto;position:static;max-width:520px;width:100%;margin:auto;overflow:visible}
+body.direct main{padding-top:12px}
+.full{display:block;text-align:center;margin:14px 0 0;color:var(--mute);font-size:14px}
+.man details{border-top:1px solid var(--line);padding:4px 0}
+.man summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+.man summary::-webkit-details-marker{display:none}
+.man summary::after{content:"+";font-size:22px;color:var(--mute)}
+.man details[open] summary::after{content:"−"}
+.man ol{margin:0 0 8px;padding-inline-start:22px;font-size:14px;display:grid;gap:6px}
+.man h5{margin:10px 0 6px;font-size:14px;color:var(--red)}
+.man .warnbox{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.man .sos{background:var(--red);color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.man .sos b{font-size:18px}
+</style>
+<section id="v-scan" hidden>
+ <div class="scan">
+  <div class="ctl">
+   <h2>جرّب المسح كأنك راكب</h2>
+   <p>اختر المصعد ومكانك لحظة المسح، والنظام يتحقق من الرمز ويطابق الموقع.</p>
+   <label for="s-el">المصعد اللي فيه الملصق</label>
+   <select id="s-el"></select>
+   <div class="opts" id="s-loc"></div>
+   <div id="s-area-w" hidden><label for="s-area">المنطقة اللي انمسح فيها الملصق</label><select id="s-area"></select></div>
+   <button class="pri" id="s-go" style="margin-top:14px;width:100%">امسح الرمز</button>
+   <div class="steps" id="s-steps"></div>
+  </div>
+  <div class="phone" id="phone" aria-live="polite"></div>
+ </div>
+</section>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:14px;color:var(--mute)}.kpi b{display:block;font-size:40px;line-height:1.1;font-weight:700}
+.kpi.alrt{border-color:var(--red)}.kpi.alrt b{color:var(--red)}
+.sec{display:grid;gap:20px}
+.sec h2{font-size:22px;margin-bottom:10px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.hrow h2{margin:0}
+.hrow input{max-width:280px}
+td button{min-height:36px;padding:4px 12px;font-size:14px}
+.lnk{background:none;border:0;padding:0;min-height:0;color:var(--ink);text-decoration:underline;font-family:"IBM Plex Mono",monospace;direction:ltr}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.emp{color:var(--mute);padding:14px 0}
+</style>
+<section id="v-sector" hidden>
+ <div class="kpis" id="kpis"></div>
+ <div class="sec">
+  <div class="card">
+   <div class="hrow"><h2>تنبيهات التلاعب</h2><span class="small">تطلع تلقائياً لما ينمسح ملصق بمكان غير عنوانه أو برمز منسوخ</span></div>
+   <div id="alerts"></div>
+  </div>
+  <div class="card">
+   <div class="hrow"><h2>سجل المصاعد</h2><input id="q" type="search" placeholder="رقم تسلسلي أو رقم آلي أو منطقة" aria-label="بحث"></div>
+   <div id="reg"></div>
+  </div>
+  <div class="card">
+   <h2>تسجيل مصعد جديد وإصدار ملصق</h2>
+   <form id="newf" class="grid2" style="margin-top:8px">
+    <div><label for="n-paci">الرقم الآلي للعنوان (8 أرقام)</label><input id="n-paci" inputmode="numeric" maxlength="8" required pattern="\d{8}"></div>
+    <div><label for="n-area">المنطقة</label><select id="n-area"></select></div>
+    <div><label for="n-blk">القطعة</label><input id="n-blk" inputmode="numeric" required></div>
+    <div><label for="n-bld">المبنى</label><input id="n-bld" inputmode="numeric" required></div>
+    <div><label for="n-lift">رمز المصعد داخل المبنى</label><input id="n-lift" value="A" maxlength="3" required></div>
+    <div><label for="n-stops">عدد الوقفات</label><input id="n-stops" inputmode="numeric" value="4" required></div>
+    <div><label for="n-co">شركة الصيانة المعتمدة</label><select id="n-co"></select></div>
+    <div><label for="n-load">الحمولة</label><select id="n-load"><option>4 أشخاص · 320 كغ</option><option>6 أشخاص · 450 كغ</option><option selected>8 أشخاص · 630 كغ</option><option>13 شخص · 1000 كغ</option></select></div>
+    <div style="grid-column:1/-1"><h3 style="font-size:17px;margin-top:8px">بيانات الدليل وطرق الإنقاذ</h3><p class="small" style="margin:2px 0 0">تطلع لفرق الإنقاذ أول ما يمسحون الملصق.</p></div>
+    <div><label for="n-drive">نوع المصعد</label><select id="n-drive"><option value="traction">كهربائي بغرفة محركات</option><option value="mrl">كهربائي بدون غرفة محركات (MRL)</option><option value="hydraulic">هيدروليكي</option></select></div>
+    <div><label for="n-room">مكان غرفة المحركات أو لوحة الإنقاذ</label><input id="n-room" required placeholder="مثال: على السطح"></div>
+    <div><label for="n-sw">مكان المفتاح الرئيسي لكهرباء المصعد</label><input id="n-sw" required placeholder="مثال: لوحة الكهرباء بالسرداب"></div>
+    <div><label for="n-key">مكان مفتاح فتح أبواب الطوابق</label><input id="n-key" required placeholder="مثال: عند حارس المبنى"></div>
+    <label class="opt" style="grid-column:1/-1"><input type="checkbox" id="n-ard"><div><b>فيه بطارية إنقاذ آلي ARD</b><span>تنزّل الكابينة لأقرب طابق وتفتح الباب عند انقطاع التيار</span></div></label>
+    <div style="grid-column:1/-1"><button class="pri" type="submit">تسجيل وإصدار الملصق</button> <span class="small" id="n-msg"></span></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<style>
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
+@media(max-width:880px){.co{grid-template-columns:minmax(0,1fr)}}
+.co h2{font-size:22px;margin-bottom:10px}
+.co form{display:grid;gap:12px}
+.mine{display:grid;gap:8px}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+</style>
+<section id="v-company" hidden>
+ <div class="co">
+  <div class="card">
+   <h2>تسجيل زيارة صيانة</h2>
+   <form id="mf">
+    <div><label for="m-co">الشركة</label><select id="m-co"></select></div>
+    <div><label for="m-el">المصعد</label><select id="m-el"></select></div>
+    <div><label for="m-type">نوع العمل</label><select id="m-type"><option value="maint">صيانة دورية</option><option value="parts">تغيير قطع</option><option value="fault">معالجة بلاغ عطل</option></select></div>
+    <div id="m-part-w" hidden class="grid2">
+     <div><label for="m-part">القطعة</label><select id="m-part"></select></div>
+     <div><label for="m-pno">رقم القطعة</label><input id="m-pno" placeholder="P-XX-0000" dir="ltr"></div>
+    </div>
+    <div><label for="m-note">الملاحظات</label><textarea id="m-note" rows="2" placeholder="مثال: فحص المكابح والأبواب والإنارة — بدون ملاحظات"></textarea></div>
+    <div><label for="m-tech">اسم الفني</label><input id="m-tech" required></div>
+    <button class="pri" type="submit">حفظ في سجل المصعد</button>
+    <p class="small" id="m-msg" style="margin:0"></p>
+   </form>
+  </div>
+  <div class="card">
+   <h2>مصاعد الشركة</h2>
+   <p class="small" style="margin-top:0">الشركة تشوف وتسجّل على المصاعد المربوطة فيها بس — أي مصعد ثاني ما يطلع لها.</p>
+   <div class="mine" id="mine"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:9;overflow-y:auto}
+.ov[hidden]{display:none}
+.mod{background:var(--bg);border-radius:18px;max-width:440px;width:100%;padding:16px;display:grid;gap:12px}
+.stk{background:#fff;color:#16181d;border-radius:18px;overflow:hidden;border:1px solid #ddd}
+.stk .top{background:#b3132a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.stk .top b{font-size:17px}.stk .top small{display:block;font-size:12px;opacity:.85}
+.stk .bd{padding:14px 16px;text-align:center}
+.stk h4{margin:0 0 2px;font-size:17px}
+.qrbox{width:176px;height:176px;margin:12px auto;border:2px solid #16181d;border-radius:12px;padding:8px;background:#fff;display:grid;place-items:center}
+.qrbox img,.qrbox canvas{width:100%!important;height:auto!important}
+.stk .sn{font-size:22px;font-weight:600;letter-spacing:.5px}
+.stk .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;text-align:start}
+.stk .two div{background:#f3f2ee;border-radius:10px;padding:8px 10px;font-size:12px;color:#5f636b}.stk .two b{display:block;color:#16181d;font-size:15px}
+.stk .em{background:#16181d;color:#fff;margin:12px;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;font-size:14px}
+.stk .em b{color:#f0c062;font-size:20px}
+.stk .void{font-size:12px;color:#5f636b;border:1px dashed #ccc;margin:0 12px 12px;border-radius:10px;padding:6px}
+</style>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-label="ملصق المصعد">
+ <div class="mod" id="mod"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=new Date();T.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const add=n=>{const d=new Date(T);d.setDate(d.getDate()+n);return iso(d)};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MO=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const fmt=s=>{const d=parse(s);return `${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`};
+const ago=s=>Math.round((T-parse(s))/864e5);
+const now=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+
+const AREAS={'السالمية':[29.333,48.076],'حولي':[29.336,48.029],'الجابرية':[29.317,48.026],'مشرف':[29.286,48.066],'الفروانية':[29.277,47.958],'خيطان':[29.290,47.975],'الجهراء':[29.337,47.658],'الفحيحيل':[29.083,48.130],'صباح السالم':[29.257,48.083],'الشويخ':[29.350,47.940]};
+const km=(a,b)=>{const[p,q]=AREAS[a],[r,s]=AREAS[b],R=6371,t=x=>x*Math.PI/180,dl=t(r-p),dn=t(s-q),h=Math.sin(dl/2)**2+Math.cos(t(p))*Math.cos(t(r))*Math.sin(dn/2)**2;return Math.max(.6,2*R*Math.asin(Math.sqrt(h)))};
+const COS=['شركة أ','شركة ب','شركة ج'];
+const PARTS=['الماكينة أو الفرامل','جهاز الأمان','حاكم السرعة','المصدّ','جهاز قفل الباب','باب مقاوم للحريق','قضبان التوجيه','الحبال','لوحة التحكم','بطارية الإنقاذ ARD','حساس الباب'];
+const TY={install:['تشغيل','#7c8089'],inspect:['فحص','#16181d'],maint:['صيانة','#1f7a4a'],parts:['تغيير قطع','#1d5d99'],fault:['بلاغ عطل','#b3132a']};
+const sig=(id,p)=>{let h=7;for(const c of id+p)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).slice(-6).toUpperCase()};
+
+const seed=()=>({next:11261,alertNo:381,alerts:[
+ {no:'TMP-26-00377',el:'KFF-EL-002208',scan:'خيطان',dist:2.3,date:add(-1),time:'18:05',st:'قيد الكشف',kind:'loc'},
+ {no:'TMP-26-00369',el:'KFF-EL-009931',scan:'رمز منسوخ',dist:0,date:add(-39),time:'10:12',st:'مغلق',kind:'copy'}],
+ els:[
+ {id:'KFF-EL-004517',paci:'18273645',area:'السالمية',blk:'10',bld:'24',lift:'B',stops:12,load:'8 أشخاص · 630 كغ',maker:'مصنّع أ',year:2019,co:'شركة أ',cert:add(91),frozen:false,ev:[
+  {d:'2019-06-10',t:'install',h:'تركيب وتشغيل المصعد',n:'تسجيل المصعد وربطه بالرقم الآلي 18273645.'},
+  {d:add(-274),t:'inspect',h:'الفحص السنوي — قطاع الوقاية',n:'مطابق للاشتراطات وتجديد الشهادة لسنة.'},
+  {d:add(-208),t:'parts',h:'استبدال بطارية الإنقاذ ARD',n:'انتهاء العمر الافتراضي.',p:'بطارية الإنقاذ ARD',pn:'P-EB-0415'},
+  {d:add(-72),t:'fault',h:'توقف بين الطوابق',n:'تم تحرير الركاب واستبدال حساس الباب. مدة الاستجابة 25 دقيقة.',p:'حساس الباب',pn:'P-DS-2290'},
+  {d:add(-61),t:'parts',h:'استبدال حبال الجر',n:'4 حبال جديدة بسبب التآكل.',p:'الحبال',pn:'P-TR-8812'},
+  {d:add(-12),t:'maint',h:'صيانة دورية شهرية',n:'فحص المكابح والأبواب والإنارة — بدون ملاحظات.',tech:'فني الشركة'}]},
+ {id:'KFF-EL-002208',paci:'20481137',area:'الفروانية',blk:'2',bld:'7',lift:'A',stops:6,load:'6 أشخاص · 450 كغ',maker:'مصنّع ب',year:2021,co:'شركة ب',cert:add(200),frozen:true,ev:[
+  {d:'2021-02-14',t:'install',h:'تركيب وتشغيل المصعد',n:'تسجيل المصعد وربطه بالرقم الآلي 20481137.'},
+  {d:add(-165),t:'inspect',h:'الفحص السنوي — قطاع الوقاية',n:'مطابق للاشتراطات.'},
+  {d:add(-17),t:'maint',h:'صيانة دورية شهرية',n:'بدون ملاحظات.'}]},
+ {id:'KFF-EL-007745',paci:'15590218',area:'حولي',blk:'5',bld:'61',lift:'A',stops:9,load:'8 أشخاص · 630 كغ',maker:'مصنّع أ',year:2017,co:'شركة أ',cert:add(150),frozen:false,ev:[
+  {d:'2017-09-03',t:'install',h:'تركيب وتشغيل المصعد',n:'تسجيل المصعد وربطه بالرقم الآلي 15590218.'},
+  {d:add(-215),t:'inspect',h:'الفحص السنوي — قطاع الوقاية',n:'مطابق للاشتراطات.'},
+  {d:add(-104),t:'maint',h:'صيانة دورية',n:'تنظيف وتشحيم القضبان.'}]},
+ {id:'KFF-EL-009931',paci:'31027764',area:'الجهراء',blk:'1',bld:'3',lift:'A',stops:4,load:'4 أشخاص · 320 كغ',maker:'مصنّع ج',year:2022,co:'شركة ج',cert:add(60),frozen:false,ev:[
+  {d:'2022-11-20',t:'install',h:'تركيب وتشغيل المصعد',n:'تسجيل المصعد وربطه بالرقم الآلي 31027764.'},
+  {d:add(-305),t:'inspect',h:'الفحص السنوي — قطاع الوقاية',n:'مطابق للاشتراطات.'},
+  {d:add(-15),t:'maint',h:'صيانة دورية شهرية',n:'بدون ملاحظات.'}]},
+ {id:'KFF-EL-011260',paci:'27718340',area:'الفحيحيل',blk:'9',bld:'12',lift:'A',stops:5,load:'6 أشخاص · 450 كغ',maker:'مصنّع ب',year:2016,co:'شركة ب',cert:add(-20),frozen:false,ev:[
+  {d:'2016-04-02',t:'install',h:'تركيب وتشغيل المصعد',n:'تسجيل المصعد وربطه بالرقم الآلي 27718340.'},
+  {d:add(-385),t:'inspect',h:'الفحص السنوي — قطاع الوقاية',n:'مطابق للاشتراطات.'},
+  {d:add(-183),t:'maint',h:'صيانة دورية',n:'بدون ملاحظات.'}]}]});
+
+const KEY='kff-lift-v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.els)S=seed();
+const MAN={'KFF-EL-004517':['traction','غرفة المحركات على السطح','غرفة المحركات — لوحة المصعد يمين الباب','صندوق المفاتيح عند حارس المبنى بالدور الأرضي',true],
+ 'KFF-EL-002208':['mrl','لوحة الإنقاذ جنب باب المصعد في الدور الأخير','لوحة الكهرباء الرئيسية بالسرداب','عند صاحب البيت — نسخة في لوحة الإنقاذ',false],
+ 'KFF-EL-007745':['traction','غرفة المحركات على السطح','غرفة المحركات — جنب الماكينة','عند حارس المبنى',false],
+ 'KFF-EL-009931':['hydraulic','وحدة الضخ في غرفة بالدور الأرضي جنب البئر','لوحة الكهرباء بالدور الأرضي','داخل غرفة وحدة الضخ',false],
+ 'KFF-EL-011260':['mrl','لوحة الإنقاذ جنب باب المصعد في الدور الأخير','لوحة الكهرباء الرئيسية بالسرداب','عند صاحب البيت',false]};
+const fixMan=e=>{if(e.drive)return;const m=MAN[e.id]||['traction','غير مسجّل','غير مسجّل','غير مسجّل',false];[e.drive,e.room,e.sw,e.key,e.ard]=m};
+S.els.forEach(fixMan);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const byId=id=>S.els.find(e=>e.id===id);
+const addr=e=>`${e.area} · قطعة ${e.blk} · مبنى ${e.bld}`;
+const lastM=e=>e.ev.filter(v=>['maint','parts','fault','install'].includes(v.t)).map(v=>v.d).sort().pop();
+const status=e=>{
+ if(e.frozen)return['مجمّد للكشف','bad'];
+ if(e.cert<iso(T))return['موقوف — الشهادة منتهية','bad'];
+ if(ago(lastM(e))>35)return['صيانة متأخرة','warn'];
+ return['صالح للتشغيل','ok']};
+const nextM=e=>{const d=parse(lastM(e));d.setDate(d.getDate()+30);return iso(d)};
+const BASE='https://razoogkuw.github.io/kff-prevention-projects/lift-tracker/';
+const qrText=e=>`${BASE}#el-${e.id}-${sig(e.id,e.paci)}`;
+const drawQR=()=>document.querySelectorAll('[data-qr]').forEach(n=>{if(n.dataset.done)return;n.dataset.done=1;n.innerHTML='';if(window.QRCode)new QRCode(n,{text:n.dataset.qr,width:256,height:256,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.M});else n.innerHTML='<span class="mono" style="font-size:11px;color:#111">'+esc(n.dataset.qr)+'</span>'});
+
+/* ---------- passenger ---------- */
+const LOC=[['same','من داخل المصعد نفسه','موقع الجوال يطابق الرقم الآلي المسجّل'],['other','الملصق منقول لمبنى ثاني','موقع الجوال في منطقة غير العنوان المربوط'],['nogps','الراكب رفض مشاركة الموقع','النظام يعرض العنوان ويطلب منه يأكّد'],['copy','رمز منسوخ أو مطبوع من برا','التوقيع الرقمي ما يطابق اللي أصدره القطاع']];
+let scan={loc:'same',res:null,fault:false};
+const fillScan=()=>{
+ $('#s-el').innerHTML=S.els.map(e=>`<option value="${esc(e.id)}">${esc(e.id)} — ${esc(addr(e))}</option>`).join('');
+ if(scan.el&&byId(scan.el))$('#s-el').value=scan.el;scan.el=$('#s-el').value;
+ $('#s-loc').innerHTML=LOC.map(([v,b,s])=>`<label class="opt"><input type="radio" name="loc" value="${v}" ${scan.loc===v?'checked':''}><div><b>${b}</b><span>${s}</span></div></label>`).join('');
+ fillArea()};
+const fillArea=()=>{const e=byId(scan.el);const ar=Object.keys(AREAS).filter(a=>a!==e.area);$('#s-area').innerHTML=ar.map(a=>`<option>${a}</option>`).join('');$('#s-area-w').hidden=scan.loc!=='other'};
+
+const steps=(a,b)=>{$('#s-steps').innerHTML=[['التحقق من الرمز',a],['مطابقة الموقع مع الرقم الآلي',b]].map(([t,r],i)=>`<div class="step ${r===true?'y':r===false?'n':''}"><i>${r===true?'✓':r===false?'✕':i+1}</i><div>${t}<div class="small">${r===true?'تم':r===false?'فشل':r==='skip'?'ما تم — الرمز مرفوض':r==='ask'?'بانتظار تأكيد الراكب':'—'}</div></div></div>`).join('')};
+
+const raise=(e,scanArea,dist,kind)=>{
+ const no=`TMP-26-${String(S.alertNo++).padStart(5,'0')}`;
+ S.alerts.unshift({no,el:e.id,scan:kind==='copy'?'رمز منسوخ':scanArea,dist,date:iso(T),time:now(),st:'جديد',kind});
+ if(kind==='loc')e.frozen=true;save();return no};
+
+const doScan=()=>{
+ const e=byId(scan.el);scan.fault=false;
+ if(scan.loc==='copy'){steps(false,'skip');scan.res={k:'copy',no:raise(e,'',0,'copy')};}
+ else if(e.frozen){steps(true,'skip');scan.res={k:'frozen'};}
+ else if(scan.loc==='same'){steps(true,true);scan.res={k:'ok'};}
+ else if(scan.loc==='nogps'){steps(true,'ask');scan.res={k:'ask'};}
+ else{const a=$('#s-area').value,d=km(e.area,a);steps(true,false);scan.res={k:'bad',a,d,no:raise(e,a,+d.toFixed(1),'loc')};}
+ phone();renderSector()};
+
+const phead=(e,dk)=>`<div class="ph ${dk?'dk':''}"><small>قوة الإطفاء العام · قطاع الوقاية</small><h3>سجل المصعد</h3><div class="mono" style="font-weight:600">${esc(e.id)}</div></div>`;
+const emerg=e=>`<div class="act"><button class="pri" data-a="fault">الإبلاغ عن عطل</button><button data-a="call">اتصال بالشركة</button><button class="blk" style="color:#f0c062">طوارئ 112</button></div><p class="small" id="callmsg" style="margin:0"></p>`;
+const record=(e,manual)=>{
+ const[st,c]=status(e),ev=[...e.ev].sort((a,b)=>b.d.localeCompare(a.d)),parts=ev.filter(v=>v.p);
+ return `${phead(e)}<div class="pb">
+ <div class="banner ok"><span>✓</span><div><b>الملصق في مكانه الصحيح</b><span class="small">${manual?'الراكب أكّد العنوان يدوياً — الرقم الآلي ':'موقعك يطابق الرقم الآلي المسجّل '}<span class="mono">${esc(e.paci)}</span></span></div></div>
+ ${scan.fault?`<div class="banner warn"><span>!</span><div><b>وصل بلاغك</b><span class="small">انرسل لشركة الصيانة وقطاع الوقاية. إذا فيه أحد محتجز اتصل 112.</span></div></div>`:''}
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>حالة المصعد</b><span class="pill ${c}">${st}</span></div>
+  <div class="kv"><div><span>الشهادة سارية حتى</span><b>${fmt(e.cert)}</b></div><div><span>الصيانة القادمة</span><b>${fmt(nextM(e))}</b></div><div><span>آخر صيانة</span><b>${fmt(lastM(e))}</b></div><div><span>شركة الصيانة</span><b>${esc(e.co)}</b></div></div></div>
+ ${manual(e)}
+ <div class="card rows"><b style="display:block;margin-bottom:4px">بيانات المصعد</b>
+  <div><span>العنوان</span><b>${esc(addr(e))}</b></div><div><span>المصعد</span><b>(${esc(e.lift)}) · ${esc(e.stops)} وقفة</b></div><div><span>الحمولة</span><b>${esc(e.load)}</b></div><div><span>الشركة المصنّعة</span><b>${esc(e.maker)}</b></div><div><span>سنة التركيب</span><b>${esc(e.year)}</b></div></div>
+ <div class="card"><b style="display:block;margin-bottom:10px">تتبّع المصعد</b><ul class="tl">${ev.map(v=>`<li style="--c:${TY[v.t][1]}"><small>${fmt(v.d)} · ${TY[v.t][0]}</small><b>${esc(v.h)}</b><p>${esc(v.n)}${v.pn?` رقم القطعة <span class="mono">${esc(v.pn)}</span>.`:''}${v.tech?` الفني: ${esc(v.tech)}`:''}</p></li>`).join('')}</ul></div>
+ ${parts.length?`<div class="card rows"><b style="display:block;margin-bottom:4px">القطع المستبدلة</b>${parts.map(v=>`<div><span>${esc(v.p)} · <span class="mono">${esc(v.pn)}</span></span><b>${fmt(v.d)}</b></div>`).join('')}</div>`:''}
+ ${emerg(e)}</div>`};
+
+const DR={traction:'كهربائي بغرفة محركات',mrl:'كهربائي بدون غرفة محركات (MRL)',hydraulic:'هيدروليكي'};
+const SAFE=['الماكينة أو الفرامل','جهاز الأمان','حاكم السرعة','المصدّ','جهاز قفل الباب','باب مقاوم للحريق','قضبان التوجيه','الحبال','لوحة التحكم','بطارية الإنقاذ ARD'];
+const ol=a=>`<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const manual=e=>{
+ const L=x=>`<b>${esc(x)}</b>`;
+ const between={
+  traction:[`اطلع لـ${L(e.room)} — شخصين على الأقل، واحد عند الماكينة وواحد يتواصل مع المحتجزين.`,'تأكد مرة ثانية إن التيار مفصول ومقفول.','ركّب العجلة اليدوية على عمود الماكينة إذا ما كانت مركّبة.','فك الفرامل يدوياً بالذراع على دفعات قصيرة، وفي نفس الوقت حرّك العجلة اليدوية ببطء باتجاه أقرب طابق.','وقّف لما توصل علامات مستوى الطابق على الحبال، وأرجع الفرامل مكانها فوراً.','افتح باب الطابق بالمفتاح وأخرج الركاب.'],
+  mrl:[`روح لـ${L(e.room)} وافتحها بالمفتاح.`,'تأكد إن التيار الرئيسي مفصول — لوحة الإنقاذ تشتغل ببطاريتها الخاصة.','شغّل وضع الإنقاذ واضغط زر فك الفرامل على دفعات قصيرة؛ الكابينة تتحرك ببطء بالجاذبية.','راقب مؤشر «مستوى الطابق» في اللوحة، ووقّف أول ما يضوي.','افتح باب الطابق بالمفتاح وأخرج الركاب.'],
+  hydraulic:[`روح لـ${L(e.room)}.`,'تأكد إن التيار مفصول.','افتح صمام الإنزال اليدوي في وحدة الضخ تدريجياً — الكابينة تنزل ببطء لأقرب طابق تحت.','سكّر الصمام أول ما توصل الكابينة لمستوى الطابق.','افتح باب الطابق بالمفتاح وأخرج الركاب.']}[e.drive];
+ const rep=p=>{const v=e.ev.filter(x=>x.p===p).map(x=>x.d).sort().pop();return v?fmt(v):'—'};
+ return `<div class="card man"><b style="display:block">دليل المصعد وطرق الإنقاذ</b><span class="small">مربوط بهذا الرمز — يتحدّث مع كل صيانة أو تعديل</span>
+ <details open><summary>إذا علقت داخل المصعد</summary>
+  <div class="sos">اتصل <b>112</b> وقول لهم الرقم التسلسلي<br><b class="mono">${esc(e.id)}</b><br>يوصلهم العنوان ودليل الإنقاذ مباشرة.</div>
+  ${ol(['اهدأ — الكابينة فيها تهوية كافية والحبال وجهاز الأمان يمنعون السقوط.','اضغط زر الجرس أو الإنتركم في لوحة الأزرار.',`اتصل بشركة الصيانة (${esc(e.co)}) أو 112.`,'ابعد عن الباب ولا تحاول تفتحه بالقوة.','لا تطلع من فتحة السقف ولا تنط إذا انفتح الباب والكابينة مو على مستوى الطابق.',e.ard?'المصعد فيه بطارية إنقاذ: عند انقطاع الكهرباء ينزل لأقرب طابق ويفتح الباب خلال دقيقة تقريباً.':'انتظر فريق الإنقاذ وخلك على تواصل معاهم.'])}
+ </details>
+ <details><summary>طرق الإنقاذ — لفرق الإطفاء</summary>
+  <div class="rows"><div><span>نوع المصعد</span>${L(DR[e.drive])}</div><div><span>غرفة المحركات / لوحة الإنقاذ</span>${L(e.room)}</div><div><span>المفتاح الرئيسي للكهرباء</span>${L(e.sw)}</div><div><span>مفتاح أبواب الطوابق</span>${L(e.key)}</div><div><span>بطارية الإنقاذ ARD</span><b>${e.ard?'موجودة':'غير موجودة'}</b></div><div><span>عدد الوقفات</span><b>${esc(e.stops)}</b></div></div>
+  <h5>1 · قبل أي حركة</h5>${ol(['تواصل مع المحتجزين: عددهم وحالتهم، وطمّنهم.','حدّد مكان الكابينة من مؤشر الطوابق أو لوحة التحكم.',`افصل التيار من ${L(e.sw)} وقفّله عشان ما أحد يرجّعه.`,e.ard?'المصعد فيه ARD: انتظر دقيقة بعد الفصل — إذا نزلت الكابينة وانفتح الباب، الإنقاذ انتهى.':'المصعد ما فيه ARD — كمّل الخطوات يدوياً.'])}
+  <h5>2 · إذا الكابينة على مستوى الطابق</h5>${ol([`افتح باب الطابق بمفتاح الطوارئ (${L(e.key)}).`,'افتح باب الكابينة يدوياً وأخرج الركاب.','سكّر الأبواب وتأكد إنها مقفولة.'])}
+  <h5>3 · إذا الكابينة بين طابقين — ${esc(DR[e.drive])}</h5>${ol(between)}
+  <div class="warnbox">لا تحرّك الكابينة إذا فيه شك في الحبال أو جهاز الأمان — ثبّت الوضع واطلب الشركة. لا ترجّع التيار لين تفحص الشركة المصعد. إجراء الشركة المصنّعة المعتمد له الأولوية.</div>
+  <h5>4 · بعد الإنقاذ</h5>${ol(['علّق لوحة «المصعد متوقف» على كل الأدوار.','سجّل البلاغ في تطبيق «بلاغ» بنموذج حوادث المصاعد.','الشركة تسجّل سبب العطل والقطع المستبدلة في السجل.'])}
+ </details>
+ <details><summary>الدليل الفني</summary>
+  <div class="rows"><div><span>النوع</span>${L(DR[e.drive])}</div><div><span>الحمولة</span>${L(e.load)}</div><div><span>الوقفات</span><b>${esc(e.stops)}</b></div><div><span>الشركة المصنّعة</span>${L(e.maker)}</div><div><span>سنة التركيب</span><b>${esc(e.year)}</b></div></div>
+  <h5>قطع السلامة وآخر استبدال</h5><div class="rows">${SAFE.filter(p=>p!=='بطارية الإنقاذ ARD'||e.ard).map(p=>`<div><span>${p}</span><b>${rep(p)}</b></div>`).join('')}</div>
+  <h5>جدول الصيانة</h5><div class="rows"><div><span>صيانة دورية</span><b>كل شهر</b></div><div><span>فحص قطاع الوقاية</span><b>كل سنة</b></div>${e.ard?'<div><span>صيانة بطارية ARD</span><b>كل سنتين · عمرها 3–5 سنوات</b></div>':''}<div><span>الصيانة القادمة</span><b>${fmt(nextM(e))}</b></div></div>
+ </details></div>`};
+
+const phone=()=>{
+ const e=byId(scan.el),r=scan.res,P=$('#phone');
+ if(!r){P.innerHTML=`<div class="idle"><b style="color:var(--ink);font-size:18px">كاميرا الجوال</b><p>وجّه الكاميرا على الملصق — بدون تحميل تطبيق.</p><div class="qrbox" data-qr="${esc(qrText(e))}"></div><p class="mono">${esc(e.id)}</p><p>اضغط «امسح الرمز» — أو امسحه بكاميرا جوالك الحقيقي ويفتح لك السجل مباشرة.</p></div>`;drawQR();return}
+ if(r.k==='ok')P.innerHTML=record(e);
+ else if(r.k==='manual')P.innerHTML=record(e,true);
+ else if(r.k==='ask')P.innerHTML=`${phead(e)}<div class="pb"><div class="card"><b>ما قدرنا نحدد موقعك</b><p class="small">عشان نتأكد إن الملصق في مكانه، هل أنت الحين في هذا العنوان؟</p><div class="rows"><div><span>العنوان المسجّل</span><b>${esc(addr(e))}</b></div><div><span>الرقم الآلي</span><b class="mono">${esc(e.paci)}</b></div></div></div><button class="pri" data-a="yes">إيه، أنا في هذا المبنى</button><button data-a="no">لا، أنا في مبنى ثاني</button></div>`;
+ else if(r.k==='bad'||r.k==='copy'){const cp=r.k==='copy';P.innerHTML=`${phead(e,1)}<div class="pb"><div class="big"><div style="font-size:34px">⚠</div><h3>${cp?'هذا الرمز مو صادر من قطاع الوقاية':'هذا الملصق مو في مكانه الصحيح'}</h3><p style="margin:6px 0 0">لا تعتمد على المعلومات أو الأرقام المكتوبة عليه.</p></div>
+ <div class="card"><b style="display:block;margin-bottom:8px">سبب التنبيه</b>${cp?`<p class="small" style="margin:0">التوقيع الرقمي في الرمز ما يطابق أي ملصق أصدره القطاع — الرمز منسوخ أو مطبوع من برا.</p>`:`<div class="banner" style="background:var(--soft)"><div><span class="small">مكان المصعد المسجّل</span><b>${esc(addr(e))}</b><span class="small">الرقم الآلي <span class="mono">${esc(e.paci)}</span></span></div></div><div style="text-align:center;color:var(--red);font-size:20px">✕</div><div class="banner bad"><div><span class="small">مكان المسح الحالي</span><b>${esc(r.a)} — يبعد حوالي ${r.d.toFixed(1)} كم</b><span class="small">ما يطابق العنوان المربوط بهذا الرمز</span></div></div>`}</div>
+ <div class="banner ok"><span>✓</span><div><b>تم إشعار قطاع الوقاية تلقائياً</b><span class="small">رقم البلاغ <span class="mono">${esc(r.no)}</span>${cp?'':' — تم تجميد الرمز لين يتم الكشف على الموقع.'}</span></div></div>
+ <button class="pri" data-a="sendaddr">أرسل عنوان المبنى الحالي</button><p class="small" id="sentmsg" style="margin:0"></p><button class="blk" style="color:#f0c062">في حالة طوارئ: 112</button></div>`}
+ else if(r.k==='frozen')P.innerHTML=`${phead(e,1)}<div class="pb"><div class="big" style="background:var(--dark)"><div style="font-size:30px">⏸</div><h3>الرمز مجمّد مؤقتاً</h3><p style="margin:6px 0 0">قطاع الوقاية يكشف على هذا الملصق. لا تعتمد على المعلومات المكتوبة عليه لين ينتهي الكشف.</p></div><div class="card"><p class="small" style="margin:0">إذا المصعد متعطل أو فيه أحد محتجز، اتصل بالطوارئ مباشرة.</p></div><button class="blk" style="color:#f0c062">طوارئ 112</button></div>`;
+ if(document.body.classList.contains('direct'))P.insertAdjacentHTML('beforeend','<a class="full" href="#scan">فتح النظام كامل</a>');
+ P.scrollTop=0};
+
+$('#s-el').addEventListener('change',ev=>{scan.el=ev.target.value;scan.res=null;$('#s-steps').innerHTML='';fillArea();phone()});
+$('#s-loc').addEventListener('change',ev=>{scan.loc=ev.target.value;fillArea()});
+$('#s-go').addEventListener('click',doScan);
+$('#phone').addEventListener('click',ev=>{
+ const a=ev.target.closest('[data-a]')?.dataset.a,e=byId(scan.el);if(!a)return;
+ if(a==='yes'){steps(true,true);scan.res={k:'manual'};phone()}
+ if(a==='no'){const ar=Object.keys(AREAS).filter(x=>x!==e.area)[0];steps(true,false);scan.res={k:'bad',a:ar,d:km(e.area,ar),no:raise(e,ar,+km(e.area,ar).toFixed(1),'loc')};phone();renderSector()}
+ if(a==='fault'){e.ev.push({d:iso(T),t:'fault',h:'بلاغ عطل من راكب',n:'وصل عن طريق مسح الملصق — بانتظار استجابة الشركة.'});scan.fault=true;save();phone();renderSector();renderCompany()}
+ if(a==='call')$('#callmsg').textContent=`يتصل بـ${e.co} — رقمها يُسجَّل في النظام عند التعاقد.`;
+ if(a==='sendaddr'){$('#sentmsg').textContent='شكراً — وصل موقعك لقطاع الوقاية مع البلاغ.';ev.target.disabled=true}});
+
+/* ---------- sector ---------- */
+const renderSector=()=>{
+ const open=S.alerts.filter(a=>a.st!=='مغلق').length;
+ const K=[['مصاعد مسجّلة',S.els.length],['شهادات سارية',S.els.filter(e=>e.cert>=iso(T)).length],['صيانة متأخرة',S.els.filter(e=>ago(lastM(e))>35).length],['تنبيهات تلاعب مفتوحة',open,1]];
+ $('#kpis').innerHTML=K.map(([t,v,r])=>`<div class="kpi ${r&&v?'alrt':''}"><span>${t}</span><b>${v}</b></div>`).join('');
+ const sc={'جديد':'bad','قيد الكشف':'warn','مغلق':'ok'};
+ $('#alerts').innerHTML=S.alerts.length?`<table class="stack"><thead><tr><th>رقم البلاغ</th><th>الرقم التسلسلي</th><th>المكان المسجّل</th><th>مكان المسح</th><th>الوقت</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${S.alerts.map((a,i)=>{const e=byId(a.el);return `<tr><td class="mono">${esc(a.no)}</td><td><button class="lnk" data-open="${esc(a.el)}">${esc(a.el)}</button></td><td>${e?esc(e.area+' · مبنى '+e.bld):'—'}</td><td style="color:var(--bad);font-weight:700">${esc(a.scan)}${a.dist?` (${a.dist} كم)`:''}</td><td>${a.date===iso(T)?'اليوم':ago(a.date)===1?'أمس':fmt(a.date)} ${esc(a.time)}</td><td><span class="pill ${sc[a.st]}">${a.st}</span></td><td>${a.st==='جديد'?`<button data-al="${i}" data-to="kashf">بدء الكشف</button>`:a.st==='قيد الكشف'?`<button data-al="${i}" data-to="close">إغلاق وفك التجميد</button>`:''}</td></tr>`}).join('')}</tbody></table>`:'<p class="emp">ما فيه تنبيهات.</p>';
+ const q=$('#q').value.trim(),list=S.els.filter(e=>!q||[e.id,e.paci,e.area].some(x=>x.includes(q)));
+ $('#reg').innerHTML=list.length?`<table class="stack"><thead><tr><th>الرقم التسلسلي</th><th>الرقم الآلي</th><th>العنوان</th><th>شركة الصيانة</th><th>آخر صيانة</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>${list.map(e=>{const[s,c]=status(e);return `<tr><td><button class="lnk" data-open="${esc(e.id)}">${esc(e.id)}</button></td><td class="mono">${esc(e.paci)}</td><td>${esc(addr(e))}</td><td>${esc(e.co)}</td><td>${fmt(lastM(e))}</td><td><span class="pill ${c}">${s}</span></td><td><button data-insp="${esc(e.id)}">فحص سنوي</button></td></tr>`}).join('')}</tbody></table>`:'<p class="emp">ما فيه نتائج.</p>'};
+
+$('#v-sector').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.open)sticker(b.dataset.open);
+ if(b.dataset.al){const a=S.alerts[+b.dataset.al];if(b.dataset.to==='kashf')a.st='قيد الكشف';else{a.st='مغلق';const e=byId(a.el);if(e){e.frozen=false;e.ev.push({d:iso(T),t:'inspect',h:'كشف على الملصق — قطاع الوقاية',n:`إغلاق البلاغ ${a.no} وفك تجميد الرمز.`})}}save();renderSector();if(scan.el===a.el){scan.res=null;phone()}}
+ if(b.dataset.insp){const e=byId(b.dataset.insp),d=new Date(T);d.setFullYear(d.getFullYear()+1);e.cert=iso(d);e.ev.push({d:iso(T),t:'inspect',h:'الفحص السنوي — قطاع الوقاية',n:`مطابق للاشتراطات وتجديد الشهادة حتى ${fmt(e.cert)}.`});save();renderSector();if(scan.el===e.id&&scan.res)phone()}});
+$('#q').addEventListener('input',renderSector);
+
+$('#n-area').innerHTML=Object.keys(AREAS).map(a=>`<option>${a}</option>`).join('');
+$('#n-co').innerHTML=COS.map(c=>`<option>${c}</option>`).join('');
+$('#newf').addEventListener('submit',ev=>{
+ ev.preventDefault();const p=$('#n-paci').value.trim();
+ if(!/^\d{8}$/.test(p)){$('#n-msg').textContent='الرقم الآلي لازم يكون 8 أرقام.';return}
+ if(S.els.some(e=>e.paci===p&&e.lift===$('#n-lift').value.trim())){$('#n-msg').textContent='هذا المصعد مسجّل من قبل على نفس الرقم الآلي.';return}
+ const e={id:'KFF-EL-'+String(S.next++).padStart(6,'0'),paci:p,area:$('#n-area').value,blk:$('#n-blk').value.trim(),bld:$('#n-bld').value.trim(),lift:$('#n-lift').value.trim().toUpperCase(),stops:+$('#n-stops').value||1,load:$('#n-load').value,maker:'—',year:T.getFullYear(),co:$('#n-co').value,frozen:false,ev:[]};
+ const d=new Date(T);d.setFullYear(d.getFullYear()+1);e.cert=iso(d);
+ Object.assign(e,{drive:$('#n-drive').value,room:$('#n-room').value.trim(),sw:$('#n-sw').value.trim(),key:$('#n-key').value.trim(),ard:$('#n-ard').checked});
+ e.ev.push({d:iso(T),t:'install',h:'تسجيل المصعد وإصدار الملصق',n:`ربط المصعد بالرقم الآلي ${p} وتركيب الملصق عن طريق مفتش القطاع.`});
+ S.els.push(e);save();ev.target.reset();$('#n-lift').value='A';$('#n-stops').value='4';$('#n-msg').textContent='';
+ renderSector();fillScan();renderCompany();sticker(e.id)});
+
+const sticker=id=>{
+ const e=byId(id);
+ $('#mod').innerHTML=`<div class="stk"><div class="top"><div><b>قوة الإطفاء العام</b><small>قطاع الوقاية</small></div><span style="font-size:13px;border:1px solid #fff;border-radius:99px;padding:2px 10px">سجل المصعد الرقمي</span></div>
+ <div class="bd"><h4>امسح الرمز لعرض سجل هذا المصعد</h4><div style="font-size:12px;color:#5f636b">الصيانة · القطع المستبدلة · الفحوصات · حالة الشهادة</div>
+ <div class="qrbox" data-qr="${esc(qrText(e))}"></div><div style="font-size:12px;color:#5f636b">الرقم التسلسلي للمصعد</div><div class="sn mono">${esc(e.id)}</div>
+ <div class="two"><div>الرقم الآلي للعنوان<b class="mono">${esc(e.paci)}</b></div><div>الموقع داخل المبنى<b>مصعد (${esc(e.lift)}) · ${esc(e.stops)} وقفة</b></div></div></div>
+ <div class="em"><div><div style="font-size:12px;opacity:.7">عطل أو احتجاز داخل المصعد؟</div>شركة الصيانة: ${esc(e.co)}</div><div style="text-align:center"><div style="font-size:12px;opacity:.7">الطوارئ</div><b>112</b></div></div>
+ <div class="void">ملصق أمان يتلف عند نزعه — نقله إلى موقع آخر يُكتشف آلياً</div></div>
+ <p class="small" style="margin:0;text-align:center">امسحه بكاميرا جوالك — يفتح سجل هذا المصعد في النظام مباشرة.</p>
+ <div class="act"><button class="pri" data-m="try">جرّب مسحه هنا</button><button data-m="copy">نسخ رابط الرمز</button><button data-m="x" style="grid-column:1/-1">إغلاق</button></div><p class="small" id="cpmsg" style="margin:0"></p>`;
+ $('#ov').hidden=false;$('#ov').dataset.id=id;drawQR();$('[data-m=x]').focus()};
+const closeOv=()=>{$('#ov').hidden=true};
+$('#ov').addEventListener('click',async ev=>{
+ if(ev.target.id==='ov')return closeOv();
+ const m=ev.target.closest('[data-m]')?.dataset.m,id=$('#ov').dataset.id;
+ if(m==='x')closeOv();
+ if(m==='try'){closeOv();scan.el=id;scan.res=null;$('#s-steps').innerHTML='';location.hash='scan';fillScan();phone()}
+ if(m==='copy'){try{await navigator.clipboard.writeText(qrText(byId(id)));$('#cpmsg').textContent='انسخ.'}catch(e){$('#cpmsg').textContent=qrText(byId(id))}}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('#ov').hidden)closeOv()});
+
+/* ---------- company ---------- */
+$('#m-co').innerHTML=COS.map(c=>`<option>${c}</option>`).join('');
+$('#m-part').innerHTML=PARTS.map(p=>`<option>${p}</option>`).join('');
+const renderCompany=()=>{
+ const co=$('#m-co').value,mine=S.els.filter(e=>e.co===co),cur=$('#m-el').value;
+ $('#m-el').innerHTML=mine.map(e=>`<option value="${esc(e.id)}">${esc(e.id)} — ${esc(e.area)} · مبنى ${esc(e.bld)}</option>`).join('');
+ if(mine.some(e=>e.id===cur))$('#m-el').value=cur;
+ $('#mine').innerHTML=mine.length?mine.map(e=>{const[s,c]=status(e),f=e.ev.filter(v=>v.t==='fault'&&v.h==='بلاغ عطل من راكب').length;return `<div class="mi"><div><b class="mono">${esc(e.id)}</b><div class="small">${esc(addr(e))} · آخر صيانة ${fmt(lastM(e))} · القادمة ${fmt(nextM(e))}</div>${f?`<div class="small" style="color:var(--bad)">${f} بلاغ عطل من ركاب</div>`:''}</div><span class="pill ${c}">${s}</span></div>`}).join(''):'<p class="emp">ما عند الشركة مصاعد مسجّلة.</p>'};
+$('#m-co').addEventListener('change',renderCompany);
+$('#m-type').addEventListener('change',ev=>{$('#m-part-w').hidden=ev.target.value!=='parts'});
+$('#mf').addEventListener('submit',ev=>{
+ ev.preventDefault();const e=byId($('#m-el').value);if(!e)return;
+ const t=$('#m-type').value,note=$('#m-note').value.trim(),tech=$('#m-tech').value.trim();
+ if(t==='parts'&&!$('#m-pno').value.trim()){$('#m-msg').textContent='رقم القطعة مطلوب عشان تنحفظ في السجل.';return}
+ const v={d:iso(T),t,tech,h:t==='maint'?'صيانة دورية شهرية':t==='fault'?'معالجة بلاغ عطل':'استبدال '+$('#m-part').value,n:note||(t==='maint'?'بدون ملاحظات.':'تمت المعالجة.')};
+ if(t==='parts'){v.p=$('#m-part').value;v.pn=$('#m-pno').value.trim().toUpperCase()}
+ e.ev.push(v);save();$('#m-note').value='';$('#m-pno').value='';
+ $('#m-msg').textContent=`انحفظت في سجل ${e.id} — تطلع للراكب أول ما يمسح الملصق.`;
+ renderCompany();renderSector();if(scan.el===e.id&&scan.res&&['ok','manual'].includes(scan.res.k))phone()});
+
+/* ---------- routing ---------- */
+const V=['scan','sector','company'];
+const direct=h=>{
+ const m=h.match(/^el-(KFF-EL-\d{6})-([0-9A-Fa-f]+)$/);if(!m)return false;
+ document.body.classList.add('direct');V.forEach(x=>$('#v-'+x).hidden=x!=='scan');
+ const e=byId(m[1]),P=$('#phone');
+ if(!e){P.innerHTML=`<div class="idle"><b style="color:var(--ink);font-size:18px">المصعد ${esc(m[1])} مو موجود على هذا الجهاز</b><p>النموذج التجريبي يحفظ المصاعد الجديدة في الجهاز اللي انسجّلت فيه بس.</p><a class="full" href="#scan">فتح النظام كامل</a></div>`;return true}
+ scan.el=e.id;scan.loc='nogps';scan.fault=false;fillScan();
+ if(m[2].toUpperCase()!==sig(e.id,e.paci))scan.res={k:'copy',no:raise(e,'',0,'copy')};
+ else scan.res={k:e.frozen?'frozen':'ask'};
+ phone();renderSector();return true};
+const route=()=>{const h=location.hash.slice(1);if(direct(h))return;document.body.classList.remove('direct');const v=V.includes(h)?h:'scan';V.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+window.addEventListener('hashchange',route);
+$('#reset').addEventListener('click',()=>{S=seed();S.els.forEach(fixMan);save();scan={loc:'same',res:null,fault:false};$('#s-steps').innerHTML='';fillScan();phone();renderSector();renderCompany()});
+
+fillScan();phone();renderSector();renderCompany();route();
+}
+</script>
+</body>
+</html>

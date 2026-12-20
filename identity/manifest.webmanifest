@@ -1,0 +1,17 @@
+{
+  "name": "قطاع الوقاية",
+  "short_name": "قطاع الوقاية",
+  "description": "تطبيق قطاع الوقاية - قوة الإطفاء العام، دولة الكويت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05265b",
+  "theme_color": "#05265b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

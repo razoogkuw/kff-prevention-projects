@@ -1,7 +1,7 @@
 /* بيانات المشاريع — مأخوذة من العروض الرسمية في فولدر KFF */
 window.PROJECTS = [
 {
-  id:"identity", main:true, group:"المجموعة الأولى", name:"الهوية الرقمية لقطاع الوقاية", mapName:"الهوية الرقمية",
+  id:"identity", main:true, theme:{acc:"#C8222A",tint:"#FCEDED",scene:"identity",tag:"حضور رقمي"}, group:"المجموعة الأولى", name:"الهوية الرقمية لقطاع الوقاية", mapName:"الهوية الرقمية",
   short:"تعريف الجمهور بقطاع الوقاية وخدماته عبر حساب انستغرام وتطبيق خاصين بالقطاع.",
   external:"identity/", cover:"assets/cover-identity.webp", map:[630,280],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عمر وليد الوهيب","ملازم عبدالرحمن العيدان","ملازم فواز البصيري","ملازم حمد الملا","ملازم عبدالرحمن الخليفي"],
@@ -18,7 +18,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"ikhtabar", main:true, group:"المجموعة الثانية", name:"اختبر", mapName:"اختبر",
+  id:"ikhtabar", main:true, theme:{acc:"#0F7A57",tint:"#E8F5EF",scene:"ikhtabar",tag:"اختبارات إلكترونية"}, group:"المجموعة الثانية", name:"اختبر", mapName:"اختبر",
   short:"اختبارات اعتماد إلكترونية أسرع وأدق لمهندسي المقاولين وتجار معدات الإطفاء، بنتيجة فورية بدل الورق.",
   external:"p/ikhtabar/", cover:"assets/cover-ikhtabar.webp", map:[870,280],
   team:["ملازم عبدالعزيز جاسم العوضي","ملازم عبدالعزيز عبدالله القعود","ملازم محمد فهد المهنا","ملازم ضاري حسن الزنكي","ملازم فاطمة نايف العدواني"],
@@ -36,7 +36,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"lift", main:true, group:"المجموعة الثالثة", name:"حوادث المصاعد في السكن الخاص", mapName:"مصاعد السكن الخاص",
+  id:"lift", main:true, theme:{acc:"#2557A8",tint:"#EAF0FA",scene:"lift",tag:"سلامة المصاعد"}, group:"المجموعة الثالثة", name:"حوادث المصاعد في السكن الخاص", mapName:"مصاعد السكن الخاص",
   short:"خفض حوادث المصاعد وبلاغات الاحتجاز في السكن الخاص، بإخضاعه للرقابة ومتابعة كل مصعد.",
   external:"p/lift/", cover:"assets/cover-lift.webp", map:[150,280],
   team:["ملازم حسين الخياط","ملازم سعود النمش"],
@@ -52,7 +52,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"balagh", main:true, group:"المجموعة الرابعة", name:"بلاغ", mapName:"بلاغ",
+  id:"balagh", main:true, theme:{acc:"#A85F00",tint:"#FDF3E3",scene:"balagh",tag:"إخطار ميداني"}, group:"المجموعة الرابعة", name:"بلاغ", mapName:"بلاغ",
   short:"إخطار ميداني رقمي موثّق بالصورة والموقع والوقت بدل الدفاتر الورقية، يوفّر الوقت ويقوّي الدليل.",
   external:"p/balagh/", cover:"assets/cover-balagh.webp", map:[390,280],
   team:["ملازم حمد المثلا","ملازم أحمد العليوي","ملازم عيسى القفيدي","ملازم محمد المخيزيم","ملازم سعود المضحي"],

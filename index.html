@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشاريع قطاع الوقاية</title>
+<meta name="claude:search" content="بوابة تفاعلية لمشاريع قطاع الوقاية في قوة الإطفاء العام. تفتح بشعار المشاريع، ثم تعرض المشاريع الأساسية والجانبية، ولكل مشروع عرض تقديمي تفاعلي بشرائح وتقرير مختصر وخريطة تربط المشاريع ببعض.">
+<meta name="description" content="مشاريع قطاع الوقاية — قوة الإطفاء العام">
+<link rel="icon" href="assets/ikhtabar-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2459;--navy2:#1B3577;--red:#C8102E;--ink:#0F1B33;--mut:#5B6577;--line:#E4E8EF;--soft:#F5F7FA;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.2;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:var(--navy);display:grid;place-items:center;transition:clip-path 1.1s var(--ease),opacity .6s;clip-path:circle(150% at 50% 50%)}
+#intro.out{clip-path:circle(0% at 50% 50%)}
+#intro.gone{display:none}
+.lockup{display:flex;align-items:center;gap:clamp(22px,5vw,64px)}
+.lockup img{width:clamp(110px,18vw,210px);height:auto;opacity:0;transform:scale(.6) rotate(-8deg);animation:pop .9s var(--ease) forwards}
+.lockup img+img{animation-delay:.35s}
+.lockup .bar{width:2px;height:clamp(90px,14vw,170px);background:rgb(255 255 255 / .35);transform:scaleY(0);animation:grow .7s .25s var(--ease) forwards}
+.intro-t{position:absolute;bottom:13vh;inset-inline:0;text-align:center;color:#fff;opacity:0;animation:up .8s .8s var(--ease) forwards}
+.intro-t b{display:block;font-size:clamp(26px,4.4vw,44px);font-weight:900}
+.intro-t span{color:#B9C6E4;font-size:clamp(15px,2vw,19px)}
+.skip{position:absolute;top:18px;inset-inline-start:18px;background:none;border:1px solid rgb(255 255 255 / .3);color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-size:15px}
+@keyframes pop{to{opacity:1;transform:none}}
+@keyframes grow{to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+</style>
+<div id="intro" aria-hidden="true">
+  <div class="lockup"><img src="assets/ikhtabar-emblem.png" alt=""><span class="bar"></span><img src="assets/kff-emblem.png" alt=""></div>
+  <div class="intro-t"><b>مشاريع قطاع الوقاية</b><span>قوة الإطفاء العام</span></div>
+  <button class="skip" type="button" id="skip">تخطي</button>
+</div>
+
+<style>
+header.top{position:sticky;top:0;z-index:20;background:rgb(255 255 255 / .86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.sc{border-bottom-color:var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand b{font-size:18px;font-weight:800;color:var(--navy);display:block;line-height:1.1}
+.brand small{color:var(--mut);font-size:13px}
+header nav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap}
+header nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;color:var(--navy);min-height:44px;display:inline-flex;align-items:center}
+header nav a:hover{background:var(--soft)}
+@media(max-width:720px){header nav{display:none}.brand small{display:none}}
+</style>
+<header class="top" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#" data-go="home"><img src="assets/ikhtabar-emblem.png" alt="شعار مشاريع قطاع الوقاية"><img src="assets/kff-emblem.png" alt="شعار قوة الإطفاء العام" style="height:42px"><span><b>مشاريع قطاع الوقاية</b><small>قوة الإطفاء العام</small></span></a>
+    <nav aria-label="الأقسام"><a href="#main" data-go="home">المشاريع الأساسية</a><a href="#side" data-go="home">المشاريع المساندة</a><a href="#links" data-go="home">ترابط المشاريع</a></nav>
+  </div>
+</header>
+
+<main id="home">
+<style>
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(30px,5vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.eyebrow{color:var(--red);font-weight:800;font-size:16px;margin-bottom:12px}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:900;color:var(--navy);letter-spacing:-.5px}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mut);max-width:560px;margin:18px 0 0}
+.nums{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:30px}
+.nums div{font-size:15px;color:var(--mut)}
+.nums b{display:block;font-size:40px;font-weight:900;color:var(--navy);line-height:1.1}
+.nums b.r{color:var(--red)}
+.hero-art{position:relative;aspect-ratio:1;max-width:440px;justify-self:center;width:100%}
+.hero-art .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #D5DCE8;animation:spin 60s linear infinite}
+.hero-art .ring.b{inset:14%;border-style:solid;border-color:#EEF1F6}
+.hero-art img.c{position:absolute;inset:24%;width:52%;height:52%;object-fit:contain;filter:drop-shadow(0 18px 30px rgb(15 36 89 / .22))}
+.orb{position:absolute;width:20%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 10px 28px rgb(15 36 89 / .14);display:grid;place-items:center;font-weight:800;font-size:clamp(11px,1.4vw,14px);color:var(--navy);text-align:center;line-height:1.2;padding:6px;border:1px solid var(--line);transition:transform .4s var(--ease)}
+.orb:hover{transform:scale(1.08)}
+.orb.r{color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:320px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">قطاع الوقاية · قوة الإطفاء العام</div>
+      <h1>مشاريع تنقل الوقاية من الورق إلى الرقمي</h1>
+      <p>أربعة مشاريع أساسية ومشاريع مساندة، لكل منها عرض تقديمي تفاعلي وتقرير مختصر، وكلها مترابطة في منظومة واحدة.</p>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="hero-art reveal" aria-hidden="true">
+      <span class="ring"></span><span class="ring b"></span>
+      <img class="c" src="assets/ikhtabar-emblem.png" alt="">
+      <span class="orb" style="top:0;inset-inline-start:40%">الهوية<br>الرقمية</span>
+      <span class="orb r" style="top:40%;inset-inline-start:0">اختبر</span>
+      <span class="orb" style="bottom:0;inset-inline-start:40%">بلاغ</span>
+      <span class="orb r" style="top:40%;inset-inline-end:0">مصاعد<br>السكن</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{padding:clamp(40px,6vw,80px) 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(28px,4vw,42px);font-weight:900;color:var(--navy)}
+.sec-h p{margin:6px 0 0;color:var(--mut)}
+.main-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pcard{position:relative;display:flex;flex-direction:column;text-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;padding:0;color:inherit;text-decoration:none;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .3s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 26px 50px -18px rgb(15 36 89 / .32);border-color:transparent}
+.pcard .cover{aspect-ratio:16/9;overflow:hidden;background:var(--soft);position:relative}
+.pcard .cover img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pcard:hover .cover img{transform:scale(1.05)}
+.pcard .num{position:absolute;top:14px;inset-inline-start:14px;background:var(--red);color:#fff;font-weight:900;border-radius:999px;min-width:38px;height:38px;display:grid;place-items:center;font-size:17px;box-shadow:0 6px 16px rgb(200 16 46 / .35)}
+.pcard .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{font-size:26px;font-weight:900;color:var(--navy)}
+.pcard .tag{font-size:14px;font-weight:700;color:var(--red)}
+.pcard p{margin:0;color:var(--mut)}
+.pcard .go{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy)}
+.pcard .go i{display:inline-block;transition:transform .4s var(--ease);font-style:normal}
+.pcard:hover .go i{transform:translateX(-6px)}
+@media(max-width:760px){.main-grid{grid-template-columns:1fr}}
+.side-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.scard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--soft);border:1px solid transparent;border-radius:18px;padding:0;overflow:hidden;color:inherit;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.scard:hover{transform:translateY(-4px);background:#fff;border-color:var(--line)}
+.scard .cover{aspect-ratio:16/9;overflow:hidden;background:#E9EDF3}
+.scard .cover img{width:100%;height:100%;object-fit:cover}
+.scard .cover.ph{display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:900;font-size:22px}
+.scard .b{padding:14px 18px 18px}
+.scard h3{font-size:19px;font-weight:800;color:var(--navy)}
+.scard p{margin:4px 0 0;color:var(--mut);font-size:15px}
+</style>
+<section class="sec" id="main">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><h2>المشاريع الأساسية</h2><p>مشروع لكل مجموعة من مجموعات الملازمين الأربع</p></div></div>
+    <div class="main-grid" id="mainGrid"></div>
+  </div>
+</section>
+<section class="sec" id="side" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><h2>المشاريع المساندة</h2><p>مشاريع جانبية تخدم المشاريع الأساسية وعمل القطاع</p></div></div>
+    <div class="side-grid" id="sideGrid"></div>
+  </div>
+</section>
+
+<style>
+#links{background:var(--soft)}
+.map{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(14px,3vw,28px);position:relative}
+.map svg{width:100%;height:auto;display:block;overflow:visible}
+.map .node rect{fill:#fff;stroke:var(--line);stroke-width:1.5;transition:fill .3s,stroke .3s}
+.map .node.main rect{fill:var(--navy);stroke:var(--navy)}
+.map .node text{font:700 15px Tajawal,sans-serif;fill:var(--navy);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.map .node.main text{fill:#fff;font-size:17px;font-weight:800}
+.map .node{cursor:pointer}
+.map .node:hover rect,.map .node.on rect{stroke:var(--red);stroke-width:2.5}
+.map path{fill:none;stroke:#C5CEDC;stroke-width:2;stroke-dasharray:6 6;transition:stroke .3s,stroke-width .3s}
+.map path.on{stroke:var(--red);stroke-width:3;stroke-dasharray:0}
+.map .dim{opacity:.25}
+.why{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:15px;transition:border-color .3s,background .3s}
+.why div b{display:block;color:var(--navy);font-size:16px;margin-bottom:2px}
+.why div.on{border-color:var(--red);background:#FFF6F7}
+.hint{color:var(--mut);font-size:14px;margin:10px 0 0}
+</style>
+<section class="sec" id="links">
+  <div class="wrap">
+    <div class="sec-h reveal"><div><h2>كيف ترتبط المشاريع ببعض</h2><p>اضغط على أي مشروع في الخريطة لتظهر علاقاته</p></div></div>
+    <div class="map reveal"><svg id="map" viewBox="0 0 1000 560" role="img" aria-label="خريطة ترابط المشاريع"></svg></div>
+    <div class="why" id="why"></div>
+    <p class="hint">الروابط المعلّمة «مقترح» أفكار للربط لم تُنفّذ بعد.</p>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy);color:#C9D4EA;padding:40px 0}
+footer .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+footer img{height:54px;width:auto}
+footer b{color:#fff;display:block;font-size:18px}
+footer small{margin-inline-start:auto;font-size:14px}
+</style>
+</main>
+
+<style>
+.view{display:none}
+.view.on{display:block;animation:vin .6s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#project .phero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+#project .phero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center;padding-block:clamp(34px,6vw,70px)}
+.back{background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .25);color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;margin-bottom:18px}
+.phero .tag{color:#FF8C9C;font-weight:800}
+.phero h1{font-size:clamp(34px,5.4vw,60px);font-weight:900;margin:8px 0 12px}
+.phero p{color:#C9D4EA;font-size:18px;margin:0;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:17px;border:0;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--red);color:#fff;box-shadow:0 12px 26px -10px rgb(200 16 46 / .8)}
+.btn.g{background:#fff;color:var(--navy)}
+.btn.o{background:transparent;color:#fff;border:1px solid rgb(255 255 255 / .35)}
+.pcover{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgb(0 0 0 / .55);cursor:pointer;transition:transform .6s var(--ease);background:#fff}
+.pcover:hover{transform:scale(1.02) rotate(-.4deg)}
+.pcover img{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:860px){#project .phero .wrap{grid-template-columns:1fr}}
+.rep{padding:clamp(36px,6vw,70px) 0}
+.rep .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px}
+@media(max-width:900px){.rep .wrap{grid-template-columns:1fr}}
+.rep h2{font-size:30px;font-weight:900;color:var(--navy);margin-bottom:6px}
+.rep .lead{font-size:20px;font-weight:700;margin:0 0 24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:0 0 28px}
+.kpis div{background:var(--soft);border-radius:16px;padding:16px 18px}
+.kpis b{display:block;font-size:32px;font-weight:900;color:var(--red);line-height:1.1}
+.kpis span{font-size:14px;color:var(--mut)}
+.blk{margin-bottom:24px}
+.blk h3{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.blk h3::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--red);flex:none}
+.blk ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.blk li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.steps{display:grid;gap:0;counter-reset:s}
+.steps li{position:relative;padding-inline-start:52px!important;border:0!important;background:none!important}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:6px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.steps li::after{content:"";position:absolute;inset-inline-start:16px;top:42px;bottom:-6px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+aside.card{background:var(--soft);border-radius:20px;padding:22px;align-self:start;position:sticky;top:90px}
+aside.card h3{font-size:18px;font-weight:800;color:var(--navy);margin-bottom:10px}
+aside.card ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:6px}
+aside.card li{font-size:15px}
+aside.card .lk{display:flex;flex-direction:column;gap:8px}
+aside.card .lk a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;font-weight:700;color:var(--navy);min-height:44px}
+aside.card .lk a:hover{border-color:var(--red)}
+.copyb{margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;font-weight:700;color:var(--navy)}
+</style>
+<section class="view" id="project" aria-live="polite">
+  <div class="phero"><div class="wrap">
+    <div>
+      <button class="back" type="button" data-go="home">→ كل المشاريع</button>
+      <div class="tag" id="pTag"></div>
+      <h1 id="pName"></h1>
+      <p id="pShort"></p>
+      <div class="cta" id="pCta"></div>
+    </div>
+    <div class="pcover" id="pCover" role="button" tabindex="0" aria-label="ابدأ العرض"><img id="pCoverImg" alt=""></div>
+  </div></div>
+  <div class="rep"><div class="wrap">
+    <article id="pRep"></article>
+    <aside class="card" id="pAside"></aside>
+  </div></div>
+</section>
+
+<style>
+#deck{position:fixed;inset:0;z-index:40;background:#0A1430;display:none;flex-direction:column;color:#fff}
+#deck.on{display:flex;animation:dIn .5s var(--ease)}
+@keyframes dIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.dbar{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:60px}
+.dbar .t{font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar .cnt{direction:ltr;unicode-bidi:isolate;margin-right:auto;color:#AFBEDC;font-size:15px;font-variant-numeric:tabular-nums}
+.ib{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgb(255 255 255 / .18);background:rgb(255 255 255 / .06);color:#fff;font-weight:800;display:inline-grid;place-items:center;padding:0 12px}
+.ib:hover{background:rgb(255 255 255 / .14)}
+.stage{position:relative;flex:1;display:grid;place-items:center;padding:0 clamp(8px,5vw,80px);overflow:hidden;touch-action:pan-y}
+.frame{position:relative;width:min(100%,calc((100vh - 170px) * 16 / 9));aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgb(0 0 0 / .5)}
+.frame .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;opacity:0;transition:opacity .55s var(--ease),transform .65s var(--ease)}
+.frame .sl.cur{opacity:1;transform:none}
+.frame .sl.fwd{transform:translateX(-4%) scale(1.02)}
+.frame .sl.bwd{transform:translateX(4%) scale(1.02)}
+.nav{display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255 / .12);color:#fff;font-size:22px;font-weight:900;backdrop-filter:blur(6px)}
+.nav:hover{background:var(--red)}
+.nav.prev{inset-inline-start:12px}.nav.next{inset-inline-end:12px}
+.prog{height:4px;background:rgb(255 255 255 / .1)}
+.prog i{display:block;height:100%;background:var(--red);transition:width .5s var(--ease)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:10px 14px 14px;scrollbar-width:thin}
+.strip button{flex:none;width:112px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:2px solid transparent;padding:0;background:#fff;opacity:.55;transition:opacity .3s,border-color .3s,transform .3s}
+.strip button img{width:100%;height:100%;object-fit:cover}
+.strip button[aria-current=true]{opacity:1;border-color:var(--red);transform:translateY(-2px)}
+.strip button:hover{opacity:1}
+#grid{position:absolute;inset:60px 0 0;background:#0A1430;overflow:auto;padding:16px;display:none;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start;z-index:2}
+#grid.on{display:grid}
+#grid button{border:2px solid transparent;border-radius:8px;overflow:hidden;padding:0;background:#fff;position:relative}
+#grid button span{position:absolute;bottom:6px;inset-inline-start:6px;background:var(--navy);color:#fff;font-size:12px;border-radius:6px;padding:1px 7px}
+#grid button:hover{border-color:var(--red)}
+.vbadge{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;z-index:2}
+@media(max-width:640px){.strip{display:none}.nav{width:44px;height:44px}.dbar .t{font-size:15px}}
+</style>
+<div id="deck" role="dialog" aria-modal="true" aria-label="العرض التقديمي">
+  <div class="dbar">
+    <button class="ib" type="button" id="dClose" aria-label="إغلاق العرض">✕</button>
+    <span class="t" id="dTitle"></span>
+    <span class="cnt" id="dCnt"></span>
+    <button class="ib" type="button" id="dGrid" aria-label="كل الشرائح">▦</button>
+    <button class="ib" type="button" id="dFull" aria-label="ملء الشاشة">⛶</button>
+  </div>
+  <div class="prog"><i id="dProg"></i></div>
+  <div class="stage" id="stage">
+    <div class="frame" id="frame"></div>
+    <button class="nav prev" type="button" id="dPrev" aria-label="الشريحة السابقة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="nav next" type="button" id="dNext" aria-label="الشريحة التالية"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div id="grid"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/ikhtabar-white.png" alt="">
+    <img src="assets/kff-emblem.png" alt="">
+    <span><b>مشاريع قطاع الوقاية</b>قوة الإطفاء العام</span>
+    <small>آخر تحديث: ديسمبر 2026</small>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=window.PROJECTS, LINKS=window.CONNECTIONS;
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pad=n=>String(n).padStart(2,"0");
+const cover=p=>p.deck?`decks/${p.deck.id}/s/01.webp`:p.cover;
+
+/* intro */
+const intro=$("intro");
+function endIntro(){intro.classList.add("out");setTimeout(()=>intro.classList.add("gone"),1100);try{sessionStorage.setItem("introSeen","1")}catch(e){}}
+let seen=false;try{seen=sessionStorage.getItem("introSeen")==="1"}catch(e){}
+if(seen||rm||location.hash.length>1){intro.classList.add("gone")}else{setTimeout(endIntro,2600)}
+$("skip").addEventListener("click",endIntro);
+
+/* home */
+const mains=P.filter(p=>p.main), sides=P.filter(p=>!p.main);
+const slideCount=P.reduce((a,p)=>a+(p.deck?p.deck.n:0),0);
+$("nums").innerHTML=[[mains.length,"مشاريع أساسية","r"],[sides.length,"مشاريع مساندة",""],[slideCount,"شريحة عرض تفاعلية",""],[4,"مجموعات عمل",""]].map(([n,l,c])=>`<div><b class="${c}" data-n="${n}">0</b>${l}</div>`).join("");
+$("mainGrid").innerHTML=mains.map((p,i)=>`<a class="pcard reveal" href="#${p.id}" style="transition-delay:${i*90}ms"><div class="cover"><img src="${cover(p)}" alt="" loading="lazy"><span class="num">${i+1}</span></div><div class="body"><span class="tag">${esc(p.group)}</span><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><span class="go">${p.external?"افتح العرض":"ادخل المشروع"} <i>←</i></span></div></a>`).join("");
+$("sideGrid").innerHTML=sides.map((p,i)=>`<a class="scard reveal" href="#${p.id}" style="text-decoration:none;transition-delay:${i*60}ms"><div class="cover${cover(p)?"":" ph"}">${cover(p)?`<img src="${cover(p)}" alt="" loading="lazy">`:esc(p.name)}</div><div class="b"><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div></a>`).join("");
+
+/* counters + reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);
+  e.target.querySelectorAll("[data-n]").forEach(b=>{const n=+b.dataset.n;if(rm){b.textContent=n;return}let t0;const f=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.15});
+const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
+watch();
+addEventListener("scroll",()=>$("hdr").classList.toggle("sc",scrollY>10),{passive:true});
+
+/* map */
+const svg=$("map"), NS="http://www.w3.org/2000/svg";
+const pos=Object.fromEntries(P.map(p=>[p.id,p.map]));
+let html="";
+LINKS.forEach((l,i)=>{const a=pos[l[0]],b=pos[l[1]];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-40;html+=`<path data-i="${i}" d="M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}"/>`});
+P.forEach(p=>{const [x,y]=p.map,w=p.main?190:170,h=p.main?58:48;html+=`<g class="node${p.main?" main":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${x}" y="${y+1}">${esc(p.mapName||p.name)}</text></g>`});
+svg.innerHTML=html;
+const why=$("why");
+function showLinks(id){
+  const rel=LINKS.map((l,i)=>[l,i]).filter(([l])=>!id||l[0]===id||l[1]===id);
+  svg.querySelectorAll("path").forEach(pa=>pa.classList.toggle("on",!!id&&rel.some(([,i])=>i==pa.dataset.i)));
+  const ids=new Set(rel.flatMap(([l])=>[l[0],l[1]]));
+  svg.querySelectorAll(".node").forEach(n=>{n.classList.toggle("on",n.dataset.id===id);n.classList.toggle("dim",!!id&&!ids.has(n.dataset.id))});
+  const nm=k=>P.find(p=>p.id===k).name;
+  if(!id){why.innerHTML=`<div><b>${LINKS.length} روابط بين ${P.length} مشاريع</b>اضغط على أي مشروع في الخريطة لتظهر علاقاته وسببها.</div>`;return}
+  why.innerHTML=rel.map(([l])=>`<div class="${id?"on":""}"><b>${esc(nm(l[0]))} ← ${esc(nm(l[1]))}</b>${esc(l[2])}</div>`).join("");
+}
+showLinks(null);
+let sel=null;
+svg.addEventListener("click",e=>{const g=e.target.closest(".node");if(!g)return;sel=sel===g.dataset.id?null:g.dataset.id;showLinks(sel)});
+svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".node");if(!g)return;e.preventDefault();sel=sel===g.dataset.id?null:g.dataset.id;showLinks(sel)});
+svg.addEventListener("dblclick",e=>{const g=e.target.closest(".node");if(g)location.hash=g.dataset.id});
+
+/* project page */
+let cur=null;
+function renderProject(p){
+  cur=p;
+  $("pTag").textContent=(p.main?"مشروع أساسي · ":"مشروع مساند · ")+p.group;
+  $("pName").textContent=p.name; $("pShort").textContent=p.short;
+  const c=cover(p);
+  $("pCover").style.display=c?"":"none"; if(c)$("pCoverImg").src=c;
+  let cta="";
+  if(p.deck)cta+=`<button class="btn p" type="button" data-open>ابدأ العرض التفاعلي ▶</button>`;
+  if(p.external)cta+=`<a class="btn p" href="${esc(p.external)}" target="_blank" rel="noopener">افتح العرض التفاعلي ↗</a>`;
+  cta+=`<a class="btn o" href="#report">التقرير المختصر ↓</a>`;
+  $("pCta").innerHTML=cta;
+  const R=p.report;
+  $("pRep").innerHTML=`<span id="report"></span><h2>التقرير المختصر</h2><p class="lead">${esc(R.summary)}</p>`+
+    (R.kpis?`<div class="kpis">${R.kpis.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>`:"")+
+    R.blocks.map(([h,items,kind])=>`<div class="blk"><h3>${esc(h)}</h3><ul class="${kind==="steps"?"steps":""}">${items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")+
+    `<button class="copyb" type="button" id="copy">انسخ التقرير</button>`;
+  const rel=LINKS.filter(l=>l[0]===p.id||l[1]===p.id).map(l=>{const o=l[0]===p.id?l[1]:l[0];return `<li>• <a href="#${o}">${esc(P.find(x=>x.id===o).name)}</a></li>`}).join("");
+  $("pAside").innerHTML=`<h3>فريق العمل</h3><ul>${p.team.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`+
+    (rel?`<h3>مرتبط بـ</h3><ul>${rel}</ul>`:"")+
+    (p.links&&p.links.length?`<h3>روابط</h3><div class="lk">${p.links.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span>↗</span></a>`).join("")}</div>`:"");
+  $("copy").addEventListener("click",async()=>{const txt=[p.name,p.group,"",R.summary,"",...(R.kpis||[]).map(([n,l])=>`${n} ${l}`),"",...R.blocks.flatMap(([h,it])=>[h+":",...it.map(t=>"- "+t),""]),"الفريق: "+p.team.join("، ")].join("\n");try{await navigator.clipboard.writeText(txt);$("copy").textContent="تم النسخ ✓"}catch(e){$("copy").textContent="تعذّر النسخ"}});
+}
+$("pCta").addEventListener("click",e=>{if(e.target.closest("[data-open]"))openDeck(cur,0)});
+$("pCover").addEventListener("click",()=>{if(cur.deck)openDeck(cur,0);else if(cur.external)window.open(cur.external,"_blank","noopener")});
+$("pCover").addEventListener("keydown",e=>{if(e.key==="Enter")$("pCover").click()});
+
+/* router */
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const p=P.find(x=>x.id===h);
+  if(document.getElementById("deck").classList.contains("on"))closeDeck();
+  if(p){$("home").style.display="none";document.querySelector("footer").style.display="";$("project").classList.add("on");renderProject(p);scrollTo({top:0,behavior:"instant"});}
+  else{$("project").classList.remove("on");$("home").style.display="";if(["main","side","links"].includes(h))setTimeout(()=>$(h).scrollIntoView({behavior:rm?"auto":"smooth"}),30);}
+  watch();
+}
+addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go=home]");if(!g)return;const href=g.getAttribute("href")||"#";if(href==="#"){e.preventDefault();history.pushState(null,"",location.pathname);route();scrollTo({top:0,behavior:rm?"auto":"smooth"})}else if(g.classList.contains("back")){history.pushState(null,"",location.pathname);route()}});
+route();
+
+/* deck viewer */
+const deck=$("deck"),frame=$("frame"),strip=$("strip"),grid=$("grid");
+let D=null,idx=0,lastFocus=null;
+const src=(d,i)=>`decks/${d.id}/s/${pad(i+1)}.webp`, th=(d,i)=>`decks/${d.id}/s/t${pad(i+1)}.webp`;
+function openDeck(p,i){
+  D=p.deck;lastFocus=document.activeElement;
+  $("dTitle").textContent=p.name;
+  frame.innerHTML="";
+  strip.innerHTML=Array.from({length:D.n},(_,k)=>`<button type="button" data-i="${k}" aria-label="الشريحة ${k+1}"><img src="${th(D,k)}" alt="" loading="lazy"></button>`).join("");
+  grid.innerHTML=Array.from({length:D.n},(_,k)=>`<button type="button" data-i="${k}" aria-label="الشريحة ${k+1}"><img src="${th(D,k)}" alt="" loading="lazy"><span>${k+1}</span></button>`).join("");
+  grid.classList.remove("on");
+  deck.classList.add("on");document.body.style.overflow="hidden";
+  idx=-1;go(i||0);$("dNext").focus();
+}
+function closeDeck(){deck.classList.remove("on");document.body.style.overflow="";frame.innerHTML="";if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(lastFocus)lastFocus.focus()}
+function make(i){
+  const v=D.videos&&D.videos[i+1];
+  let el;
+  if(v){el=document.createElement("video");el.src=`decks/${D.id}/s/${v}`;el.poster=src(D,i);el.controls=true;el.playsInline=true;el.preload="metadata";if(!rm){el.muted=false;}}
+  else{el=document.createElement("img");el.src=src(D,i);el.alt=`الشريحة ${i+1}`;el.decoding="async"}
+  el.className="sl";return el;
+}
+function go(i){
+  if(!D)return;i=Math.max(0,Math.min(D.n-1,i));if(i===idx)return;
+  const dir=i>idx?"fwd":"bwd";const old=frame.querySelector(".sl.cur");
+  const el=make(i);el.classList.add(dir);frame.appendChild(el);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{el.classList.add("cur");el.classList.remove(dir)}));
+  if(old){old.classList.remove("cur");old.classList.add(dir==="fwd"?"bwd":"fwd");if(old.tagName==="VIDEO")old.pause();setTimeout(()=>old.remove(),700)}
+  if(el.tagName==="VIDEO"&&!rm){el.play().catch(()=>{})}
+  const b=frame.querySelector(".vbadge");if(b)b.remove();
+  if(el.tagName==="VIDEO"){const s=document.createElement("span");s.className="vbadge";s.textContent="فيديو";frame.appendChild(s)}
+  idx=i;
+  $("dCnt").textContent=`${i+1} / ${D.n}`;$("dProg").style.width=((i+1)/D.n*100)+"%";
+  strip.querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-current",k===i));
+  const t=strip.children[i];if(t)t.scrollIntoView({block:"nearest",inline:"center",behavior:rm?"auto":"smooth"});
+  [i+1,i+2,i-1].forEach(k=>{if(k>=0&&k<D.n){const im=new Image();im.src=src(D,k)}});
+}
+$("dPrev").addEventListener("click",()=>go(idx-1));
+$("dNext").addEventListener("click",()=>go(idx+1));
+$("dClose").addEventListener("click",closeDeck);
+$("dGrid").addEventListener("click",()=>grid.classList.toggle("on"));
+$("dFull").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else deck.requestFullscreen?.().catch(()=>{})});
+strip.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+grid.addEventListener("click",e=>{const b=e.target.closest("button");if(b){grid.classList.remove("on");go(+b.dataset.i)}});
+frame.addEventListener("click",e=>{if(e.target.tagName==="VIDEO")return;const r=frame.getBoundingClientRect();(e.clientX<r.left+r.width/2)?go(idx+1):go(idx-1)});
+document.addEventListener("keydown",e=>{
+  if(!deck.classList.contains("on"))return;
+  if(e.key==="Escape"){if(grid.classList.contains("on"))grid.classList.remove("on");else closeDeck();return}
+  if(e.key==="ArrowLeft"||e.key==="PageDown"||(e.key===" "&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="VIDEO")){e.preventDefault();go(idx+1)}
+  else if(e.key==="ArrowRight"||e.key==="PageUp"){e.preventDefault();go(idx-1)}
+  else if(e.key==="Home"){go(0)}else if(e.key==="End"){go(D.n-1)}
+  else if(e.key==="f"||e.key==="F"){$("dFull").click()}
+  else if(e.key==="g"||e.key==="G"){$("dGrid").click()}
+});
+let sx=null;
+$("stage").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+$("stage").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)dx>0?go(idx+1):go(idx-1);sx=null});
+}
+</script>
+</body>
+</html>

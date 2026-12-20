@@ -1,6 +1,6 @@
 DECK({
-title:'نظام أرشفة المعاملات — العرض التفاعلي', brand:'الأرشفة الإلكترونية', logo:'../../assets/kff-emblem.png', back:'../../#archive',
-art:['../../assets/kff-emblem.png'],
+title:'نظام أرشفة المعاملات — العرض التفاعلي', brand:'الأرشفة الإلكترونية', logo:'../../assets/mark-navy.png', back:'../../#archive',
+art:['../../assets/mark-white.png'],
 chapters:['الفرق','الترقيم والأكواد','الغلاف والبحث'],
 slides:[
 {ch:0,type:'cover',org:'مشروع الأرشفة الإلكترونية',title:'نظام أرشفة المعاملات',sub:'نظام متكامل لإدخال المعاملات الجديدة وتصنيفها وتسهيل الوصول للمعاملات القديمة'},

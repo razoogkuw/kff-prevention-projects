@@ -1,7 +1,7 @@
 const PK='الأسعار كما يعلنها المزود (ديسمبر 2026)، بسعر صرف تقريبي 1 دولار = 0.307 د.ك، والتكلفة النهائية للباقة المخصصة بعرض سعر رسمي.';
 DECK({
-title:'اختبر — العرض التفاعلي', brand:'اختبر', logo:'../../assets/ikhtabar-emblem.png', back:'../../#ikhtabar',
-art:['../../assets/ikhtabar-emblem.png','../../assets/kff-emblem.png'],
+title:'اختبر — العرض التفاعلي', brand:'اختبر', logo:'../../assets/mark-navy.png', back:'../../#ikhtabar',
+art:['../../assets/mark-white.png'],
 chapters:['المدخل','المشكلة','الحل المقترح','الأثر والتوسع','الملحق'],
 slides:[
 {ch:0,type:'cover',org:'قوة الإطفاء العام · قطاع الوقاية · مكتب اعتماد مقاولي وتجار معدات الإطفاء',title:'اختبر',sub:'مشروع لتحويل اختبارات اعتماد المهندسين إلى اختبارات إلكترونية',teamLabel:'إعداد',

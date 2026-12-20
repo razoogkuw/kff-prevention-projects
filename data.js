@@ -36,7 +36,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"lift", main:true, theme:{acc:"#2557A8",tint:"#EAF0FA",scene:"lift",tag:"سلامة المصاعد"}, group:"المجموعة الثالثة", name:"حوادث المصاعد في السكن الخاص", mapName:"مصاعد السكن الخاص",
+  id:"lift", main:true, theme:{acc:"#2557A8",tint:"#EAF0FA",scene:"lift",tag:"سلامة المصاعد"}, group:"المجموعة الثالثة", name:"حوادث المصاعد في السكن الخاص", mapName:"المصاعد",
   short:"خفض حوادث المصاعد وبلاغات الاحتجاز في السكن الخاص، بإخضاعه للرقابة ومتابعة كل مصعد.",
   external:"p/lift/", cover:"assets/cover-lift.webp", map:[150,280],
   team:["ملازم حسين الخياط","ملازم سعود النمش"],
@@ -69,7 +69,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"qbank", main:false, group:"مشروع مشترك بين المجموعات", name:"بنك الأسئلة", mapName:"بنك الأسئلة",
+  id:"qbank", main:false, theme:{acc:"#5B3FA6",tint:"#F0ECFA",scene:"qbank",tag:"أسئلة الاعتماد"}, group:"مشروع مشترك بين المجموعات", name:"بنك الأسئلة", mapName:"بنك الأسئلة",
   short:"بنك أسئلة موثوق بالعربية والإنجليزية من كتب الاشتراطات، يغذّي اختبارات الاعتماد.",
   external:"p/qbank/", cover:"assets/cover-qbank.webp", map:[890,470],
   team:["مدير المشروع: ملازم ضاري الزنكي","المجموعات الأربع (كتاب لكل مجموعة)"],
@@ -83,7 +83,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"codes", main:false, group:"مشروع مساند", name:"آلية الإضافة على كود قوة الإطفاء", mapName:"آلية الإضافة على الكود",
+  id:"codes", main:false, theme:{acc:"#0B6E78",tint:"#E6F4F5",scene:"codes",tag:"تطوير الكود"}, group:"مشروع مساند", name:"آلية الإضافة على كود قوة الإطفاء", mapName:"آلية الإضافة على الكود",
   short:"سد نقص الكود الكويتي بمواضيع جديدة من المصادر العالمية المعتمدة، بنفس صيغته الرسمية.",
   external:"p/codes/", cover:"assets/cover-codes.webp", map:[330,80],
   team:["ملازم ضاري الزنكي","ملازم عبدالرزاق العبدالرزاق","ملازم أحمد العليوي"],
@@ -99,7 +99,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"cladding", main:false, group:"مشروع مساند", name:"فحص التكسيات الخارجية", mapName:"فحص التكسيات",
+  id:"cladding", main:false, theme:{acc:"#B24A1E",tint:"#FBEEE7",scene:"cladding",tag:"فحص ميداني"}, group:"مشروع مساند", name:"فحص التكسيات الخارجية", mapName:"فحص التكسيات",
   short:"فحص موحّد وسريع لتكسيات الواجهات من الهاتف، بحكم مبني على الكود واشتراطات IBC.",
   external:"p/cladding/", cover:"assets/cover-cladding.webp", map:[110,80],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عبدالرحمن العيدان"],
@@ -114,7 +114,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"archive", main:false, group:"مشروع مساند", name:"نظام أرشفة المعاملات", mapName:"نظام الأرشفة",
+  id:"archive", main:false, theme:{acc:"#3D5A80",tint:"#EAF0F6",scene:"archive",tag:"أرشفة رقمية"}, group:"مشروع مساند", name:"نظام أرشفة المعاملات", mapName:"نظام الأرشفة",
   short:"أرشيف رقمي مصنّف لمعاملات القطاع، يسهّل الوصول لأي معاملة قديمة أو جديدة.",
   external:"p/archive/", cover:"assets/cover-archive.webp", map:[790,80],
   team:["فريق الإدخال","فريق التصنيف","فريق الربط"],
@@ -129,7 +129,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"humat", main:false, group:"مشروع مساند", name:"حملة حماة الغد", mapName:"حماة الغد",
+  id:"humat", main:false, theme:{acc:"#9A6B00",tint:"#FBF4E0",scene:"humat",tag:"توعية الأطفال"}, group:"مشروع مساند", name:"حملة حماة الغد", mapName:"حماة الغد",
   short:"غرس ثقافة السلامة لدى الأطفال من 9 إلى 12 سنة بمحتوى توعوي مصوّر.",
   cover:"assets/cover-humat.webp", map:[560,80],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عبدالرحمن العيدان"],
@@ -142,7 +142,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"muejam", main:false, group:"مشروع مساند", name:"معجم الوقاية", mapName:"معجم الوقاية",
+  id:"muejam", main:false, theme:{acc:"#3949AB",tint:"#ECEEFA",scene:"muejam",tag:"مساعد ذكي"}, group:"مشروع مساند", name:"معجم الوقاية", mapName:"معجم الوقاية",
   short:"إجابة سريعة وموثوقة عن أسئلة الكود من نصوص كودات قوة الإطفاء مباشرة.",
   cover:"assets/cover-muejam.webp", map:[670,470],
   team:["ملازم عبدالرزاق العبدالرزاق"],

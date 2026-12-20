@@ -1,6 +1,6 @@
 DECK({
-title:'بلاغ — العرض التفاعلي', brand:'بلاغ', logo:'../../assets/ikhtabar-emblem.png', back:'../../#balagh',
-art:['../../assets/ikhtabar-emblem.png','../../assets/kff-emblem.png'],
+title:'بلاغ — العرض التفاعلي', brand:'بلاغ', logo:'../../assets/mark-navy.png', back:'../../#balagh',
+art:['../../assets/mark-white.png'],
 chapters:['الافتتاح','المشكلة','الحل: منصة بلاغ','الأثر والخطة','مقترحات التوسع'],
 slides:[
 {ch:0,type:'cover',org:'مقترح تطوير · قوة الإطفاء العام',title:'من الرصد اليدوي إلى الربط الآلي',sub:'منصة «بلاغ»: الإخطار الميداني موثّق بالصورة والموقع والوقت'},

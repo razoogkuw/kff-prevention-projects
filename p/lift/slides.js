@@ -1,6 +1,6 @@
 DECK({
-title:'حوادث المصاعد في السكن الخاص — العرض التفاعلي', brand:'مصاعد السكن الخاص', logo:'../../assets/kff-emblem.png', back:'../../#lift',
-art:['../../assets/kff-emblem.png'],
+title:'حوادث المصاعد في السكن الخاص — العرض التفاعلي', brand:'المصاعد', logo:'../../assets/mark-navy.png', back:'../../#lift',
+art:['../../assets/mark-white.png'],
 chapters:['المشكلة','الأسباب','الحل التشريعي','الحل العملي','الأثر والخلاصة'],
 slides:[
 {ch:0,type:'cover',org:'قوة الإطفاء العام · قطاع الوقاية',title:'حوادث المصاعد في السكن الخاص',sub:''},

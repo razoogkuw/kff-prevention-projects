@@ -125,25 +125,56 @@ nav.main a:hover{background:var(--soft);color:var(--ink)}
 .scard p{font-size:14.5px;color:var(--mute);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* map */
-.mapbox{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
-@media(max-width:900px){.mapbox{grid-template-columns:1fr}}
-.mapsvg{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;overflow-x:auto}
-#map{display:block;width:100%;min-width:640px;height:auto}
-#map path{fill:none;stroke:#cdd5e3;stroke-width:1.6;transition:stroke .3s,stroke-width .3s,opacity .3s}
-#map path.on{stroke:var(--red);stroke-width:3}
+.mapsvg{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 16px}
+#map{display:block;width:100%;height:auto}
+.mhint{display:none;font-size:14px;color:var(--mute);padding:0 6px 6px}
+@media(max-width:760px){.mapsvg{padding:8px 0 12px}.mscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}#map{width:860px;max-width:none}.mhint{display:block}.legend{padding-inline:12px}}
+#map .band{fill:var(--soft)}
+#map .ln{fill:none;stroke:#aab5cb;stroke-width:2.4;transition:stroke .3s,stroke-width .3s,opacity .3s}
+#map .ln.p{stroke-dasharray:8 7}
+#map .hit{fill:none;stroke:transparent;stroke-width:18;cursor:pointer}
+#map .bd{cursor:pointer;transition:opacity .3s}
+#map .bd circle{fill:#fff;stroke:#aab5cb;stroke-width:1.8;transition:fill .3s,stroke .3s}
+#map .bd text{font:700 13px var(--disp);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#map .on.ln{stroke:var(--red);stroke-width:3.6}
+#map .bd.on circle{fill:var(--red);stroke:var(--red)}
+#map .bd.on text{fill:#fff}
+#map .ln.dim,#map .bd.dim{opacity:.14}
+#map .node.dim rect{fill:#fff;stroke:#e6eaf1}
+#map .node.main.dim rect{fill:#e3e8f1;stroke:#e3e8f1}
+#map .node.dim text{fill:#b3bccd}
+#map .node:focus:not(:focus-visible),#map .bd:focus:not(:focus-visible){outline:none}
 #map .node{cursor:pointer;transition:opacity .3s}
-#map .node rect{fill:#fff;stroke:#c9d1e0;stroke-width:1.5;transition:fill .3s,stroke .3s}
-#map .node text{font-family:var(--disp);font-size:15px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+#map .node rect{fill:#fff;stroke:#c3ccdc;stroke-width:1.6;transition:fill .3s,stroke .3s}
+#map .node text{font-family:var(--disp);font-size:15px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #map .node.main rect{fill:var(--navy);stroke:var(--navy)}
 #map .node.main text{fill:#fff;font-size:16.5px;font-weight:700}
 #map .node.on rect{fill:var(--red);stroke:var(--red)}
 #map .node.on text{fill:#fff}
-#map .node.dim{opacity:.28}
-#why{display:grid;gap:10px}
-#why div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.7}
-#why b{display:block;font-family:var(--disp);font-weight:700;font-size:15.5px;margin-bottom:2px}
-#why div.on{border-inline-start:4px solid var(--red)}
-#why a{font-weight:700;color:var(--red);text-decoration:none}
+#map .node:hover rect{stroke:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px 8px 0;font-size:14.5px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+i.ln{display:inline-block;width:30px;border-top:2.6px solid #8794b0}
+i.ln.d{border-top-style:dashed}
+i.nd{display:inline-block;width:28px;height:14px;border-radius:999px;border:1.6px solid #c3ccdc;background:#fff}
+i.nd.m{background:var(--navy);border-color:var(--navy)}
+.wstat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 12px;min-height:46px;font-size:16px}
+.wstat b{font-family:var(--disp);font-weight:700}
+.wstat a{font-weight:700;color:var(--red);text-decoration:none}
+.wstat button{margin-inline-start:auto;background:#fff;border:1px solid var(--line);border-radius:999px;min-height:42px;padding:0 18px;font-weight:600}
+.wstat button:hover{border-color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.wgrid{grid-template-columns:1fr}.wstat{display:none}}
+.wg h3{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:17px;margin-bottom:10px}
+.wg h3 small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--mute)}
+.wg>div{display:grid;gap:8px}
+.wi{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.7;color:#27324f;transition:border-color .3s,opacity .3s,box-shadow .3s}
+.wi:hover{border-color:#9aa6bf}
+.wi .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.6px solid #aab5cb;font:700 13.5px var(--disp);color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.wi b{display:block;font-family:var(--disp);font-weight:700;font-size:15.5px;color:var(--ink);margin-bottom:2px}
+.wi.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.wi.on .n{background:var(--red);border-color:var(--red);color:#fff}
+.wi.dim{opacity:.4}
 
 /* project view */
 #project{display:none}
@@ -279,11 +310,12 @@ footer small{margin-inline-start:auto;color:var(--mute);font-size:14px}
 
   <section class="sec alt" id="links">
     <div class="wrap">
-      <div class="sec-h"><div><h2>كيف ترتبط المشاريع ببعض</h2><p>اضغط على أي مشروع في الخريطة لتظهر علاقاته وسببها</p></div></div>
-      <div class="mapbox">
-        <div class="mapsvg"><svg id="map" viewBox="0 0 1000 580" role="group" aria-label="خريطة ترابط المشاريع"></svg></div>
-        <div id="why" aria-live="polite"></div>
+      <div class="sec-h"><div><h2>كيف ترتبط المشاريع ببعض</h2><p>المشاريع الأساسية في الوسط والمساندة حولها، وكل رابط له رقم وسببه مكتوب تحت الخريطة. اضغط على مشروع أو رقم لتركّز عليه.</p></div></div>
+      <div class="mapsvg">
+        <div class="mhint">اسحب الخريطة يميناً ويساراً لترى كل المشاريع</div><div class="mscroll"><svg id="map" viewBox="0 0 1000 545" role="group" aria-label="خريطة ترابط المشاريع"></svg></div>
+        <div class="legend"><span><i class="nd m"></i>مشروع أساسي</span><span><i class="nd"></i>مشروع مساند</span><span><i class="ln"></i>رابط قائم</span><span><i class="ln d"></i>رابط مقترح</span></div>
       </div>
+      <div id="why"></div>
     </div>
   </section>
 </main>
@@ -348,26 +380,38 @@ io.observe($("nums"));
 addEventListener("scroll",()=>$("hdr").classList.toggle("sc",scrollY>10),{passive:true});
 
 /* map */
-const svg=$("map");
+const svg=$("map"), why=$("why"), nm=k=>P.find(p=>p.id===k).name;
+const isP=l=>/\(مقترح/.test(l[2]), clean=t=>t.replace(/\s*\(مقترح[^)]*\)/,"");
 const pos=Object.fromEntries(P.map(p=>[p.id,p.map]));
-let html="";
-LINKS.forEach((l,i)=>{const a=pos[l[0]],b=pos[l[1]];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-40;html+=`<path data-i="${i}" d="M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}"/>`});
-P.forEach(p=>{const [x,y]=p.map,w=p.main?196:176,h=p.main?60:50;html+=`<g class="node${p.main?" main":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${x}" y="${y+1}">${esc(p.mapName||p.name)}</text></g>`});
-svg.innerHTML=html;
-const why=$("why"), nm=k=>P.find(p=>p.id===k).name;
-function showLinks(id){
-  const rel=LINKS.map((l,i)=>[l,i]).filter(([l])=>!id||l[0]===id||l[1]===id);
-  svg.querySelectorAll("path").forEach(pa=>pa.classList.toggle("on",!!id&&rel.some(([,i])=>i==pa.dataset.i)));
-  const ids=new Set(rel.flatMap(([l])=>[l[0],l[1]]));
-  svg.querySelectorAll(".node").forEach(n=>{n.classList.toggle("on",n.dataset.id===id);n.classList.toggle("dim",!!id&&!ids.has(n.dataset.id))});
-  if(!id){why.innerHTML=`<div><b>${LINKS.length} روابط بين ${P.length} مشاريع</b>اضغط على أي مشروع في الخريطة لتظهر علاقاته وسببها.</div>`;return}
-  why.innerHTML=`<div><b>${esc(nm(id))}</b><a href="#${id}">ادخل المشروع ←</a></div>`+(rel.length?rel.map(([l])=>`<div class="on"><b>${esc(nm(l[0]))} ← ${esc(nm(l[1]))}</b>${esc(l[2])}</div>`).join(""):`<div>لا توجد روابط مسجلة لهذا المشروع.</div>`);
-}
-showLinks(null);
+let L="",B="",N=`<rect class="band" x="18" y="234" width="964" height="92" rx="46"/>`;
+LINKS.forEach((l,i)=>{const a=pos[l[0]],b=pos[l[1]];let d,m;
+  if(a[1]===b[1]&&Math.abs(a[0]-b[0])>300){const c=[(a[0]+b[0])/2,a[1]+200];d=`M${a} Q${c} ${b}`;m=[(a[0]+2*c[0]+b[0])/4,(a[1]+2*c[1]+b[1])/4]}
+  else{d=`M${a} L${b}`;m=[(a[0]+b[0])/2,(a[1]+b[1])/2]}
+  const lab=`${nm(l[0])} و${nm(l[1])}`;
+  L+=`<path class="ln${isP(l)?" p":""}" data-i="${i}" d="${d}"/><path class="hit" data-i="${i}" d="${d}"/>`;
+  B+=`<g class="bd" data-i="${i}" tabindex="0" role="button" aria-label="الرابط ${i+1}: ${esc(lab)}"><circle cx="${m[0]}" cy="${m[1]}" r="13"/><text x="${m[0]}" y="${m[1]+1}">${i+1}</text></g>`});
+P.forEach(p=>{const [x,y]=p.map,w=p.main?200:186,h=p.main?62:50;N+=`<g class="node${p.main?" main":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${x}" y="${y+1}">${esc(p.mapName||p.name)}</text></g>`});
+svg.innerHTML=`<g>${N.split("<g")[0]}</g>`+L+N.slice(N.indexOf("<g"))+B;
+const item=i=>{const l=LINKS[i];return `<button type="button" class="wi" data-i="${i}"><span class="n">${i+1}</span><span><b>${esc(nm(l[0]))} ← ${esc(nm(l[1]))}</b>${esc(clean(l[2]))}</span></button>`};
+const real=LINKS.map((l,i)=>i).filter(i=>!isP(LINKS[i])), prop=LINKS.map((l,i)=>i).filter(i=>isP(LINKS[i]));
+why.innerHTML=`<div class="wstat" id="wstat" aria-live="polite"></div><div class="wgrid"><div class="wg"><h3><i class="ln"></i>روابط قائمة <small>${real.length}</small></h3><div>${real.map(item).join("")}</div></div><div class="wg"><h3><i class="ln d"></i>روابط مقترحة <small>${prop.length}</small></h3><div>${prop.map(item).join("")}</div></div></div>`;
 let sel=null;
-const pick=g=>{sel=sel===g.dataset.id?null:g.dataset.id;showLinks(sel)};
-svg.addEventListener("click",e=>{const g=e.target.closest(".node");if(g)pick(g)});
-svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const g=e.target.closest(".node");if(!g)return;e.preventDefault();pick(g)});
+function apply(){
+  const R=new Set(!sel?[]:sel.t==="n"?LINKS.map((l,i)=>i).filter(i=>LINKS[i][0]===sel.id||LINKS[i][1]===sel.id):[sel.i]);
+  const ids=new Set([...R].flatMap(i=>[LINKS[i][0],LINKS[i][1]]));if(sel&&sel.t==="n")ids.add(sel.id);
+  document.querySelectorAll("#map [data-i], #why .wi").forEach(e=>{const i=+e.dataset.i;e.classList.toggle("on",!!sel&&R.has(i));e.classList.toggle("dim",!!sel&&!R.has(i)&&!e.classList.contains("hit"))});
+  svg.querySelectorAll(".node").forEach(n=>{const id=n.dataset.id;n.classList.toggle("on",!!sel&&(sel.t==="n"?id===sel.id:ids.has(id)));n.classList.toggle("dim",!!sel&&!ids.has(id))});
+  const st=$("wstat");
+  if(!sel)st.innerHTML=`<span><b>${LINKS.length} روابط</b> بين ${P.length} مشاريع: ${real.length} قائمة و${prop.length} مقترحة.</span>`;
+  else if(sel.t==="n")st.innerHTML=`<span><b>${esc(nm(sel.id))}</b> · ${R.size?R.size+" روابط":"لا روابط مسجلة"}</span><a href="#${sel.id}">ادخل المشروع ←</a><button type="button" data-reset>عرض كل الروابط</button>`;
+  else{const l=LINKS[sel.i];st.innerHTML=`<span>الرابط ${sel.i+1}: <b>${esc(nm(l[0]))} ← ${esc(nm(l[1]))}</b></span><button type="button" data-reset>عرض كل الروابط</button>`}
+}
+const toggle=s=>{sel=sel&&s&&sel.t===s.t&&(sel.id===s.id&&sel.i===s.i)?null:s;apply()};
+const fromEl=e=>{const n=e.target.closest(".node");if(n)return{t:"n",id:n.dataset.id};const k=e.target.closest("[data-i]");if(k)return{t:"l",i:+k.dataset.i};return null};
+svg.addEventListener("click",e=>toggle(fromEl(e)));
+svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const s=fromEl(e);if(s){e.preventDefault();toggle(s)}});
+why.addEventListener("click",e=>{if(e.target.closest("[data-reset]")){sel=null;apply();return}const w=e.target.closest(".wi");if(w)toggle({t:"l",i:+w.dataset.i})});
+apply();
 
 /* project page */
 function renderProject(p){

@@ -3,7 +3,7 @@ window.PROJECTS = [
 {
   id:"identity", main:true, group:"المجموعة الأولى", name:"الهوية الرقمية لقطاع الوقاية", mapName:"الهوية الرقمية",
   short:"تعريف الجمهور بقطاع الوقاية وخدماته عبر حساب انستغرام وتطبيق خاصين بالقطاع.",
-  external:"identity/", cover:"assets/cover-identity.webp", map:[330,150],
+  external:"identity/", cover:"assets/cover-identity.webp", map:[630,280],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عمر وليد الوهيب","ملازم عبدالرحمن العيدان","ملازم فواز البصيري","ملازم حمد الملا","ملازم عبدالرحمن الخليفي"],
   links:[["العرض التفاعلي","identity/"],["روابط المشروع","identity/links/"],["نموذج تطبيق قطاع الوقاية","identity/app.html"]],
   report:{
@@ -20,7 +20,7 @@ window.PROJECTS = [
 {
   id:"ikhtabar", main:true, group:"المجموعة الثانية", name:"اختبر", mapName:"اختبر",
   short:"اختبارات اعتماد إلكترونية أسرع وأدق لمهندسي المقاولين وتجار معدات الإطفاء، بنتيجة فورية بدل الورق.",
-  external:"p/ikhtabar/", cover:"assets/cover-ikhtabar.webp", map:[330,410],
+  external:"p/ikhtabar/", cover:"assets/cover-ikhtabar.webp", map:[870,280],
   team:["ملازم عبدالعزيز جاسم العوضي","ملازم عبدالعزيز عبدالله القعود","ملازم محمد فهد المهنا","ملازم ضاري حسن الزنكي","ملازم فاطمة نايف العدواني"],
   links:[],
   report:{
@@ -38,7 +38,7 @@ window.PROJECTS = [
 {
   id:"lift", main:true, group:"المجموعة الثالثة", name:"حوادث المصاعد في السكن الخاص", mapName:"مصاعد السكن الخاص",
   short:"خفض حوادث المصاعد وبلاغات الاحتجاز في السكن الخاص، بإخضاعه للرقابة ومتابعة كل مصعد.",
-  external:"p/lift/", cover:"assets/cover-lift.webp", map:[670,410],
+  external:"p/lift/", cover:"assets/cover-lift.webp", map:[150,280],
   team:["ملازم حسين الخياط","ملازم سعود النمش"],
   links:[["نظام تتبع المصاعد (نموذج)","lift-tracker/"]],
   report:{
@@ -54,7 +54,7 @@ window.PROJECTS = [
 {
   id:"balagh", main:true, group:"المجموعة الرابعة", name:"بلاغ", mapName:"بلاغ",
   short:"إخطار ميداني رقمي موثّق بالصورة والموقع والوقت بدل الدفاتر الورقية، يوفّر الوقت ويقوّي الدليل.",
-  external:"p/balagh/", cover:"assets/cover-balagh.webp", map:[670,150],
+  external:"p/balagh/", cover:"assets/cover-balagh.webp", map:[390,280],
   team:["ملازم حمد المثلا","ملازم أحمد العليوي","ملازم عيسى القفيدي","ملازم محمد المخيزيم","ملازم سعود المضحي"],
   links:[],
   report:{
@@ -71,7 +71,7 @@ window.PROJECTS = [
 {
   id:"qbank", main:false, group:"مشروع مشترك بين المجموعات", name:"بنك الأسئلة", mapName:"بنك الأسئلة",
   short:"بنك أسئلة موثوق بالعربية والإنجليزية من كتب الاشتراطات، يغذّي اختبارات الاعتماد.",
-  external:"p/qbank/", cover:"assets/cover-qbank.webp", map:[120,410],
+  external:"p/qbank/", cover:"assets/cover-qbank.webp", map:[890,470],
   team:["مدير المشروع: ملازم ضاري الزنكي","المجموعات الأربع (كتاب لكل مجموعة)"],
   links:[],
   report:{
@@ -85,7 +85,7 @@ window.PROJECTS = [
 {
   id:"codes", main:false, group:"مشروع مساند", name:"آلية الإضافة على كود قوة الإطفاء", mapName:"آلية الإضافة على الكود",
   short:"سد نقص الكود الكويتي بمواضيع جديدة من المصادر العالمية المعتمدة، بنفس صيغته الرسمية.",
-  external:"p/codes/", cover:"assets/cover-codes.webp", map:[880,410],
+  external:"p/codes/", cover:"assets/cover-codes.webp", map:[330,80],
   team:["ملازم ضاري الزنكي","ملازم عبدالرزاق العبدالرزاق","ملازم أحمد العليوي"],
   links:[],
   report:{
@@ -101,7 +101,7 @@ window.PROJECTS = [
 {
   id:"cladding", main:false, group:"مشروع مساند", name:"فحص التكسيات الخارجية", mapName:"فحص التكسيات",
   short:"فحص موحّد وسريع لتكسيات الواجهات من الهاتف، بحكم مبني على الكود واشتراطات IBC.",
-  external:"p/cladding/", cover:"assets/cover-cladding.webp", map:[880,520],
+  external:"p/cladding/", cover:"assets/cover-cladding.webp", map:[110,80],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عبدالرحمن العيدان"],
   links:[],
   report:{
@@ -116,7 +116,7 @@ window.PROJECTS = [
 {
   id:"archive", main:false, group:"مشروع مساند", name:"نظام أرشفة المعاملات", mapName:"نظام الأرشفة",
   short:"أرشيف رقمي مصنّف لمعاملات القطاع، يسهّل الوصول لأي معاملة قديمة أو جديدة.",
-  external:"p/archive/", cover:"assets/cover-archive.webp", map:[120,150],
+  external:"p/archive/", cover:"assets/cover-archive.webp", map:[790,80],
   team:["فريق الإدخال","فريق التصنيف","فريق الربط"],
   links:[],
   report:{
@@ -131,7 +131,7 @@ window.PROJECTS = [
 {
   id:"humat", main:false, group:"مشروع مساند", name:"حملة حماة الغد", mapName:"حماة الغد",
   short:"غرس ثقافة السلامة لدى الأطفال من 9 إلى 12 سنة بمحتوى توعوي مصوّر.",
-  cover:"assets/cover-humat.webp", map:[500,40],
+  cover:"assets/cover-humat.webp", map:[560,80],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عبدالرحمن العيدان"],
   links:[["الفيديو على انستغرام","https://www.instagram.com/reel/DffnbEHqO1Z/"]],
   report:{
@@ -144,7 +144,7 @@ window.PROJECTS = [
 {
   id:"muejam", main:false, group:"مشروع مساند", name:"معجم الوقاية", mapName:"معجم الوقاية",
   short:"إجابة سريعة وموثوقة عن أسئلة الكود من نصوص كودات قوة الإطفاء مباشرة.",
-  cover:"assets/cover-muejam.webp", map:[120,520],
+  cover:"assets/cover-muejam.webp", map:[670,470],
   team:["ملازم عبدالرزاق العبدالرزاق"],
   links:[["افتح معجم الوقاية","https://notebooklm.google.com/notebook/80498d5b-6dd5-44e0-b3e5-e6513ae605bf"]],
   report:{

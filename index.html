@@ -7,6 +7,7 @@
 <meta name="description" content="مشاريع قطاع الوقاية — قوة الإطفاء العام">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/ikhtabar-emblem.png">
+<link rel="preload" as="image" href="assets/ikhtabar-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,9 +35,13 @@ button{font:inherit;cursor:pointer}
 #intro{position:fixed;inset:0;z-index:60;background:var(--navy);color:#fff;display:grid;place-items:center;text-align:center;transition:opacity .9s var(--ease),visibility 0s .9s}
 #intro.out{opacity:0;visibility:hidden}
 #intro.gone{display:none}
-#intro img{width:clamp(130px,22vw,190px);margin-inline:auto;animation:pop 1.1s var(--ease) both}
-#intro b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(26px,4.6vw,44px);margin-top:22px;animation:up .9s .35s var(--ease) both}
-#intro span{display:block;font-size:clamp(16px,2.4vw,21px);opacity:.8;animation:up .9s .55s var(--ease) both}
+#intro img{width:clamp(130px,22vw,190px);margin-inline:auto;opacity:0}
+#intro.go img{animation:pop 1.1s var(--ease) both}
+#intro b{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(26px,4.6vw,44px);margin-top:22px;opacity:0}
+#intro.go b{animation:up .9s .35s var(--ease) both}
+#intro span{display:block;font-size:clamp(16px,2.4vw,21px);opacity:0}
+#intro.go span{animation:up8 .9s .55s var(--ease) both}
+@keyframes up8{from{opacity:0;transform:translateY(16px)}to{opacity:.8;transform:none}}
 #skip{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;background:none;border:1px solid rgb(255 255 255/.35);color:#fff;border-radius:999px;min-height:44px;padding:0 22px}
 @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -125,56 +130,51 @@ nav.main a:hover{background:var(--soft);color:var(--ink)}
 .scard p{font-size:14.5px;color:var(--mute);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* map */
-.mapsvg{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 16px}
+.mapbox{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(max-width:900px){.mapbox{grid-template-columns:1fr}}
+.mapsvg{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 10px;position:sticky;top:86px}
+@media(max-width:900px){.mapsvg{position:static;max-width:480px;width:100%;margin-inline:auto}}
 #map{display:block;width:100%;height:auto}
-.mhint{display:none;font-size:14px;color:var(--mute);padding:0 6px 6px}
-@media(max-width:760px){.mapsvg{padding:8px 0 12px}.mscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}#map{width:860px;max-width:none}.mhint{display:block}.legend{padding-inline:12px}}
-#map .band{fill:var(--soft)}
-#map .ln{fill:none;stroke:#aab5cb;stroke-width:2.4;transition:stroke .3s,stroke-width .3s,opacity .3s}
-#map .ln.p{stroke-dasharray:8 7}
-#map .hit{fill:none;stroke:transparent;stroke-width:18;cursor:pointer}
-#map .bd{cursor:pointer;transition:opacity .3s}
-#map .bd circle{fill:#fff;stroke:#aab5cb;stroke-width:1.8;transition:fill .3s,stroke .3s}
-#map .bd text{font:700 13px var(--disp);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#map .on.ln{stroke:var(--red);stroke-width:3.6}
-#map .bd.on circle{fill:var(--red);stroke:var(--red)}
-#map .bd.on text{fill:#fff}
-#map .ln.dim,#map .bd.dim{opacity:.14}
-#map .node.dim rect{fill:#fff;stroke:#e6eaf1}
-#map .node.main.dim rect{fill:#e3e8f1;stroke:#e3e8f1}
-#map .node.dim text{fill:#b3bccd}
-#map .node:focus:not(:focus-visible),#map .bd:focus:not(:focus-visible){outline:none}
+#map .ln{fill:none;stroke:#8e9ab3;stroke-width:2.4;transition:stroke .3s,opacity .3s}
+#map .lb rect{fill:#fff;stroke:#d5dbe6;stroke-width:1.4;transition:stroke .3s,fill .3s}
+#map .lb text{font:600 14.5px var(--body);fill:#3a4664;text-anchor:middle;dominant-baseline:central}
 #map .node{cursor:pointer;transition:opacity .3s}
-#map .node rect{fill:#fff;stroke:#c3ccdc;stroke-width:1.6;transition:fill .3s,stroke .3s}
-#map .node text{font-family:var(--disp);font-size:15px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#map .node rect{fill:#fff;stroke:#b9c3d6;stroke-width:1.6;transition:fill .3s,stroke .3s}
+#map .node text{font-family:var(--disp);font-size:16px;font-weight:600;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #map .node.main rect{fill:var(--navy);stroke:var(--navy)}
-#map .node.main text{fill:#fff;font-size:16.5px;font-weight:700}
+#map .node.main text{fill:#fff;font-size:17px;font-weight:700}
+#map .node:hover rect{stroke:var(--red)}
 #map .node.on rect{fill:var(--red);stroke:var(--red)}
 #map .node.on text{fill:#fff}
-#map .node:hover rect{stroke:var(--red)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px 8px 0;font-size:14.5px;color:var(--mute)}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-i.ln{display:inline-block;width:30px;border-top:2.6px solid #8794b0}
-i.ln.d{border-top-style:dashed}
-i.nd{display:inline-block;width:28px;height:14px;border-radius:999px;border:1.6px solid #c3ccdc;background:#fff}
-i.nd.m{background:var(--navy);border-color:var(--navy)}
-.wstat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 12px;min-height:46px;font-size:16px}
-.wstat b{font-family:var(--disp);font-weight:700}
-.wstat a{font-weight:700;color:var(--red);text-decoration:none}
-.wstat button{margin-inline-start:auto;background:#fff;border:1px solid var(--line);border-radius:999px;min-height:42px;padding:0 18px;font-weight:600}
-.wstat button:hover{border-color:var(--ink)}
-.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:760px){.wgrid{grid-template-columns:1fr}.wstat{display:none}}
-.wg h3{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:17px;margin-bottom:10px}
-.wg h3 small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--mute)}
-.wg>div{display:grid;gap:8px}
-.wi{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.7;color:#27324f;transition:border-color .3s,opacity .3s,box-shadow .3s}
-.wi:hover{border-color:#9aa6bf}
-.wi .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.6px solid #aab5cb;font:700 13.5px var(--disp);color:var(--ink);transition:background .3s,color .3s,border-color .3s}
-.wi b{display:block;font-family:var(--disp);font-weight:700;font-size:15.5px;color:var(--ink);margin-bottom:2px}
-.wi.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
-.wi.on .n{background:var(--red);border-color:var(--red);color:#fff}
-.wi.dim{opacity:.4}
+#map .on.ln{stroke:var(--red)}
+#map .lb.on rect{stroke:var(--red);fill:var(--red-soft)}
+#map .lb.on text{fill:var(--red)}
+#map .dim{opacity:.22}
+#map .sep{stroke:var(--line);stroke-width:1.4}
+#map .sept{font:600 14px var(--body);fill:var(--mute);text-anchor:middle}
+#map .node:focus:not(:focus-visible){outline:none}
+.mapnote{font-size:14px;color:var(--mute);text-align:center;margin-top:6px}
+.rels{display:grid;gap:12px}
+.rel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .3s,opacity .3s,box-shadow .3s;cursor:pointer}
+.rel:hover{border-color:#9aa6bf}
+.rel.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.rel.dim{opacity:.4}
+.rel h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--disp);font-weight:700;font-size:18px;margin-bottom:8px}
+.rel h3 a{text-decoration:none}
+.rel h3 a:hover{color:var(--red)}
+.rel h3 small{font-family:var(--body);font-weight:600;font-size:13px;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--mute)}
+.rel h3 small.m{background:var(--navy);color:#fff}
+.rel ul{list-style:none;padding:0;display:grid;gap:8px}
+.rel li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:15.5px;line-height:1.7}
+.rel li i{font-style:normal;font-size:13px;font-weight:700;border-radius:8px;padding:2px 9px;white-space:nowrap;margin-top:2px}
+.rel li i.out{background:var(--navy);color:#fff}
+.rel li i.in{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.rel li b{font-family:var(--disp);font-weight:700}
+.rel p{font-size:15.5px;color:#27324f}
+.rel.solo{cursor:default}
+.rel.solo ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.rel.solo li{display:block;background:var(--soft);border-radius:10px;padding:8px 12px}
+.rel.solo li a{font-family:var(--disp);font-weight:700;text-decoration:none}
 
 /* project view */
 #project{display:none}
@@ -246,7 +246,7 @@ footer small{margin-inline-start:auto;color:var(--mute);font-size:14px}
 ::view-transition-new(root){animation:.5s var(--ease) both vIn}
 @keyframes vOut{to{opacity:0;transform:translateY(-8px)}}
 @keyframes vIn{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}#intro.go img,#intro.go b{opacity:1}#intro.go span{opacity:.8}}
 </style>
 </head>
 <body>
@@ -310,12 +310,11 @@ footer small{margin-inline-start:auto;color:var(--mute);font-size:14px}
 
   <section class="sec alt" id="links">
     <div class="wrap">
-      <div class="sec-h"><div><h2>كيف ترتبط المشاريع ببعض</h2><p>المشاريع الأساسية في الوسط والمساندة حولها، وكل رابط له رقم وسببه مكتوب تحت الخريطة. اضغط على مشروع أو رقم لتركّز عليه.</p></div></div>
-      <div class="mapsvg">
-        <div class="mhint">اسحب الخريطة يميناً ويساراً لترى كل المشاريع</div><div class="mscroll"><svg id="map" viewBox="0 0 1000 545" role="group" aria-label="خريطة ترابط المشاريع"></svg></div>
-        <div class="legend"><span><i class="nd m"></i>مشروع أساسي</span><span><i class="nd"></i>مشروع مساند</span><span><i class="ln"></i>رابط قائم</span><span><i class="ln d"></i>رابط مقترح</span></div>
+      <div class="sec-h"><div><h2>كيف ترتبط المشاريع ببعض</h2><p>كل سهم يبيّن أي مشروع يخدم الثاني وبشنو. اضغط على أي مشروع ليظهر ارتباطه.</p></div></div>
+      <div class="mapbox">
+        <div class="mapsvg"><svg id="map" role="group" aria-label="خريطة ترابط المشاريع"></svg><p class="mapnote">السهم من المشروع اللي يخدم إلى المشروع المستفيد</p></div>
+        <div class="rels" id="why" aria-live="polite"></div>
       </div>
-      <div id="why"></div>
     </div>
   </section>
 </main>
@@ -357,11 +356,17 @@ const P=window.PROJECTS, LINKS=window.CONNECTIONS;
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5v14L5 12z"/></svg>';
 
-/* intro */
+/* intro: shows on every visit; skipped only when coming back from a deck on this site */
 const intro=$("intro");
-function endIntro(){intro.classList.add("out");setTimeout(()=>intro.classList.add("gone"),950);try{sessionStorage.setItem("introSeen","1")}catch(e){}}
-let seen=false;try{seen=sessionStorage.getItem("introSeen")==="1"}catch(e){}
-if(seen||rm||location.hash.length>1)intro.classList.add("gone");else setTimeout(endIntro,2300);
+let internal=false;
+try{if(document.referrer){const r=new URL(document.referrer);internal=r.origin===location.origin&&r.pathname!==location.pathname}}catch(e){}
+function endIntro(){if(intro.classList.contains("out"))return;intro.classList.add("out");setTimeout(()=>intro.classList.add("gone"),950)}
+if(internal)intro.classList.add("gone");
+else{
+  const lg=intro.querySelector("img");let started=false;
+  const go=()=>{if(started)return;started=true;intro.classList.add("go");setTimeout(endIntro,2800)};
+  if(lg.complete&&lg.naturalWidth)go();else{lg.addEventListener("load",go,{once:true});lg.addEventListener("error",go,{once:true});setTimeout(go,1500)}
+}
 $("skip").addEventListener("click",endIntro);
 
 /* home */
@@ -380,37 +385,50 @@ io.observe($("nums"));
 addEventListener("scroll",()=>$("hdr").classList.toggle("sc",scrollY>10),{passive:true});
 
 /* map */
-const svg=$("map"), why=$("why"), nm=k=>P.find(p=>p.id===k).name;
-const isP=l=>/\(مقترح/.test(l[2]), clean=t=>t.replace(/\s*\(مقترح[^)]*\)/,"");
-const pos=Object.fromEntries(P.map(p=>[p.id,p.map]));
-let L="",B="",N=`<rect class="band" x="18" y="234" width="964" height="92" rx="46"/>`;
-LINKS.forEach((l,i)=>{const a=pos[l[0]],b=pos[l[1]];let d,m;
-  if(a[1]===b[1]&&Math.abs(a[0]-b[0])>300){const c=[(a[0]+b[0])/2,a[1]+200];d=`M${a} Q${c} ${b}`;m=[(a[0]+2*c[0]+b[0])/4,(a[1]+2*c[1]+b[1])/4]}
-  else{d=`M${a} L${b}`;m=[(a[0]+b[0])/2,(a[1]+b[1])/2]}
-  const lab=`${nm(l[0])} و${nm(l[1])}`;
-  L+=`<path class="ln${isP(l)?" p":""}" data-i="${i}" d="${d}"/><path class="hit" data-i="${i}" d="${d}"/>`;
-  B+=`<g class="bd" data-i="${i}" tabindex="0" role="button" aria-label="الرابط ${i+1}: ${esc(lab)}"><circle cx="${m[0]}" cy="${m[1]}" r="13"/><text x="${m[0]}" y="${m[1]+1}">${i+1}</text></g>`});
-P.forEach(p=>{const [x,y]=p.map,w=p.main?200:186,h=p.main?62:50;N+=`<g class="node${p.main?" main":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${x}" y="${y+1}">${esc(p.mapName||p.name)}</text></g>`});
-svg.innerHTML=`<g>${N.split("<g")[0]}</g>`+L+N.slice(N.indexOf("<g"))+B;
-const item=i=>{const l=LINKS[i];return `<button type="button" class="wi" data-i="${i}"><span class="n">${i+1}</span><span><b>${esc(nm(l[0]))} ← ${esc(nm(l[1]))}</b>${esc(clean(l[2]))}</span></button>`};
-const real=LINKS.map((l,i)=>i).filter(i=>!isP(LINKS[i])), prop=LINKS.map((l,i)=>i).filter(i=>isP(LINKS[i]));
-why.innerHTML=`<div class="wstat" id="wstat" aria-live="polite"></div><div class="wgrid"><div class="wg"><h3><i class="ln"></i>روابط قائمة <small>${real.length}</small></h3><div>${real.map(item).join("")}</div></div><div class="wg"><h3><i class="ln d"></i>روابط مقترحة <small>${prop.length}</small></h3><div>${prop.map(item).join("")}</div></div></div>`;
+const svg=$("map"), why=$("why"), byId=k=>P.find(p=>p.id===k), nm=k=>byId(k).name;
+const linked=new Set(LINKS.flatMap(l=>[l[0],l[1]]));
+/* lay the connected projects out as a chain (top to bottom), then the standalone ones */
+const adj={};LINKS.forEach(l=>{(adj[l[0]]??=[]).push(l[1]);(adj[l[1]]??=[]).push(l[0])});
+const chain=[];let cur0=[...linked].find(k=>adj[k].length===1)||[...linked][0];
+while(cur0&&!chain.includes(cur0)){chain.push(cur0);cur0=(adj[cur0]||[]).find(k=>!chain.includes(k))}
+[...linked].forEach(k=>{if(!chain.includes(k))chain.push(k)});
+const solo=P.filter(p=>!linked.has(p.id)).map(p=>p.id);
+const W=440,GAP=132,NH=54,NW=272,TOP=34;
+const Y={};chain.forEach((k,i)=>Y[k]=TOP+NH/2+i*GAP);
+const sepY=TOP+(chain.length-1)*GAP+NH+44;
+let g="",lines="",labels="";
+const defs=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8e9ab3"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9272E"/></marker></defs>`;
+LINKS.forEach((l,i)=>{const y1=Y[l[0]],y2=Y[l[1]],dn=y2>y1;const a=dn?y1+NH/2:y1-NH/2,b=dn?y2-NH/2-3:y2+NH/2+3;
+  lines+=`<line class="ln" data-i="${i}" x1="${W/2}" y1="${a}" x2="${W/2}" y2="${b}" marker-end="url(#ah)"/>`;
+  const my=(y1+y2)/2,tw=Math.max(110,l[2].length*8.8+28);
+  labels+=`<g class="lb" data-i="${i}"><rect x="${W/2-tw/2}" y="${my-14}" width="${tw}" height="28" rx="14"/><text x="${W/2}" y="${my+1}">${esc(l[2])}</text></g>`});
+const node=(k,x,y,w,h)=>{const p=byId(k);return `<g class="node${p.main?" main":""}" data-id="${k}" tabindex="0" role="button" aria-label="${esc(p.name)}"><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/><text x="${x}" y="${y+1}">${esc(p.mapName||p.name)}</text></g>`};
+chain.forEach(k=>g+=node(k,W/2,Y[k],NW,NH));
+let H=sepY;
+if(solo.length){g+=`<line class="sep" x1="20" y1="${sepY}" x2="${W-20}" y2="${sepY}"/><text class="sept" x="${W/2}" y="${sepY+30}">مشاريع مستقلة</text>`;
+  solo.forEach((k,i)=>{const x=i%2?W*0.25+4:W*0.75-4,y=sepY+72+Math.floor(i/2)*62;g+=node(k,x,y,200,48);H=y+30})}
+svg.setAttribute("viewBox",`0 0 ${W} ${H+6}`);
+svg.innerHTML=defs+lines+labels+g;
+
+/* panel: each project and what it is tied to */
+const relItems=k=>LINKS.map((l,i)=>[l,i]).filter(([l])=>l[0]===k||l[1]===k).map(([l,i])=>l[0]===k
+  ?`<li><i class="out">يخدم</i><span><b>${esc(nm(l[1]))}:</b> ${esc(l[3])}</span></li>`
+  :`<li><i class="in">يستفيد من</i><span><b>${esc(nm(l[0]))}:</b> ${esc(l[3])}</span></li>`).join("");
+why.innerHTML=chain.map(k=>{const p=byId(k);return `<article class="rel" data-id="${k}"><h3><a href="#${k}">${esc(p.name)}</a><small class="${p.main?"m":""}">${p.main?"أساسي":"مساند"}</small></h3><ul>${relItems(k)}</ul></article>`}).join("")+
+  (solo.length?`<article class="rel solo"><h3>مشاريع مستقلة</h3><p style="margin-bottom:10px">تخدم القطاع مباشرة، وما يعتمد عليها مشروع ثاني من المشاريع الحالية.</p><ul>${solo.map(k=>`<li><a href="#${k}">${esc(nm(k))}</a></li>`).join("")}</ul></article>`:"");
+
 let sel=null;
 function apply(){
-  const R=new Set(!sel?[]:sel.t==="n"?LINKS.map((l,i)=>i).filter(i=>LINKS[i][0]===sel.id||LINKS[i][1]===sel.id):[sel.i]);
-  const ids=new Set([...R].flatMap(i=>[LINKS[i][0],LINKS[i][1]]));if(sel&&sel.t==="n")ids.add(sel.id);
-  document.querySelectorAll("#map [data-i], #why .wi").forEach(e=>{const i=+e.dataset.i;e.classList.toggle("on",!!sel&&R.has(i));e.classList.toggle("dim",!!sel&&!R.has(i)&&!e.classList.contains("hit"))});
-  svg.querySelectorAll(".node").forEach(n=>{const id=n.dataset.id;n.classList.toggle("on",!!sel&&(sel.t==="n"?id===sel.id:ids.has(id)));n.classList.toggle("dim",!!sel&&!ids.has(id))});
-  const st=$("wstat");
-  if(!sel)st.innerHTML=`<span><b>${LINKS.length} روابط</b> بين ${P.length} مشاريع: ${real.length} قائمة و${prop.length} مقترحة.</span>`;
-  else if(sel.t==="n")st.innerHTML=`<span><b>${esc(nm(sel.id))}</b> · ${R.size?R.size+" روابط":"لا روابط مسجلة"}</span><a href="#${sel.id}">ادخل المشروع ←</a><button type="button" data-reset>عرض كل الروابط</button>`;
-  else{const l=LINKS[sel.i];st.innerHTML=`<span>الرابط ${sel.i+1}: <b>${esc(nm(l[0]))} ← ${esc(nm(l[1]))}</b></span><button type="button" data-reset>عرض كل الروابط</button>`}
+  const R=new Set(sel?LINKS.map((l,i)=>i).filter(i=>LINKS[i][0]===sel||LINKS[i][1]===sel):[]);
+  const ids=new Set(sel?[sel,...[...R].flatMap(i=>[LINKS[i][0],LINKS[i][1]])]:[]);
+  svg.querySelectorAll(".ln,.lb").forEach(e=>{const on=!!sel&&R.has(+e.dataset.i);e.classList.toggle("on",on);e.classList.toggle("dim",!!sel&&!on);if(e.tagName==="line")e.setAttribute("marker-end",on?"url(#ahr)":"url(#ah)")});
+  svg.querySelectorAll(".node").forEach(n=>{n.classList.toggle("on",n.dataset.id===sel);n.classList.toggle("dim",!!sel&&!ids.has(n.dataset.id))});
+  why.querySelectorAll(".rel[data-id]").forEach(c=>{c.classList.toggle("on",c.dataset.id===sel);c.classList.toggle("dim",!!sel&&!ids.has(c.dataset.id))});
 }
-const toggle=s=>{sel=sel&&s&&sel.t===s.t&&(sel.id===s.id&&sel.i===s.i)?null:s;apply()};
-const fromEl=e=>{const n=e.target.closest(".node");if(n)return{t:"n",id:n.dataset.id};const k=e.target.closest("[data-i]");if(k)return{t:"l",i:+k.dataset.i};return null};
-svg.addEventListener("click",e=>toggle(fromEl(e)));
-svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const s=fromEl(e);if(s){e.preventDefault();toggle(s)}});
-why.addEventListener("click",e=>{if(e.target.closest("[data-reset]")){sel=null;apply();return}const w=e.target.closest(".wi");if(w)toggle({t:"l",i:+w.dataset.i})});
+const pick=k=>{sel=sel===k?null:k;apply();if(sel&&innerWidth>900){const c=why.querySelector(`.rel[data-id="${sel}"]`);if(c)c.scrollIntoView({block:"nearest",behavior:rm?"auto":"smooth"})}};
+svg.addEventListener("click",e=>{const n=e.target.closest(".node");if(!n){sel=null;apply();return}const k=n.dataset.id;if(!linked.has(k)){location.hash=k;return}pick(k)});
+svg.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const n=e.target.closest(".node");if(!n)return;e.preventDefault();n.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+why.addEventListener("click",e=>{if(e.target.closest("a"))return;const c=e.target.closest(".rel[data-id]");if(c)pick(c.dataset.id)});
 apply();
 
 /* project page */

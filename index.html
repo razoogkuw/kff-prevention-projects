@@ -108,7 +108,7 @@ header nav a:hover{background:var(--soft)}
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">قطاع الوقاية · قوة الإطفاء العام</div>
-      <h1>مشاريع تنقل الوقاية من الورق إلى الرقمي</h1>
+      <h1>مشاريع تهدف إلى تطوير قطاع الوقاية</h1>
       <p>أربعة مشاريع أساسية ومشاريع مساندة، لكل منها عرض تقديمي تفاعلي وتقرير مختصر، وكلها مترابطة في منظومة واحدة.</p>
       <div class="nums" id="nums"></div>
     </div>
@@ -139,6 +139,9 @@ header nav a:hover{background:var(--soft)}
 .pcard h3{font-size:26px;font-weight:900;color:var(--navy)}
 .pcard .tag{font-size:14px;font-weight:700;color:var(--red)}
 .pcard p{margin:0;color:var(--mut)}
+.goal{display:block;font-size:13px;font-weight:800;color:var(--red);margin-top:4px}
+.scard .goal{margin-top:8px}
+.goal.g2{color:#FF8C9C;font-size:15px;margin:0 0 4px}
 .pcard .go{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy)}
 .pcard .go i{display:inline-block;transition:transform .4s var(--ease);font-style:normal}
 .pcard:hover .go i{transform:translateX(-6px)}
@@ -264,6 +267,7 @@ aside.card .lk a:hover{border-color:var(--red)}
       <button class="back" type="button" data-go="home">→ كل المشاريع</button>
       <div class="tag" id="pTag"></div>
       <h1 id="pName"></h1>
+      <span class="goal g2">هدف المشروع</span>
       <p id="pShort"></p>
       <div class="cta" id="pCta"></div>
     </div>
@@ -346,7 +350,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const P=window.PROJECTS, LINKS=window.CONNECTIONS;
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pad=n=>String(n).padStart(2,"0");
-const cover=p=>p.deck?`decks/${p.deck.id}/s/01.webp`:p.cover;
+const cover=p=>p.cover||(p.deck?`decks/${p.deck.id}/s/01.webp`:"");
 
 /* intro */
 const intro=$("intro");
@@ -357,10 +361,10 @@ $("skip").addEventListener("click",endIntro);
 
 /* home */
 const mains=P.filter(p=>p.main), sides=P.filter(p=>!p.main);
-const slideCount=P.reduce((a,p)=>a+(p.deck?p.deck.n:0),0);
-$("nums").innerHTML=[[mains.length,"مشاريع أساسية","r"],[sides.length,"مشاريع مساندة",""],[slideCount,"شريحة عرض تفاعلية",""],[4,"مجموعات عمل",""]].map(([n,l,c])=>`<div><b class="${c}" data-n="${n}">0</b>${l}</div>`).join("");
-$("mainGrid").innerHTML=mains.map((p,i)=>`<a class="pcard reveal" href="#${p.id}" style="transition-delay:${i*90}ms"><div class="cover"><img src="${cover(p)}" alt="" loading="lazy"></div><div class="body"><span class="tag">${esc(p.group)}</span><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><span class="go">${p.external?"افتح العرض":"ادخل المشروع"} <i>←</i></span></div></a>`).join("");
-$("sideGrid").innerHTML=sides.map((p,i)=>`<a class="scard reveal" href="#${p.id}" style="text-decoration:none;transition-delay:${i*60}ms"><div class="cover${cover(p)?"":" ph"}">${cover(p)?`<img src="${cover(p)}" alt="" loading="lazy">`:esc(p.name)}</div><div class="b"><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p></div></a>`).join("");
+const problemCount=P.reduce((a,p)=>a+p.report.blocks.filter(b=>b[0]==="المشكلة").reduce((x,b)=>x+b[1].length,0),0);
+$("nums").innerHTML=[[mains.length,"مشاريع أساسية","r"],[sides.length,"مشاريع مساندة",""],[problemCount,"مشكلة نعمل على حلها","r"],[4,"مجموعات عمل",""]].map(([n,l,c])=>`<div><b class="${c}" data-n="${n}">0</b>${l}</div>`).join("");
+$("mainGrid").innerHTML=mains.map((p,i)=>`<a class="pcard reveal" href="#${p.id}" style="transition-delay:${i*90}ms"><div class="cover"><img src="${cover(p)}" alt="" loading="lazy"></div><div class="body"><span class="tag">${esc(p.group)}</span><h3>${esc(p.name)}</h3><span class="goal">هدف المشروع</span><p>${esc(p.short)}</p><span class="go">${p.external?"افتح العرض":"ادخل المشروع"} <i>←</i></span></div></a>`).join("");
+$("sideGrid").innerHTML=sides.map((p,i)=>`<a class="scard reveal" href="#${p.id}" style="text-decoration:none;transition-delay:${i*60}ms"><div class="cover${cover(p)?"":" ph"}">${cover(p)?`<img src="${cover(p)}" alt="" loading="lazy">`:esc(p.name)}</div><div class="b"><h3>${esc(p.name)}</h3><span class="goal">هدف المشروع</span><p>${esc(p.short)}</p></div></a>`).join("");
 
 /* counters + reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");io.unobserve(e.target);

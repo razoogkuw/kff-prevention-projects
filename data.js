@@ -20,7 +20,7 @@ window.PROJECTS = [
 {
   id:"ikhtabar", main:true, group:"المجموعة الثانية", name:"اختبر", mapName:"اختبر",
   short:"اختبارات اعتماد إلكترونية أسرع وأدق لمهندسي المقاولين وتجار معدات الإطفاء، بنتيجة فورية بدل الورق.",
-  deck:{id:"ikhtabar",n:36}, map:[330,410],
+  external:"p/ikhtabar/", cover:"assets/cover-ikhtabar.webp", map:[330,410],
   team:["ملازم عبدالعزيز جاسم العوضي","ملازم عبدالعزيز عبدالله القعود","ملازم محمد فهد المهنا","ملازم ضاري حسن الزنكي","ملازم فاطمة نايف العدواني"],
   links:[],
   report:{
@@ -38,7 +38,7 @@ window.PROJECTS = [
 {
   id:"lift", main:true, group:"المجموعة الثالثة", name:"حوادث المصاعد في السكن الخاص", mapName:"مصاعد السكن الخاص",
   short:"خفض حوادث المصاعد وبلاغات الاحتجاز في السكن الخاص، بإخضاعه للرقابة ومتابعة كل مصعد.",
-  deck:{id:"lift",n:25}, cover:"assets/cover-lift.webp", map:[670,410],
+  external:"p/lift/", cover:"assets/cover-lift.webp", map:[670,410],
   team:["ملازم حسين الخياط","ملازم سعود النمش"],
   links:[["نظام تتبع المصاعد (نموذج)","lift-tracker/"]],
   report:{
@@ -54,7 +54,7 @@ window.PROJECTS = [
 {
   id:"balagh", main:true, group:"المجموعة الرابعة", name:"بلاغ", mapName:"بلاغ",
   short:"إخطار ميداني رقمي موثّق بالصورة والموقع والوقت بدل الدفاتر الورقية، يوفّر الوقت ويقوّي الدليل.",
-  deck:{id:"balagh",n:42,videos:{2:"v02.mp4",19:"v19.mp4",24:"v24.mp4"}}, map:[670,150],
+  external:"p/balagh/", cover:"assets/cover-balagh.webp", map:[670,150],
   team:["ملازم حمد المثلا","ملازم أحمد العليوي","ملازم عيسى القفيدي","ملازم محمد المخيزيم","ملازم سعود المضحي"],
   links:[],
   report:{
@@ -71,7 +71,7 @@ window.PROJECTS = [
 {
   id:"qbank", main:false, group:"مشروع مشترك بين المجموعات", name:"بنك الأسئلة", mapName:"بنك الأسئلة",
   short:"بنك أسئلة موثوق بالعربية والإنجليزية من كتب الاشتراطات، يغذّي اختبارات الاعتماد.",
-  deck:{id:"qbank",n:13}, map:[120,410],
+  external:"p/qbank/", cover:"assets/cover-qbank.webp", map:[120,410],
   team:["مدير المشروع: ملازم ضاري الزنكي","المجموعات الأربع (كتاب لكل مجموعة)"],
   links:[],
   report:{
@@ -85,7 +85,7 @@ window.PROJECTS = [
 {
   id:"codes", main:false, group:"مشروع مساند", name:"آلية الإضافة على كود قوة الإطفاء", mapName:"آلية الإضافة على الكود",
   short:"سد نقص الكود الكويتي بمواضيع جديدة من المصادر العالمية المعتمدة، بنفس صيغته الرسمية.",
-  deck:{id:"codes",n:17}, map:[880,410],
+  external:"p/codes/", cover:"assets/cover-codes.webp", map:[880,410],
   team:["ملازم ضاري الزنكي","ملازم عبدالرزاق العبدالرزاق","ملازم أحمد العليوي"],
   links:[],
   report:{
@@ -101,7 +101,7 @@ window.PROJECTS = [
 {
   id:"cladding", main:false, group:"مشروع مساند", name:"فحص التكسيات الخارجية", mapName:"فحص التكسيات",
   short:"فحص موحّد وسريع لتكسيات الواجهات من الهاتف، بحكم مبني على الكود واشتراطات IBC.",
-  deck:{id:"cladding",n:9}, map:[880,520],
+  external:"p/cladding/", cover:"assets/cover-cladding.webp", map:[880,520],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عبدالرحمن العيدان"],
   links:[],
   report:{
@@ -116,7 +116,7 @@ window.PROJECTS = [
 {
   id:"archive", main:false, group:"مشروع مساند", name:"نظام أرشفة المعاملات", mapName:"نظام الأرشفة",
   short:"أرشيف رقمي مصنّف لمعاملات القطاع، يسهّل الوصول لأي معاملة قديمة أو جديدة.",
-  deck:{id:"archive",n:15}, map:[120,150],
+  external:"p/archive/", cover:"assets/cover-archive.webp", map:[120,150],
   team:["فريق الإدخال","فريق التصنيف","فريق الربط"],
   links:[],
   report:{

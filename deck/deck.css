@@ -448,3 +448,9 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 .kr3 .stat .num{font-size:54px!important}
 #stage.pt .kr3 .stat .num{font-size:32px!important}#stage.pt .kr3 .stat h3{font-size:15px!important}#stage.pt .kr3 .stat h3 small{font-size:12.5px}
 .kr3 .stat{border:0!important;border-radius:16px;box-shadow:inset -6px 0 0 var(--c,var(--navy))}
+#foot .pm{display:block;width:24px;height:20px;background:var(--navy);-webkit-mask:url(../assets/mark-white.png) center/contain no-repeat;mask:url(../assets/mark-white.png) center/contain no-repeat}
+#stage.dk #foot .pm{background:#fff}
+#stage.pt #foot .pm{width:18px;height:15px}
+#stage.pt .kr3{grid-template-columns:1fr}
+.kr3 .stat{box-shadow:none!important;position:relative;overflow:hidden}
+.kr3 .stat::after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:0;width:7px;background:var(--c,var(--navy))}

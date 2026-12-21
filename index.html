@@ -330,6 +330,9 @@ aside.side{position:sticky;top:86px;display:grid;gap:14px}
 aside.side section{background:var(--soft);border-radius:16px;padding:18px 20px}
 aside.side h3{font-family:var(--disp);font-weight:700;font-size:16.5px;margin-bottom:8px}
 aside.side ul{list-style:none;padding:0;display:grid;gap:4px;font-size:15.5px}
+aside.side .tm{gap:8px}
+aside.side .tm li{line-height:1.5}
+aside.side .tm small{display:block;font-size:13.5px;color:var(--mute)}
 aside.side .lk{display:grid;gap:8px}
 aside.side .lk a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;text-decoration:none;font-weight:600;font-size:15.5px;transition:border-color .3s,transform .4s var(--spring)}
 aside.side .lk a:hover{border-color:var(--acc);transform:translateX(-3px)}
@@ -414,7 +417,7 @@ footer small{margin-inline-start:auto;color:var(--mute);font-size:14px}
 
   <section class="sec alt" id="main">
     <div class="wrap">
-      <div class="sec-h" data-rv><h2>المشاريع الأساسية</h2><p>أربعة مشاريع، تعمل على كل منها مجموعة من مجموعات الملازمين. اضغط على المشروع للاطلاع على تقريره، أو افتح عرضه التفاعلي مباشرة.</p></div>
+      <div class="sec-h" data-rv><h2>المشاريع الأساسية</h2><p>أربعة مشاريع، يعمل على كل منها فريق من فرق الملازمين الأربعة. اضغط على المشروع للاطلاع على تقريره، أو افتح عرضه التفاعلي مباشرة.</p></div>
       <div class="mgrid" id="mainGrid"></div>
     </div>
   </section>
@@ -488,7 +491,7 @@ const watch=root=>(root||document).querySelectorAll("[data-rv]:not(.in),.scene:n
 /* ---------- home ---------- */
 const mains=P.filter(p=>p.main), sides=P.filter(p=>!p.main);
 const problemCount=P.reduce((a,p)=>a+p.report.blocks.filter(b=>b[0]==="المشكلة"||b[0]==="الأسباب").reduce((x,b)=>x+b[1].length,0),0);
-$("nums").innerHTML=[[mains.length,"مشاريع أساسية",""],[sides.length,"مشاريع مساندة",""],[problemCount,"مشكلة نعمل على حلها","r"],[4,"مجموعات عمل",""]].map(([n,l,c])=>`<div><b class="${c}" data-n="${n}">${n}</b>${l}</div>`).join("");
+$("nums").innerHTML=[[mains.length,"مشاريع أساسية",""],[sides.length,"مشاريع مساندة",""],[problemCount,"مشكلة نعمل على حلها","r"],[4,"فرق عمل",""]].map(([n,l,c])=>`<div><b class="${c}" data-n="${n}">${n}</b>${l}</div>`).join("");
 
 /* orbit: one orb per main project */
 const ORB=[["identity",{top:"0",left:"37.5%"},[50,12.5]],["ikhtabar",{top:"37.5%",right:"0"},[87.5,50]],["balagh",{bottom:"0",left:"37.5%"},[50,87.5]],["lift",{top:"37.5%",left:"0"},[12.5,50]]];
@@ -589,7 +592,7 @@ function renderProject(p){
     `<div class="blks">`+R.blocks.map(([h,items],i)=>`<div class="blk${h==="المشكلة"||h==="الأسباب"?" prob":""}" data-rv style="--i:${i%2}"><h3>${esc(h)}</h3><ul>${items.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")+`</div>`+
     `<div class="rtools" data-rv><a href="report.html#${p.id}" target="_blank" rel="noopener">${PRINT}نسخة للطباعة</a><button type="button" id="copy">${COPY}انسخ التقرير</button></div>`;
   const rel=LINKS.filter(l=>l[0]===p.id||l[1]===p.id).map(l=>{const o=l[0]===p.id?l[1]:l[0];return `<a href="#${o}">${esc(byId(o).name)}<span>←</span></a>`}).join("");
-  $("pAside").innerHTML=`<section data-rv><h3>فريق العمل</h3><ul>${p.team.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></section>`+
+  $("pAside").innerHTML=`<section data-rv><h3>فريق العمل</h3><ul class="tm">${p.team.map(t=>{const [n,sp]=t.split(" · ");return `<li>${esc(n)}${sp?`<small>${esc(sp)}</small>`:""}</li>`}).join("")}</ul></section>`+
     (p.links&&p.links.length?`<section data-rv style="--i:1"><h3>روابط</h3><div class="lk">${p.links.map(([t,u])=>/^https?:/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span>↗</span></a>`:`<a href="${esc(u)}">${esc(t)}<span>←</span></a>`).join("")}</div></section>`:"")+
     (rel?`<section data-rv style="--i:2"><h3>مرتبط بـ</h3><div class="lk">${rel}</div></section>`:"");
   const i=P.indexOf(p), pv=P[(i-1+P.length)%P.length], nx=P[(i+1)%P.length];

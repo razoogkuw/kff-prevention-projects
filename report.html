@@ -99,7 +99,7 @@ const page=p=>{
   ${R.kpis&&R.kpis.length?`<div class="kpis">${R.kpis.map(([n,l])=>`<div><b${/[\u0600-\u06FF]/.test(n)?"":' dir="ltr" style="text-align:right"'}>${esc(n)}</b>${esc(l)}</div>`).join("")}</div>`:""}
   <div class="blks">${split(R.blocks).map(col=>`<div>${col.map(([h,it])=>`<section class="blk${h==="المشكلة"||h==="الأسباب"?" prob":""}"><h3>${esc(h)}</h3><ul>${it.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>`).join("")}</div>
   <div class="meta">
-    <div><h3>فريق العمل</h3><p class="team">${p.team.map(esc).join(" · ")}</p></div>
+    <div><h3>فريق العمل</h3><p class="team">${p.team.map(t=>{const [n,sp]=t.split(" · ");return esc(n)+(sp?` (${esc(sp)})`:"")}).join("، ")}</p></div>
     <div>${rel.length?`<h3>الارتباط بالمشاريع الأخرى</h3><ul>${rel.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
       ${links.length?`<h3 style="margin-top:3mm">على الموقع</h3><p class="team">${links.map(([n,u])=>/^https?:/.test(u)?`${esc(n)} <span class="u">${esc(u.replace(/^https?:\/\//,"").slice(0,48))}</span>`:esc(n)).join(" · ")}</p>`:""}</div>
   </div>

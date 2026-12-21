@@ -459,3 +459,40 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 #foot .pmw{display:none}#stage.dk #foot .pmw{display:block}#stage.dk #foot .pmn{display:none}
 #stage.pt #foot img.pm{width:20px;height:17px}
 #stage #foot img.pm,#stage.dk #foot img.pm{background:none!important}
+
+/* رخص البلدية: الأوراق كاملة، والتكبير في وسط الشاشة خطوة بخطوة */
+.lic2{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:0 60px}
+.lp{display:flex;flex-direction:column;align-items:center;gap:8px;transition:opacity .6s ease,filter .6s ease}
+.lp h3{font:700 23px/1.3 var(--fd)}
+.lp.c h3{color:#a3121f}
+.lp .pg{all:unset;cursor:zoom-in;display:block;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px rgba(12,29,56,.16);border:1px solid var(--line);transition:box-shadow .5s,transform .5s}
+.lp .pg img{display:block;height:330px;width:auto}
+.lp .tg{font:700 19px var(--fd);color:#fff;border-radius:99px;padding:6px 18px;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.lp .tg.ok{background:#1f7a55}.lp .tg.no{background:#c8222a}
+.zp{position:absolute;left:50%;top:50%;z-index:5;background:#fff;border-radius:20px;padding:18px 22px 16px;box-shadow:0 30px 80px rgba(12,29,56,.35);text-align:center;width:1180px;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.2);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+.zp.za{transform-origin:85% 50%}.zp.zb{transform-origin:50% 50%}.zp.zc{transform-origin:15% 50%}
+.zp.zc{width:760px}
+.zp b{display:block;font:800 26px var(--fd);margin-bottom:10px}
+.zp img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.zp.zc img{max-height:420px;object-fit:contain}
+.zp p{margin-top:12px;font:800 25px var(--fd)}
+.zp p.ok{color:#1f7a55}.zp p.no{color:#c8222a}
+.sc[data-step="1"] .za,.sc[data-step="2"] .zb,.sc[data-step="3"] .zc{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.sc[data-step="1"] .lp,.sc[data-step="2"] .lp,.sc[data-step="3"] .lp{opacity:.3;filter:blur(1px)}
+.sc[data-step="2"] .lp.a .tg,.sc[data-step="3"] .lp.a .tg,.sc[data-step="4"] .lp.a .tg,
+.sc[data-step="3"] .lp.b .tg,.sc[data-step="4"] .lp.b .tg,
+.sc[data-step="4"] .lp.c .tg{opacity:1;transform:none}
+.sc[data-step="4"] .lp.c .pg{box-shadow:0 0 0 5px rgba(200,34,42,.55),0 8px 24px rgba(12,29,56,.16)}
+.licp2{background:#fdecee;border-radius:16px;padding:12px 24px;text-align:center;border-inline-start:6px solid #c8222a;opacity:0;transform:translateY(14px);transition:opacity .7s ease .3s,transform .7s ease .3s}
+.licp2 b{display:block;font:700 22px/1.5 var(--fd);color:#a3121f}
+.licp2 span{font-size:22px;line-height:1.6}
+.sc[data-step="4"] .licp2{opacity:1;transform:none}
+#stage.pt .lic2{gap:8px;padding:0}#stage.pt .lp h3{font-size:12.5px;text-align:center}#stage.pt .lp .pg img{height:auto;width:100%}#stage.pt .lp .tg{font-size:11px;padding:4px 8px;text-align:center}
+#stage.pt .zp,#stage.pt .zp.zc{width:94%;padding:12px}#stage.pt .zp b{font-size:16px}#stage.pt .zp p{font-size:15px}
+#stage.pt .licp2 b{font-size:16px}#stage.pt .licp2 span{font-size:15px}
+.lp .pg img{height:372px}
+.lic2{gap:30px}
+.zp.zc{width:auto}
+.zp.zc img{max-height:330px;width:auto;margin:0 auto}
+.licp2{padding:10px 24px}
+.zp.zc{width:820px}#stage.pt .zp.zc{width:94%}

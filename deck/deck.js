@@ -80,7 +80,7 @@ function countUp(root){ $$('[data-count]',root).forEach(el=>{ const raw=el.datas
 let cur=-1;
 function go(i){ i=Math.max(0,Math.min(S.length-1,i)); if(i===cur) return;
   const old=els[cur]; if(old){ old.classList.remove('on'); $$('video',old).forEach(v=>v.pause()); }
-  cur=i; const el=els[i]; el.classList.add('on'); stage.classList.toggle('dk',dark(S[i]));
+  cur=i; const el=els[i]; el.classList.add('on'); clearTimeout(stepT); if(S[i].steps){ el.dataset.step=0; runSteps(i); } stage.classList.toggle('dk',dark(S[i]));
   const b=el.querySelector('.body'); if(b) b.scrollTop=0;
   $$('video[data-src]',el).forEach(v=>{ if(!v.src) v.src=v.dataset.src; if(!rm) v.play().catch(()=>{}); });
   if(!rm) countUp(el);
@@ -91,7 +91,11 @@ function go(i){ i=Math.max(0,Math.min(S.length-1,i)); if(i===cur) return;
   try{ history.replaceState(null,'','#s'+(i+1)); }catch(_){}
   if(i>0) $('#hint').classList.remove('show');
 }
-const next=()=>go(cur+1), prev=()=>go(cur-1);
+/* خطوات داخل الشريحة: تتقدم تلقائيًا، وزر «التالي» يقدّمها فورًا */
+let stepT=null;
+function runSteps(i){ clearTimeout(stepT); const s=S[i], el=els[i]; if(!s||!s.steps) return; const k=+el.dataset.step||0; if(k>=s.steps) return;
+  stepT=setTimeout(()=>{ if(cur!==i) return; el.dataset.step=k+1; runSteps(i); }, (s.stepMs||[])[k]||3500); }
+const next=()=>{ const s=S[cur], el=els[cur]; if(s&&s.steps&&(+el.dataset.step||0)<s.steps){ el.dataset.step=(+el.dataset.step||0)+1; runSteps(cur); return; } go(cur+1); }, prev=()=>go(cur-1);
 $('#bNext').addEventListener('click',next); $('#bPrev').addEventListener('click',prev);
 function fs(){ const d=document.documentElement, on=document.fullscreenElement||document.webkitFullscreenElement;
   try{ if(!on){ const f=d.requestFullscreen||d.webkitRequestFullscreen; const r=f&&f.call(d); if(r&&r.catch) r.catch(()=>{}); }

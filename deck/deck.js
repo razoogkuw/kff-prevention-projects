@@ -40,7 +40,7 @@ document.title=D.title;
 document.body.innerHTML=`<div id="vp"><div id="stage" dir="rtl" lang="ar">
  <div id="top"><a id="brand" href="${D.back||'../../'}">${D.logo?`<img src="${D.logo}" alt="">`:''}<span>${esc(D.brand||D.title)}</span><small>قوة الإطفاء العام</small></a><div id="chapName"></div><a id="home" href="${D.back||'../../'}">كل المشاريع</a></div>
  <div id="scenes">${S.map((s,i)=>`<section class="sc ${dark(s)?'dark':''}" data-i="${i}" aria-label="${esc((s.t||s.title||'').replace(/\*\*/g,''))}">${render(s)}</section>`).join('')}</div>
- ${D.foot?`<div id="foot"><img src="${D.foot}" alt=""><span>قوة الإطفاء العام</span><i></i><em class="pm" aria-hidden="true"></em><b>${esc(D.brand||D.title)}</b></div>`:''}
+ ${D.foot?`<div id="foot"><img src="${D.foot}" alt=""><span>قوة الإطفاء العام</span><i></i><img class="pm pmn" src="${D.foot.replace(/kff-emblem\.png$/,'mark-navy.png')}" alt="شعار مشاريع قطاع الوقاية"><img class="pm pmw" src="${D.foot.replace(/kff-emblem\.png$/,'mark-white.png')}" alt=""><b>${esc(D.brand||D.title)}</b></div>`:''}
  <div id="hint">اسحب أو استخدم الأسهم للتنقل</div>
  <div id="rail"><div id="chaps">${CH.map((c,i)=>`<button class="ch" data-ch="${i}"><span>${esc(c)}</span><i><b></b></i></button>`).join('')}</div>
  <div id="ctl"><button id="bNext" aria-label="التالي">${ic.prev}</button><button id="bPrev" aria-label="السابق">${ic.next}</button><button id="bOv" aria-label="كل الشرائح">${ic.ov}</button><button id="bFs" aria-label="ملء الشاشة">${ic.fs}</button></div></div>

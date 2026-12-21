@@ -42,7 +42,7 @@ document.body.innerHTML=`<div id="vp"><div id="stage" dir="rtl" lang="ar">
  <div id="scenes">${S.map((s,i)=>`<section class="sc ${dark(s)?'dark':''}" data-i="${i}" aria-label="${esc((s.t||s.title||'').replace(/\*\*/g,''))}">${render(s)}</section>`).join('')}</div>
  <div id="hint">اسحب أو استخدم الأسهم للتنقل</div>
  <div id="rail"><div id="chaps">${CH.map((c,i)=>`<button class="ch" data-ch="${i}"><span>${esc(c)}</span><i><b></b></i></button>`).join('')}</div>
- <div id="ctl"><span id="cnt"></span><button id="bPrev" aria-label="السابق">${ic.prev}</button><button id="bNext" aria-label="التالي">${ic.next}</button><button id="bOv" aria-label="كل الشرائح">${ic.ov}</button><button id="bFs" aria-label="ملء الشاشة">${ic.fs}</button></div></div>
+ <div id="ctl"><button id="bNext" aria-label="التالي">${ic.prev}</button><button id="bPrev" aria-label="السابق">${ic.next}</button><button id="bOv" aria-label="كل الشرائح">${ic.ov}</button><button id="bFs" aria-label="ملء الشاشة">${ic.fs}</button></div></div>
 </div></div>
 <div id="ov" dir="rtl" lang="ar" role="dialog" aria-label="كل الشرائح"><h2>كل الشرائح <button id="ovX" aria-label="إغلاق">✕</button></h2><div id="ovg"></div></div>
 <div id="lb" role="dialog" aria-label="صورة مكبرة"><img alt=""></div><div id="blk"></div>`;
@@ -85,7 +85,6 @@ function go(i){ i=Math.max(0,Math.min(S.length-1,i)); if(i===cur) return;
   const c=S[i].ch;
   $$('.ch').forEach((x,k)=>{ x.classList.toggle('cur',k===c); x.classList.toggle('done',k<c); x.querySelector('b').style.width=k===c?(((i-chStart[k]+1)/chCount[k])*100)+'%':''; });
   $('#chapName').textContent=dark(S[i])?'':CH[c];
-  $('#cnt').textContent=(i+1)+' / '+S.length;
   $$('#ovg button').forEach(x=>x.classList.toggle('cur',+x.dataset.i===i));
   try{ history.replaceState(null,'','#s'+(i+1)); }catch(_){}
   if(i>0) $('#hint').classList.remove('show');
@@ -99,8 +98,8 @@ document.addEventListener('fullscreenchange',()=>setTimeout(fit,60)); $('#bFs').
 addEventListener('keydown',e=>{ const k=e.key;
   if($('#lb').classList.contains('show')){ $('#lb').classList.remove('show'); return; }
   if($('#blk').classList.contains('show')){ $('#blk').classList.remove('show'); return; }
-  if(['ArrowLeft','PageDown',' '].includes(k)||(k==='Enter'&&!e.target.closest('button,a,video'))){ if(e.target.tagName==='VIDEO') return; e.preventDefault(); next(); }
-  else if(['ArrowRight','PageUp','Backspace'].includes(k)){ e.preventDefault(); prev(); }
+  if(['ArrowRight','PageDown',' '].includes(k)||(k==='Enter'&&!e.target.closest('button,a,video'))){ if(e.target.tagName==='VIDEO') return; e.preventDefault(); next(); }
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){ e.preventDefault(); prev(); }
   else if(k==='Home') go(0); else if(k==='End') go(S.length-1);
   else if(k==='o'||k==='O') ov(); else if(k==='Escape') ov(false);
   else if(k==='f'||k==='F') fs(); else if(k==='b'||k==='B'||k==='.') $('#blk').classList.add('show'); });

@@ -458,3 +458,4 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 #foot img.pm{width:26px;height:22px;object-fit:contain;background:none;-webkit-mask:none;mask:none}
 #foot .pmw{display:none}#stage.dk #foot .pmw{display:block}#stage.dk #foot .pmn{display:none}
 #stage.pt #foot img.pm{width:20px;height:17px}
+#stage #foot img.pm,#stage.dk #foot img.pm{background:none!important}

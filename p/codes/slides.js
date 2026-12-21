@@ -1,5 +1,6 @@
 DECK({
 title:'آلية الإضافة على الكود — العرض التفاعلي', brand:'آلية الإضافة على الكود', logo:'../../assets/mark-navy.png', back:'../../#codes',
+foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
 chapters:['الآلية','مثال: مصاعد السيارات','الجودة والمخرجات'],
 slides:[

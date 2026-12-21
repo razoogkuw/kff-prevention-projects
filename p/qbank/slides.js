@@ -1,5 +1,6 @@
 DECK({
 title:'بنك الأسئلة — العرض التفاعلي', brand:'بنك الأسئلة', logo:'../../assets/mark-navy.png', back:'../../#qbank',
+foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
 chapters:['البنك','الإعداد والجودة','الاختبارات','الملحق'],
 slides:[

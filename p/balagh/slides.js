@@ -1,5 +1,6 @@
 DECK({
 title:'بلاغ — العرض التفاعلي', brand:'بلاغ', logo:'../../assets/mark-navy.png', back:'../../#balagh',
+foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
 chapters:['الافتتاح','المشكلة','الحل: منصة بلاغ','الأثر والخطة','مقترحات التوسع'],
 slides:[

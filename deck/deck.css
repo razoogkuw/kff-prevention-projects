@@ -147,7 +147,7 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 .shot figcaption{font-size:17.5px;line-height:1.55;color:var(--mute);display:flex;gap:10px;align-items:flex-start}
 .shot figcaption b{color:var(--ink);font-family:var(--fd)}
 .shot figcaption .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 14px var(--fd)}
-.shots{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;min-height:0;flex:1;align-items:start}
+.shots{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;min-height:0;flex:1;align-items:start;align-content:center}
 .phones .shot button{border:0;background:none;border-radius:0}
 .phones .shot img{max-height:var(--mh,520px);background:none;filter:drop-shadow(0 16px 28px rgba(12,29,56,.22))}
 
@@ -304,7 +304,8 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 #stage.hasfoot #brand{display:none}
 #stage.hasfoot:not(.pt) .body{bottom:122px}
 /* العروض غير المكبّرة: الشريط العلوي بلا شعار، فيُستعاد ارتفاع التذييل من الأعلى ولا ينقص المحتوى */
-#stage.hasfoot:not(.big):not(.pt) .body{top:66px;bottom:118px}
+#stage.hasfoot:not(.big):not(.pt) .body{top:82px;bottom:100px}
+#stage.hasfoot:not(.big):not(.pt) #foot{bottom:62px;z-index:21}
 #stage.hasfoot.pt #foot{bottom:68px;font-size:12.5px;gap:7px}#stage.hasfoot.pt #foot img{width:20px;height:20px}
 #stage.hasfoot.pt .body{bottom:98px}
 .secl{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1300px}
@@ -551,3 +552,25 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 #stage.pt .hc{order:-1;width:112px;height:112px;margin:0 auto 4px}#stage.pt .hc img{width:46px;height:46px}#stage.pt .hc b{font-size:18px}
 #stage.pt .hn{padding:11px 14px;border-radius:14px}#stage.pt .hi{width:38px;height:38px}#stage.pt .hi svg{width:21px;height:21px}
 #stage.pt .hn h3{font-size:16.5px}#stage.pt .hn p{font-size:14px}
+
+/* ===== توسيط المحتوى رأسيًا على الجوال: الشريحة القصيرة تتوسط، والطويلة تبدأ من الأعلى وتُمرَّر ===== */
+#stage.pt .body{display:flex;flex-direction:column}
+#stage.pt .body>*{flex:none}
+#stage.pt .body>:first-child{margin-top:auto}
+#stage.pt .body>:last-child{margin-bottom:auto}
+#stage.pt .cv{padding:70px 24px 112px;gap:18px}
+#stage.pt .cv-art img{max-width:124px;max-height:140px}
+#stage.pt .cv h1{margin:8px 0 10px}
+#stage.pt .cv .bar{margin-top:18px;width:120px;height:5px}
+#stage.pt .team{margin-top:18px;gap:7px}
+#stage.pt .team span{padding:6px 10px}
+
+/* جدول برأس من صفّين + نموذج سؤال بلغتين */
+table .gh th{border-inline-start:1px solid rgba(255,255,255,.22)}
+table .gh2 th{background:#1c3a85;font-weight:500}
+td.sep,th.sep{border-inline-start:2px solid var(--panel2)}
+.bq{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 18px;margin-bottom:10px}
+.bq p{margin:0;padding:5px 0;font-family:var(--fd);font-weight:600}
+.bq p+p{border-top:1px dashed rgba(255,255,255,.28);text-align:left}
+#stage:not(.pt) .pane .bq p{font-size:21px}
+#stage.pt .bq p{font-size:14.5px}

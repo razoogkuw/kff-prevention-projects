@@ -30,7 +30,7 @@ const S=D.slides, CH=D.chapters;
 const art=a=>(a||D.art||[]).map(x=>`<img src="${x}" alt="">`).join('');
 function render(s){ ri=0;
   if(s.type==='cover'||s.type==='end') return `<div class="cv"><div>${s.org?rv(tx(s.org),'org'):''}${rv(tx(s.title),s.title.length>22?'long':'','h1')}${s.sub?rv(tx(s.sub),'','p'):''}${rv('','bar')}${s.team?rv(`${s.teamLabel?`<small>${tx(s.teamLabel)}</small>`:''}`+s.team.map(t=>`<span>${tx(t)}</span>`).join(''),'team'):''}</div>${rv(art(s.art),'cv-art')}</div>`;
-  if(s.type==='sec') return `<div class="sec">${s.k?rv(tx(s.k),'k'):''}${rv(tx(s.t),'','h2')}${s.sub?rv(tx(s.sub),'','p'):''}</div>`;
+  if(s.type==='sec') return `<div class="sec">${s.k?rv(tx(s.k),'k'):''}${rv(tx(s.t),'','h2')}${s.sub?rv(tx(s.sub),'','p'):''}${s.items?`<ul class="secl">${s.items.map(x=>rv(tx(x),'','li')).join('')}</ul>`:''}</div>`;
   const parts=(s.parts||[s]).map(p=>B[p.type](p)).join('');
   return `<div class="body">${s.k?rv(tx(s.k),'eyebrow'):''}${rv(tx(s.t),'h','h2')}${s.lead?rv(tx(s.lead),'lead','p'):''}<div class="main">${parts}</div>${s.note?rv(tx(s.note),'note '+(s.noteCls||'')):''}${s.src?rv(tx(s.src),'src'):''}</div>`;
 }
@@ -40,6 +40,7 @@ document.title=D.title;
 document.body.innerHTML=`<div id="vp"><div id="stage" dir="rtl" lang="ar">
  <div id="top"><a id="brand" href="${D.back||'../../'}">${D.logo?`<img src="${D.logo}" alt="">`:''}<span>${esc(D.brand||D.title)}</span><small>قوة الإطفاء العام</small></a><div id="chapName"></div><a id="home" href="${D.back||'../../'}">كل المشاريع</a></div>
  <div id="scenes">${S.map((s,i)=>`<section class="sc ${dark(s)?'dark':''}" data-i="${i}" aria-label="${esc((s.t||s.title||'').replace(/\*\*/g,''))}">${render(s)}</section>`).join('')}</div>
+ ${D.foot?`<div id="foot"><img src="${D.foot}" alt=""><span>قوة الإطفاء العام</span><i></i><b>${esc(D.brand||D.title)}</b></div>`:''}
  <div id="hint">اسحب أو استخدم الأسهم للتنقل</div>
  <div id="rail"><div id="chaps">${CH.map((c,i)=>`<button class="ch" data-ch="${i}"><span>${esc(c)}</span><i><b></b></i></button>`).join('')}</div>
  <div id="ctl"><button id="bNext" aria-label="التالي">${ic.prev}</button><button id="bPrev" aria-label="السابق">${ic.next}</button><button id="bOv" aria-label="كل الشرائح">${ic.ov}</button><button id="bFs" aria-label="ملء الشاشة">${ic.fs}</button></div></div>
@@ -47,6 +48,7 @@ document.body.innerHTML=`<div id="vp"><div id="stage" dir="rtl" lang="ar">
 <div id="ov" dir="rtl" lang="ar" role="dialog" aria-label="كل الشرائح"><h2>كل الشرائح <button id="ovX" aria-label="إغلاق">✕</button></h2><div id="ovg"></div></div>
 <div id="lb" role="dialog" aria-label="صورة مكبرة"><img alt=""></div><div id="blk"></div>`;
 const stage=$('#stage'), els=$$('.sc');
+if(D.foot) stage.classList.add('hasfoot'); if(D.big) stage.classList.add('big');
 const chStart=CH.map((_,c)=>S.findIndex(s=>s.ch===c)), chCount=CH.map((_,c)=>S.filter(s=>s.ch===c).length);
 $$('.ch').forEach((b,i)=>{ b.style.flex=Math.max(2,chCount[i]); b.addEventListener('click',()=>go(chStart[i])); });
 $('#ovg').innerHTML=CH.map((c,ci)=>`<section><b>${esc(c)}</b>${S.map((s,i)=>s.ch===ci?`<button data-i="${i}">${i+1}. ${esc((s.t||s.title||'').replace(/\*\*/g,''))}</button>`:'').join('')}</section>`).join('');

@@ -430,3 +430,21 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 
 #stage.hasfoot #hint{bottom:118px}
 #stage.big:not(.pt) .eyebrow{font-size:20px}
+
+/* تكبير متتابع على بند كل رخصة */
+.licc button{overflow:hidden}
+.licc img.zm{transform-origin:var(--o);will-change:transform}
+.sc.on .licc img.zm{animation:zm 2.6s ease-in-out both}
+.sc.on .licc:nth-child(1) img.zm{animation-delay:1.4s}
+.sc.on .licc:nth-child(2) img.zm{animation-delay:4.4s}
+.sc.on .licc:nth-child(3) img.zm{animation-delay:7.4s}
+@keyframes zm{0%{transform:none}30%,70%{transform:scale(2.4)}100%{transform:none}}
+.licc button:hover img.zm,.licc button:focus-visible img.zm{animation:none;transform:scale(2.4);transition:transform .6s ease}
+.kwst{background:#fdecee}
+.kr3{gap:12px}
+.kr3 .stat{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-top-width:0;border-inline-start:6px solid var(--c,var(--navy))}
+.kr3 .stat h3{margin:0;font-size:23px!important;line-height:1.4}
+.kr3 .stat h3 small{font:500 18px var(--fd);color:var(--mute)}
+.kr3 .stat .num{font-size:54px!important}
+#stage.pt .kr3 .stat .num{font-size:32px!important}#stage.pt .kr3 .stat h3{font-size:15px!important}#stage.pt .kr3 .stat h3 small{font-size:12.5px}
+.kr3 .stat{border:0!important;border-radius:16px;box-shadow:inset -6px 0 0 var(--c,var(--navy))}

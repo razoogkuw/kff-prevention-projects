@@ -45,9 +45,9 @@ slides:[
 
 {ch:2,k:'المسار التشريعي · رخص البلدية',t:'بند الإطفاء في كل رخصة… إلا السكن الخاص',type:'html',
  html:`<div class="lic">
-  <figure class="licc ok rv" style="--i:2"><h3>خدمي — حرفي — تجاري</h3><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/s11a.webp" alt="ملاحظات رخصة بناء خدمي حرفي تجاري وفيها بند 5 موافقة الإطفاء"></button><figcaption><b>بند الإطفاء موجود</b><span>بند 5: موافقة الإطفاء قبل التنفيذ</span></figcaption></figure>
-  <figure class="licc ok rv" style="--i:4"><h3>استثماري</h3><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/s11b.webp" alt="ملاحظات رخصة بناء استثماري وفيها بند 5 و6 للإطفاء"></button><figcaption><b>بند الإطفاء موجود</b><span>بند 5 و6: موافقة الإطفاء ومخطط مطابق</span></figcaption></figure>
-  <figure class="licc no rv" style="--i:9"><h3>سكن خاص</h3><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/s11c.webp" alt="ملاحظات رخصة بناء سكن خاص من 1 إلى 11 بلا بند للإطفاء"></button><figcaption><b>لا يوجد بند للإطفاء</b><span>11 ملاحظة، وليس بينها بند للإطفاء ولا للمصعد</span></figcaption></figure>
+  <figure class="licc ok rv" style="--i:2"><h3>خدمي — حرفي — تجاري</h3><button type="button" data-zoom aria-label="تكبير الصورة"><img class="zm" style="--o:27% 47%" src="img/s11a.webp" alt="ملاحظات رخصة بناء خدمي حرفي تجاري وفيها بند 5 موافقة الإطفاء"></button><figcaption><b>بند الإطفاء موجود</b><span>بند 5: موافقة الإطفاء قبل التنفيذ</span></figcaption></figure>
+  <figure class="licc ok rv" style="--i:4"><h3>استثماري</h3><button type="button" data-zoom aria-label="تكبير الصورة"><img class="zm" style="--o:30% 52%" src="img/s11b.webp" alt="ملاحظات رخصة بناء استثماري وفيها بند 5 و6 للإطفاء"></button><figcaption><b>بند الإطفاء موجود</b><span>بند 5 و6: موافقة الإطفاء ومخطط مطابق</span></figcaption></figure>
+  <figure class="licc no rv" style="--i:9"><h3>سكن خاص</h3><button type="button" data-zoom aria-label="تكبير الصورة"><img class="zm" style="--o:29% 52%" src="img/s11c.webp" alt="ملاحظات رخصة بناء سكن خاص من 1 إلى 11 بلا بند للإطفاء"></button><figcaption><b>لا يوجد بند للإطفاء</b><span>11 ملاحظة، وليس بينها بند للإطفاء ولا للمصعد</span></figcaption></figure>
  </div>
  <div class="licp rv" style="--i:13"><b>الشرط المقترح لرخصة السكن الخاص</b><span>«أن يتم تركيب المصعد وفق اشتراطات ومواصفات قوة الإطفاء العام ومن شركات معتمدة لدى القوة»</span></div>`},
 
@@ -56,14 +56,10 @@ slides:[
 {ch:3,k:'المسار الفني',t:'ثلاثة حلول، حل لكل سبب',type:'stats',n:3,
  items:[['78.2%','خلل فني','**الحل الأول** · نظام تتبع المصاعد — ملصق QR وتطبيق','r'],['5.5%','انقطاع التيار','**الحل الثاني** · بطارية الإنقاذ الآلي إلزامية'],['13.8%','نقص الصيانة','**الحل الثالث** · حملة توعوية للمالك','a']]},
 
-{ch:3,k:'الحل الأول · تجربة كوريا الجنوبية',t:'كوريا الجنوبية والكويت: حجم الفرق',type:'html',
- src:'كوريا الجنوبية: وزارة الداخلية والسلامة — المركز الوطني لمعلومات المصاعد، مؤشر «امتلاك المصاعد وحوادثها» (index.go.kr، تحديث 16 أكتوبر 2026)؛ قانون إدارة سلامة المصاعد. الكويت: جدول (14) — التقارير الإحصائية السنوية، قوة الإطفاء العام. «الحادث» في الإحصاء الكوري و«بلاغ الاحتجاز» في إحصاء القوة تعريفان مختلفان، والمقارنة لبيان حجم الفرق لا للمطابقة.',
- html:`<div class="cmp">
-  <div class="cmpr kr rv" style="--i:2"><div class="who"><b>كوريا الجنوبية</b><small>2025 · رقابة تشمل كل مصعد، بما فيها المساكن</small></div><div class="fact"><span class="n" data-count="885,928">885,928</span><em>مصعدًا مسجّلًا</em></div><div class="fact"><span class="n" data-count="59">59</span><em>حادثًا في السنة</em></div></div>
-  <div class="cmpr kw rv" style="--i:16"><div class="who"><b>الكويت</b><small>2025 · السكن الخاص خارج الرقابة</small></div><div class="fact"><span class="n t">بلا سجل</span><em>لمصاعد السكن الخاص</em></div><div class="fact"><span class="n" data-count="2,432">2,432</span><em>بلاغ احتجاز في السنة</em></div></div>
- </div>
- <div class="cmph rv" style="--i:22">كيف تعمل كوريا الجنوبية؟</div>
- <div class="cards sm" style="--n:4"><div class="card rv" style="--i:23"><div><h3>فحص قانوني إلزامي</h3><p>تجريه وكالة سلامة المصاعد على كل مصعد</p></div></div><div class="card rv" style="--i:24"><div><h3>سجل وطني للصيانة</h3><p>كل فحص يُسجَّل في قاعدة بيانات موحدة</p></div></div><div class="card rv" style="--i:25"><div><h3>رمز QR لكل مصعد</h3><p>يتحقق الساكن من ترخيص المصعد وتاريخه</p></div></div><div class="card rv" style="--i:26"><div><h3>إبلاغ فوري عن الحوادث</h3><p>المالك ملزم بإبلاغ الوكالة عن أي حادث</p></div></div></div>`},
+{ch:3,k:'الحل الأول · تجربة كوريا الجنوبية',t:'كوريا الجنوبية: رقابة تشمل كل مصعد… بما فيها المساكن',type:'split',gc:'.8fr 1.2fr',
+ src:'كوريا الجنوبية: وزارة الداخلية والسلامة — المركز الوطني لمعلومات المصاعد، مؤشر «امتلاك المصاعد وحوادثها» (index.go.kr، تحديث 16 أكتوبر 2026)؛ قانون إدارة سلامة المصاعد. الكويت: جدول (14) — عدد حالات تعطل مصعد وبداخله أشخاص، التقارير الإحصائية السنوية، قوة الإطفاء العام.',
+ panes:[{html:`<div class="stats sm kr3" style="--n:1"><div class="stat rv"><div class="num"><span data-count="885,928">885,928</span></div><h3>عدد المصاعد<br><small>كوريا الجنوبية · 2025</small></h3></div><div class="stat rv c-n"><div class="num"><span data-count="59">59</span></div><h3>حوادث المصاعد<br><small>كوريا الجنوبية · 2025</small></h3></div><div class="stat rv c-r kwst"><div class="num"><span data-count="2,432">2,432</span></div><h3>حوادث المصاعد<br><small>الكويت · 2025</small></h3></div></div>`},
+  {h:'طريقة عمل كوريا الجنوبية',items:['**فحص قانوني إلزامي** — تجريه وكالة سلامة المصاعد على كل مصعد','**سجل وطني للصيانة** — شركات الصيانة تسجّل كل فحص في قاعدة بيانات موحدة','**لوحة ورمز QR لكل مصعد** — يتحقق الساكن من ترخيص المصعد وتاريخه','**إبلاغ فوري عن الحوادث** — المالك ملزم بإبلاغ الوكالة عن أي حادث']}]},
 
 {ch:3,k:'الحل الأول · تجربة كوريا الجنوبية',t:'كوريا الجنوبية: نظام وطني يتتبّع كل مصعد',lead:'المركز الوطني لمعلومات المصاعد — وزارة الداخلية والسلامة مع وكالة سلامة المصاعد KoELSA',type:'match',head:['في كوريا الجنوبية','في مقترحنا'],
  src:'المصادر: وزارة الداخلية والسلامة الكورية — المركز الوطني لمعلومات المصاعد (mois.go.kr)؛ Korea Industrial Daily (kidd.co.kr)، أغسطس 2014 — نظام QR لشهادات الفحص.',
@@ -109,7 +105,7 @@ slides:[
  html:`<div class="aw">
   <div class="pane red rv" style="--i:3"><small>المشكلة</small><h3>وعي المالك</h3><ul><li><span>يطلب الصيانة عند العطل لا قبله</span></li><li><span>لا يسأل إن كانت الشركة معتمدة</span></li><li><span>يترك عقد الصيانة ينتهي دون تجديد</span></li></ul></div>
   <svg class="ar rv" style="--i:8" viewBox="0 0 64 40" aria-hidden="true"><path d="M60 20H8M24 6 8 20l16 14"/></svg>
-  <div class="pane solid rv" style="--i:10"><small>وسيلة الحل</small><h3>التوعية عبر مشروع الهوية الرقمية</h3><ul><li><span>محور عن خطر المصاعد في السكن الخاص ضمن حملة «كن واقي»</span></li><li><span>حساب إنستغرام حملة الهوية الرقمية</span></li><li><span>التوعية مع الجهات الحكومية وفي المعارض المختصة</span></li></ul></div>
+  <div class="pane solid rv" style="--i:10"><small>وسيلة الحل</small><h3>التوعية عبر مشروع الهوية الرقمية</h3><ul><li><span>محور عن خطر المصاعد في السكن الخاص ضمن الحملة</span></li><li><span>حساب إنستغرام حملة الهوية الرقمية</span></li><li><span>التوعية مع الجهات الحكومية وفي المعارض المختصة</span></li></ul></div>
  </div>`,
  note:'رسالة الحملة للمالك: صيانة دورية لا عند العطل، اسأل إن كانت الشركة معتمدة، وجدّد العقد قبل انتهائه.',noteCls:'soft'},
 

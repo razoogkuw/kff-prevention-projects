@@ -13,15 +13,15 @@ slides:[
  panes:[{html:`<div class="bars"><div class="bar rv"><b>2020</b><i><u style="--w:48%"></u></i><span>1,162</span></div><div class="bar rv"><b>2021 <small dir="ltr">+29.5%</small></b><i><u style="--w:62%"></u></i><span>1,505</span></div><div class="bar rv"><b>2022 <small dir="ltr">+5.7%</small></b><i><u style="--w:65%"></u></i><span>1,591</span></div><div class="bar rv"><b>2023 <small dir="ltr">+3.5%</small></b><i><u style="--w:68%"></u></i><span>1,646</span></div><div class="bar rv"><b>2024 <small dir="ltr">+20.9%</small></b><i><u style="--w:82%"></u></i><span>1,990</span></div><div class="bar rv c-r"><b>2025 <small dir="ltr">+22.2%</small></b><i><u style="--w:100%"></u></i><span>2,432</span></div></div>`},
   {cls:'red hero',html:`<h3>حصة السكن الخاص من بلاغات 2025</h3><div class="heropct" dir="ltr"><span data-count="58.1">58.1</span><small>%</small></div><p><b>1,413</b> حالة من إجمالي <b>2,432</b><br>في القطاع المستثنى من الرقابة</p>`}]},
 
-{ch:0,k:'توقع حسابي · جدول (14)',t:'على المعدل الحالي… أين نقف عند 2035؟',type:'split',gc:'1.4fr .6fr',
- src:'توقع محسوب على بيانات جدول (14) 2020–2025 بافتراض عدم التدخل؛ النسبة هي الزيادة عن العمود السابق — ليس تنبؤًا، بل امتدادًا رياضيًا للاتجاه القائم. القسائم: المؤسسة العامة للرعاية السكنية؛ البيوت القائمة: الهيئة العامة للمعلومات المدنية.',
- panes:[{html:`<div class="cols" role="img" aria-label="عدد بلاغات احتجاز المصاعد: 1,162 في 2020 و2,432 في 2025، وتوقع حسابي 3,700 إلى 5,100 في 2030 و5,000 إلى 10,700 في 2035">
+{ch:0,k:'سيناريو عدم التدخل · جدول (14)',t:'على المعدل الحالي… أين نقف عند 2035؟',type:'split',gc:'1.4fr .6fr',
+ src:'سيناريو محسوب على بيانات جدول (14) 2020–2025 بافتراض عدم التدخل؛ النسبة هي الزيادة عن العمود السابق — ليس تنبؤًا، بل امتدادًا رياضيًا للاتجاه القائم. القسائم: المؤسسة العامة للرعاية السكنية؛ البيوت القائمة: الهيئة العامة للمعلومات المدنية.',
+ panes:[{html:`<div class="cols" role="img" aria-label="عدد بلاغات احتجاز المصاعد: 1,162 في 2020 و2,432 في 2025، وفي سيناريو عدم التدخل 3,700 إلى 5,100 في 2030 و5,000 إلى 10,700 في 2035">
    <div class="col rv"><b class="v">1,162</b><div class="stk"><i class="sol" style="--h:34px"></i></div><span class="yr">2020</span><small>فعلي</small></div>
    <div class="col rv"><b class="v">2,432</b><div class="stk"><i class="sol" style="--h:70px"></i></div><span class="yr">2025</span><small dir="ltr">+109.3%</small></div>
    <div class="col rv c-a"><b class="v">3,700 – 5,100</b><div class="stk"><i class="rng" style="--h:40px"></i><i class="sol" style="--h:106px"></i></div><span class="yr">2030</span><small>‎+52% – ‎+110%</small></div>
    <div class="col rv c-r"><b class="v">5,000 – 10,700</b><div class="stk"><i class="rng" style="--h:163px"></i><i class="sol" style="--h:143px"></i></div><span class="yr">2035</span><small>‎+35% – ‎+110%</small></div>
-  </div><div class="colkey"><span><i class="k1"></i>بلاغات فعلية</span><span><i class="k2"></i>الحد الأدنى للتوقع</span><span><i class="k3"></i>نطاق التوقع حتى الحد الأعلى</span></div>`},
-  {h:'قسائم سكنية جديدة قادمة',big:'‎+51,800',bigp:'المطلاع 28,288 · جنوب سعد العبدالله 23,551 · تُضاف فوق 174,500 بيت قائم — والتوقع لا يحسبها'}]},
+  </div><div class="colkey"><span><i class="k1"></i>بلاغات فعلية</span><span><i class="k2"></i>الحد الأدنى للسيناريو</span><span><i class="k3"></i>نطاق السيناريو حتى الحد الأعلى</span></div>`},
+  {h:'قسائم سكنية جديدة قادمة',big:'‎+51,800',bigp:'المطلاع 28,288 · جنوب سعد العبدالله 23,551 · تُضاف فوق 174,500 بيت قائم — والسيناريو لا يحسبها'}]},
 
 {ch:1,k:'أسباب المشكلة',t:'سبب تشريعي وثلاثة أسباب فنية',type:'groups',
  src:'المصادر: الجريدة الرسمية «الكويت اليوم» — القانون رقم (13) لسنة 2020؛ تصنيف الأسباب الفنية وفق جدول (14) — التقارير الإحصائية السنوية، قوة الإطفاء العام.',

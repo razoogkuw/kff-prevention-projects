@@ -44,6 +44,9 @@ nav{display:flex;gap:4px;margin-top:16px;overflow-x:auto}
 nav a{color:#c9ccd2;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;white-space:nowrap;min-height:44px}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 .reset{background:transparent;color:#c9ccd2;border-color:#3a3d45;font-size:14px}
+.hact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #3a3d45;border-radius:10px;color:#c9ccd2;text-decoration:none;font-size:14px}
+.back:hover{color:#fff}
 main{max-width:1240px;margin:auto;padding:24px 16px 48px}
 .note{font-size:13px;color:var(--mute);margin:0 0 16px}
 </style>
@@ -51,7 +54,7 @@ main{max-width:1240px;margin:auto;padding:24px 16px 48px}
  <div class="hin">
   <div class="brand">
    <div><p>قوة الإطفاء العام · قطاع الوقاية</p><h1>نظام تتبع المصاعد</h1></div>
-   <button class="reset" id="reset">إعادة البيانات التجريبية</button>
+   <div class="hact"><a class="back" href="../#lift">كل المشاريع</a><button class="reset" id="reset">إعادة البيانات التجريبية</button></div>
   </div>
   <nav id="nav">
    <a href="#scan">الراكب يمسح الرمز</a>
@@ -101,7 +104,7 @@ main{max-width:1240px;margin:auto;padding:24px 16px 48px}
 .act .pri{grid-column:1/-1}
 .idle{padding:40px 22px;text-align:center;color:var(--mute)}
 .idle .qrbox{margin:20px auto}
-body.direct nav,body.direct .note,body.direct .ctl,body.direct #reset{display:none}
+body.direct nav,body.direct .note,body.direct .ctl,body.direct #reset,body.direct .back{display:none}
 body.direct .hin{padding-bottom:14px}
 body.direct .scan{grid-template-columns:minmax(0,1fr)}
 body.direct .phone{border:0;border-radius:16px;height:auto;position:static;max-width:520px;width:100%;margin:auto;overflow:visible}

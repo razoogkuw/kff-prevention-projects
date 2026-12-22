@@ -1,10 +1,11 @@
 /* بيانات المشاريع — مأخوذة من العروض الرسمية في فولدر KFF */
+/* problems: المشاكل كما يذكرها عرض كل مشروع (أو تقريره إذا ما له عرض)، بدون الأسباب والآثار. مجموعها يظهر في الصفحة الرئيسية. */
 window.PROJECTS = [
 {
-  id:"identity", main:true, theme:{acc:"#C8222A",tint:"#FCEDED",scene:"identity",tag:"حضور رقمي"}, group:"الفريق الأول", name:"الهوية الرقمية لقطاع الوقاية", mapName:"الهوية الرقمية",
+  id:"identity", problems:["قلة الوعي عند الجمهور بقطاع الوقاية ودوره"], main:true, theme:{acc:"#C8222A",tint:"#FCEDED",scene:"identity",tag:"حضور رقمي"}, group:"الفريق الأول", name:"الهوية الرقمية لقطاع الوقاية", mapName:"الهوية الرقمية",
   short:"تعريف الجمهور بقطاع الوقاية وخدماته عبر حساب انستقرام رسمي ثم تطبيق «قطاع الوقاية».",
   external:"https://razoogkuw.github.io/kff-prevention-app/presentation/", pptx:["https://razoogkuw.github.io/kff-prevention-app/presentation/identity.pptx","الهوية الرقمية لقطاع الوقاية.pptx"], cover:"assets/cover-identity.webp", map:[630,280],
-  team:["ملازم عبدالرحمن الخليفي · هندسة معمارية","ملازم عمر وليد الوهيب · هندسة مدنية","ملازم عبدالرحمن العيدان · هندسة مدنية","ملازم عبدالرزاق العبدالرزاق · هندسة كهربائية","ملازم حمد الملا · هندسة مدنية","ملازم فواز البصيري · هندسة مدنية"],
+  team:["ملازم عبدالرحمن الخليفي · هندسة معمارية","ملازم عمر الوهيب · هندسة مدنية","ملازم عبدالرحمن العيدان · هندسة مدنية","ملازم عبدالرزاق العبدالرزاق · هندسة كهربائية","ملازم حمد الملا · هندسة مدنية","ملازم فواز البصيري · هندسة مدنية"],
   links:[["العرض التفاعلي","https://razoogkuw.github.io/kff-prevention-app/presentation/"],["التقرير الرسمي المختصر","https://razoogkuw.github.io/kff-prevention-app/report/"],["روابط المشروع","https://razoogkuw.github.io/kff-prevention-app/links/"],["نموذج تطبيق قطاع الوقاية","https://razoogkuw.github.io/kff-prevention-app/"]],
   report:{
     summary:"أظهر استبيان الفريق (97 مشاركاً) أن 9.2% فقط يعرفون قطاع الوقاية، وأن 67% يرون حضوره الإعلامي ضعيفاً، رغم أنه يقدّم 59 خدمة من أصل 75 في دليل خدمات القوة. يقترح المشروع حساب انستقرام رسمي يديره القطاع خلال 6 أشهر، ثم تطبيق «قطاع الوقاية» خلال سنة.",
@@ -20,7 +21,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"ikhtabar", main:true, theme:{acc:"#0F7A57",tint:"#E8F5EF",scene:"ikhtabar",tag:"اختبارات إلكترونية"}, group:"الفريق الثاني", name:"اختبر", mapName:"اختبر",
+  id:"ikhtabar", problems:["تباعد جلسات الاختبار", "مجهود المراقبة والتصحيح اليدوي", "ثغرة الرسوب المتعمد"], main:true, theme:{acc:"#0F7A57",tint:"#E8F5EF",scene:"ikhtabar",tag:"اختبارات إلكترونية"}, group:"الفريق الثاني", name:"اختبر", mapName:"اختبر",
   short:"اختبارات اعتماد إلكترونية أسرع وأدق لمهندسي المقاولين وتجار معدات الإطفاء، بنتيجة فورية بدل الورق.",
   external:"p/ikhtabar/", pptx:["pptx/ikhtabar.pptx","اختبر.pptx"], cover:"assets/cover-ikhtabar.webp", map:[870,280],
   team:["ملازم عبدالعزيز جاسم العوضي · هندسة كهربائية","ملازم محمد فهد المهنا · هندسة كهربائية","ملازم عبدالعزيز عبدالله القعود · هندسة كهربائية","ملازم فاطمة نايف العدواني · هندسة مدنية","ملازم ضاري حسن الزنكي · هندسة مدنية"],
@@ -38,7 +39,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"lift", main:true, theme:{acc:"#2557A8",tint:"#EAF0FA",scene:"lift",tag:"سلامة المصاعد"}, group:"الفريق الثالث", name:"حوادث المصاعد في السكن الخاص", mapName:"المصاعد",
+  id:"lift", problems:["تضاعف بلاغات الاحتجاز في المصاعد، وأغلبها في السكن الخاص"], main:true, theme:{acc:"#2557A8",tint:"#EAF0FA",scene:"lift",tag:"سلامة المصاعد"}, group:"الفريق الثالث", name:"حوادث المصاعد في السكن الخاص", mapName:"المصاعد",
   short:"خفض حوادث المصاعد وبلاغات الاحتجاز في السكن الخاص، بإخضاعه للرقابة ومتابعة كل مصعد.",
   external:"p/lift/", pptx:["pptx/lift.pptx","حوادث المصاعد في السكن الخاص.pptx"], cover:"assets/cover-lift.webp", map:[150,280],
   team:["ملازم سعود النمش · هندسة معمارية","ملازم حسين الخياط · هندسة معمارية","ملازم رانوفا المشاري · هندسة مدنية","ملازم حوراء القطان · هندسة كهربائية"],
@@ -54,7 +55,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"balagh", main:true, theme:{acc:"#A85F00",tint:"#FDF3E3",scene:"balagh",tag:"إخطار ميداني"}, group:"الفريق الرابع", name:"بلاغ", mapName:"بلاغ",
+  id:"balagh", problems:["الدفاتر الورقية", "التوقيع اليدوي", "الكشف الميداني بدون إثبات", "هدر الميزانية على الدفاتر"], main:true, theme:{acc:"#A85F00",tint:"#FDF3E3",scene:"balagh",tag:"إخطار ميداني"}, group:"الفريق الرابع", name:"بلاغ", mapName:"بلاغ",
   short:"إخطار ميداني رقمي موثّق بالصورة والموقع والوقت بدل الدفاتر الورقية، يوفّر الوقت ويقوّي الدليل.",
   external:"p/balagh/", pptx:["pptx/balagh.pptx","بلاغ.pptx"], cover:"assets/cover-balagh.webp", map:[390,280],
   team:["ملازم أحمد العليوي · هندسة معمارية","ملازم محمد المخيزيم · هندسة كهربائية","ملازم حمد المثلا · هندسة كهربائية","ملازم عيسى القفيدي · هندسة معمارية","ملازم سعود المضحي · هندسة مدنية","ملازم ريان العبيدلي · هندسة مدنية"],
@@ -85,7 +86,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"codes", main:false, theme:{acc:"#0B6E78",tint:"#E6F4F5",scene:"codes",tag:"تطوير الكود"}, group:"مشروع مساند", name:"آلية استحداث الكودات", mapName:"استحداث الكودات",
+  id:"codes", problems:["مواضيع غير مغطاة في الكود الكويتي، مثل مصاعد السيارات"], main:false, theme:{acc:"#0B6E78",tint:"#E6F4F5",scene:"codes",tag:"تطوير الكود"}, group:"مشروع مساند", name:"آلية استحداث الكودات", mapName:"استحداث الكودات",
   short:"استحداث كودات جديدة من المصادر العالمية المعتمدة، بصيغة الكود الكويتي.",
   external:"p/codes/", pptx:["pptx/codes.pptx","آلية استحداث الكودات.pptx"], cover:"assets/cover-codes.webp?v=2", map:[330,80],
   team:["ملازم ضاري الزنكي","ملازم عبدالرزاق العبدالرزاق","ملازم أحمد العليوي"],
@@ -101,7 +102,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"cladding", main:false, theme:{acc:"#B24A1E",tint:"#FBEEE7",scene:"cladding",tag:"فحص ميداني"}, group:"مشروع مساند", name:"فحص التكسيات الخارجية", mapName:"فحص التكسيات",
+  id:"cladding", problems:["التكسيات الخارجية بلا اشتراطات في الكود الكويتي"], main:false, theme:{acc:"#B24A1E",tint:"#FBEEE7",scene:"cladding",tag:"فحص ميداني"}, group:"مشروع مساند", name:"فحص التكسيات الخارجية", mapName:"فحص التكسيات",
   short:"فحص موحّد وسريع لتكسيات الواجهات من الهاتف، بحكم مبني على الكود واشتراطات IBC.",
   external:"p/cladding/", pptx:["pptx/cladding.pptx","فحص التكسيات الخارجية.pptx"], cover:"assets/cover-cladding.webp", map:[110,80],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عبدالرحمن العيدان"],
@@ -116,7 +117,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"archive", main:false, theme:{acc:"#3D5A80",tint:"#EAF0F6",scene:"archive",tag:"أرشفة رقمية"}, group:"مشروع مساند", name:"نظام أرشفة المعاملات", mapName:"نظام الأرشفة",
+  id:"archive", problems:["ملفات الاعتماد ورقية والبحث فيها صعب"], main:false, theme:{acc:"#3D5A80",tint:"#EAF0F6",scene:"archive",tag:"أرشفة رقمية"}, group:"مشروع مساند", name:"نظام أرشفة المعاملات", mapName:"نظام الأرشفة",
   short:"أرشيف رقمي مصنّف لمعاملات القطاع، يسهّل الوصول لأي معاملة قديمة أو جديدة.",
   external:"p/archive/", pptx:["pptx/archive.pptx","نظام أرشفة المعاملات.pptx"], cover:"assets/cover-archive.webp", map:[790,80],
   team:["فريق الإدخال","فريق التصنيف","فريق الربط"],
@@ -144,7 +145,7 @@ window.PROJECTS = [
     ]}
 },
 {
-  id:"muejam", main:false, theme:{acc:"#3949AB",tint:"#ECEEFA",scene:"muejam",tag:"مساعد ذكي"}, group:"مشروع مساند", name:"معجم الوقاية", mapName:"معجم الوقاية",
+  id:"muejam", problems:["البحث اليدوي في كتب الكود يأخذ وقتاً طويلاً"], main:false, theme:{acc:"#3949AB",tint:"#ECEEFA",scene:"muejam",tag:"مساعد ذكي"}, group:"مشروع مساند", name:"معجم الوقاية", mapName:"معجم الوقاية",
   short:"إجابة سريعة وموثوقة عن أسئلة الكود من نصوص كودات قوة الإطفاء مباشرة.",
   cover:"assets/cover-muejam.webp", map:[670,470],
   team:["ملازم عبدالرزاق العبدالرزاق"],

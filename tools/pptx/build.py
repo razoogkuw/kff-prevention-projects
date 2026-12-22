@@ -340,7 +340,7 @@ def main(root,out,dst):
             if k=='box': els=boxes(S,it)
             elif k=='text':
                 tx,b=body(it['text']); ti=bool(it.get('title')) and not hast; els=[sp(S,b,'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>',tx=tx,name='عنوان' if ti else ''.join(r.get('t','') for r in it['text']['runs'])[:34],title=ti,tbox=not ti)]; hast=hast or ti
-            elif k=='arrow': els=[sp(S,it,'<a:prstGeom prst="leftArrow"><a:avLst><a:gd name="adj1" fmla="val 46000"/><a:gd name="adj2" fmla="val 88000"/></a:avLst></a:prstGeom>',fill(it['c']),name='سهم')]
+            elif k=='arrow': els=[sp(S,it,f'<a:prstGeom prst="{"rightArrow" if it.get("d")=="r" else "leftArrow"}"><a:avLst><a:gd name="adj1" fmla="val 46000"/><a:gd name="adj2" fmla="val 88000"/></a:avLst></a:prstGeom>',fill(it['c']),name='سهم')]
             elif k=='pic': els=[pic(S,it,root,out)]
             elif k=='video': els=[video(S,it,root,out)]
             elif k=='table': els=[table(S,it)]

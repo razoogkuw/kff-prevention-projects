@@ -574,3 +574,8 @@ td.sep,th.sep{border-inline-start:2px solid var(--panel2)}
 .bq p+p{border-top:1px dashed rgba(255,255,255,.28);text-align:left}
 #stage:not(.pt) .pane .bq p{font-size:21px}
 #stage.pt .bq p{font-size:14.5px}
+
+/* ===== التوسيط (22 ديسمبر): العنوان والمحتوى كتلة واحدة في نص الشاشة، لا عنوان ملتصق بالأعلى ===== */
+#stage:not(.pt) .body{justify-content:center}
+#stage:not(.pt) .main{flex:0 1 auto;margin-top:34px}
+#stage:not(.pt) .step:not(:last-child)::after{top:calc(50% - 8px)}

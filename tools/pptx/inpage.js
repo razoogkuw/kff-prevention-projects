@@ -102,7 +102,7 @@ function walk(el,ctx){ if(el.matches(SKIP)||(el.matches('figcaption')&&/لتكب
   if(r.w<=0||r.h<=0) { if(!el.children.length) return; }
   if(tag==='svg'){ svg(el,ctx,r); return; }
   if(tag==='iframe'){ const u=el.dataset.src||el.src; const q=R(el.closest('.scr,.vw')||el); hits.push({k:'hit',...q,link:new URL(u,location.href).href,name:el.title||'النموذج التفاعلي'}); return raster(el.closest('.scr,.vw')||el,ctx,'opaque'); }
-  if(tag==='video'){ const c=ctx.clip&&!el.closest('.cover')?ctx.clip:null; push({k:'video',...r,src:el.dataset.src||el.currentSrc,poster:el.getAttribute('poster'),fit:cs.objectFit,bgv:!!el.closest('.cover'),mute:el.muted,loop:el.loop||!!el.closest('[data-video]'),rr:c?c.rr:el.closest('.cover')?undefined:boxOf(el,{...pick(cs),backgroundColor:'rgb(0,0,0)'},r,ctx)?.rr,clip:c?{x:c.x,y:c.y,w:c.w,h:c.h}:null},ctx); return; }
+  if(tag==='video'){ const c=ctx.clip||null; push({k:'video',...r,src:el.dataset.src||el.currentSrc,poster:el.getAttribute('poster'),fit:cs.objectFit,bgv:!!el.closest('.cover'),mute:el.muted,loop:el.loop||!!el.closest('[data-video]'),rr:c?c.rr:boxOf(el,{...pick(cs),backgroundColor:'rgb(0,0,0)'},r,ctx)?.rr,clip:c?{x:c.x,y:c.y,w:c.w,h:c.h}:null},ctx); return; }
   const rot=cs.transform!=='none'&&/matrix\(([^)]+)\)/.exec(cs.transform); if(rot){ const m=rot[1].split(',').map(Number); if(Math.abs(m[1])>.01||Math.abs(m[2])>.01) return raster(el,ctx,'deep',2); }
   if(cs.maskImage!=='none'&&cs.maskImage) return raster(el,ctx,'deep',cs.filter!=='none'?16:0);
   if(cs.filter!=='none'&&!/blur|drop-shadow/.test(cs.filter)) return raster(el,ctx,'deep');

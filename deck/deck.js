@@ -8,7 +8,7 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ri=0; const rv=(html,cls='',tag='div',st='')=>`<${tag} class="rv ${cls}" style="--i:${ri++};${st}">${html}</${tag}>`;
 const C=c=>c?' c-'+c:'';
 const numHTML=n=>{ const m=/^([^\d]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(String(n)); if(!m) return esc(n);
-  return `${esc(m[1])}<span data-count="${m[2]}">${m[2]}</span>${m[3]?`<small>${esc(m[3].trim())}</small>`:''}`; };
+  return `${esc(m[1])}<span data-count="${m[2]}">${m[2]}</span>${m[3]?`<small>${/^\s*[\u0600-\u06FF]/.test(m[3])?'&nbsp;':''}${esc(m[3].trim())}</small>`:''}`; };
 
 const B={
  stats:s=>`<div class="stats${s.sm?' sm':''}" style="--n:${s.n||s.items.length}">`+s.items.map(([n,h,d,c])=>rv(`<div class="num">${numHTML(n)}</div>${h?`<h3>${tx(h)}</h3>`:''}${d?`<p>${tx(d)}</p>`:''}`,'stat'+C(c))).join('')+`</div>`,
@@ -32,10 +32,10 @@ function render(s){ ri=0;
   if(s.type==='cover'||s.type==='end') return `<div class="cv"><div>${s.org?rv(tx(s.org),'org'):''}${rv(tx(s.title),s.title.length>22?'long':'','h1')}${s.sub?rv(tx(s.sub),'','p'):''}${rv('','bar')}${s.team?rv(`${s.teamLabel?`<small>${tx(s.teamLabel)}</small>`:''}`+s.team.map(t=>`<span>${tx(t)}</span>`).join(''),'team'):''}</div>${rv(art(s.art),'cv-art')}</div>`;
   if(s.type==='sec') return `<div class="sec">${s.k?rv(tx(s.k),'k'):''}${rv(tx(s.t),'','h2')}${s.sub?rv(tx(s.sub),'','p'):''}${s.items?`<ul class="secl">${s.items.map(x=>rv(tx(x),'','li')).join('')}</ul>`:''}</div>`;
   const parts=(s.parts||[s]).map(p=>B[p.type](p)).join('');
-  return `<div class="body">${s.k?rv(tx(s.k),'eyebrow'):''}${rv(tx(s.t),'h','h2')}${s.lead?rv(tx(s.lead),'lead','p'):''}<div class="main">${parts}</div>${s.note?rv(tx(s.note),'note '+(s.noteCls||'')):''}${s.src?rv(tx(s.src),'src'):''}</div>`;
+  return `<div class="body">${s.k?rv(tx(s.k),'eyebrow'):''}${rv(tx(s.t),'h','h2')}${s.lead?rv(tx(s.lead),'lead','p'):''}<div class="main">${parts}</div>${s.note?rv(tx(s.note),'note '+(s.noteCls||'')):''}${s.src&&s.type!=='video'?rv(tx(s.src),'src'):''}</div>`;
 }
 const dark=s=>['cover','end','sec'].includes(s.type);
-const ic={prev:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',ov:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',fs:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};
+const ic={dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',prev:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',ov:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',fs:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};
 document.title=D.title;
 document.body.innerHTML=`<div id="vp"><div id="stage" dir="rtl" lang="ar">
  <div id="top"><a id="brand" href="${D.back||'../../'}">${D.logo?`<img src="${D.logo}" alt="">`:''}<span>${esc(D.brand||D.title)}</span><small>قوة الإطفاء العام</small></a><div id="chapName"></div><a id="home" href="${D.back||'../../'}">كل المشاريع</a></div>
@@ -43,7 +43,7 @@ document.body.innerHTML=`<div id="vp"><div id="stage" dir="rtl" lang="ar">
  ${D.foot?`<div id="foot"><img src="${D.foot}" alt=""><span>قوة الإطفاء العام</span><i></i><img class="pm pmn" src="${D.foot.replace(/kff-emblem\.png$/,'mark-navy.png')}" alt="شعار مشاريع قطاع الوقاية"><img class="pm pmw" src="${D.foot.replace(/kff-emblem\.png$/,'mark-white.png')}" alt=""><b>${esc(D.brand||D.title)}</b></div>`:''}
  <div id="hint">اسحب أو استخدم الأسهم للتنقل</div>
  <div id="rail"><div id="chaps">${CH.map((c,i)=>`<button class="ch" data-ch="${i}"><span>${esc(c)}</span><i><b></b></i></button>`).join('')}</div>
- <div id="ctl"><button id="bNext" aria-label="التالي">${ic.prev}</button><button id="bPrev" aria-label="السابق">${ic.next}</button><button id="bOv" aria-label="كل الشرائح">${ic.ov}</button><button id="bFs" aria-label="ملء الشاشة">${ic.fs}</button></div></div>
+ <div id="ctl"><button id="bNext" aria-label="التالي">${ic.prev}</button><button id="bPrev" aria-label="السابق">${ic.next}</button>${D.pptx?`<a id="bDl" href="${D.pptx}" download="${esc(D.pptxName||'')}" aria-label="تحميل باوربوينت" title="تحميل باوربوينت">${ic.dl}</a>`:''}<button id="bOv" aria-label="كل الشرائح">${ic.ov}</button><button id="bFs" aria-label="ملء الشاشة">${ic.fs}</button></div></div>
 </div></div>
 <div id="ov" dir="rtl" lang="ar" role="dialog" aria-label="كل الشرائح"><h2>كل الشرائح <button id="ovX" aria-label="إغلاق">✕</button></h2><div id="ovg"></div></div>
 <div id="lb" role="dialog" aria-label="صورة مكبرة"><img alt=""></div><div id="blk"></div>`;

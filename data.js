@@ -3,7 +3,7 @@ window.PROJECTS = [
 {
   id:"identity", main:true, theme:{acc:"#C8222A",tint:"#FCEDED",scene:"identity",tag:"حضور رقمي"}, group:"الفريق الأول", name:"الهوية الرقمية لقطاع الوقاية", mapName:"الهوية الرقمية",
   short:"تعريف الجمهور بقطاع الوقاية وخدماته عبر حساب انستقرام رسمي ثم تطبيق «قطاع الوقاية».",
-  external:"https://razoogkuw.github.io/kff-prevention-app/presentation/", cover:"assets/cover-identity.webp", map:[630,280],
+  external:"https://razoogkuw.github.io/kff-prevention-app/presentation/", pptx:["https://razoogkuw.github.io/kff-prevention-app/presentation/identity.pptx","الهوية الرقمية لقطاع الوقاية.pptx"], cover:"assets/cover-identity.webp", map:[630,280],
   team:["ملازم عبدالرحمن الخليفي · هندسة معمارية","ملازم عمر وليد الوهيب · هندسة مدنية","ملازم عبدالرحمن العيدان · هندسة مدنية","ملازم عبدالرزاق العبدالرزاق · هندسة كهربائية","ملازم حمد الملا · هندسة مدنية","ملازم فواز البصيري · هندسة مدنية"],
   links:[["العرض التفاعلي","https://razoogkuw.github.io/kff-prevention-app/presentation/"],["التقرير الرسمي المختصر","https://razoogkuw.github.io/kff-prevention-app/report/"],["روابط المشروع","https://razoogkuw.github.io/kff-prevention-app/links/"],["نموذج تطبيق قطاع الوقاية","https://razoogkuw.github.io/kff-prevention-app/"]],
   report:{
@@ -22,7 +22,7 @@ window.PROJECTS = [
 {
   id:"ikhtabar", main:true, theme:{acc:"#0F7A57",tint:"#E8F5EF",scene:"ikhtabar",tag:"اختبارات إلكترونية"}, group:"الفريق الثاني", name:"اختبر", mapName:"اختبر",
   short:"اختبارات اعتماد إلكترونية أسرع وأدق لمهندسي المقاولين وتجار معدات الإطفاء، بنتيجة فورية بدل الورق.",
-  external:"p/ikhtabar/", cover:"assets/cover-ikhtabar.webp", map:[870,280],
+  external:"p/ikhtabar/", pptx:["pptx/ikhtabar.pptx","اختبر.pptx"], cover:"assets/cover-ikhtabar.webp", map:[870,280],
   team:["ملازم عبدالعزيز جاسم العوضي · هندسة كهربائية","ملازم محمد فهد المهنا · هندسة كهربائية","ملازم عبدالعزيز عبدالله القعود · هندسة كهربائية","ملازم فاطمة نايف العدواني · هندسة مدنية","ملازم ضاري حسن الزنكي · هندسة مدنية"],
   links:[],
   report:{
@@ -40,7 +40,7 @@ window.PROJECTS = [
 {
   id:"lift", main:true, theme:{acc:"#2557A8",tint:"#EAF0FA",scene:"lift",tag:"سلامة المصاعد"}, group:"الفريق الثالث", name:"حوادث المصاعد في السكن الخاص", mapName:"المصاعد",
   short:"خفض حوادث المصاعد وبلاغات الاحتجاز في السكن الخاص، بإخضاعه للرقابة ومتابعة كل مصعد.",
-  external:"p/lift/", cover:"assets/cover-lift.webp", map:[150,280],
+  external:"p/lift/", pptx:["pptx/lift.pptx","حوادث المصاعد في السكن الخاص.pptx"], cover:"assets/cover-lift.webp", map:[150,280],
   team:["ملازم سعود النمش · هندسة معمارية","ملازم حسين الخياط · هندسة معمارية","ملازم رانوفا المشاري · هندسة مدنية","ملازم حوراء القطان · هندسة كهربائية"],
   links:[["نظام تتبع المصاعد (نموذج)","lift-tracker/"]],
   report:{
@@ -56,7 +56,7 @@ window.PROJECTS = [
 {
   id:"balagh", main:true, theme:{acc:"#A85F00",tint:"#FDF3E3",scene:"balagh",tag:"إخطار ميداني"}, group:"الفريق الرابع", name:"بلاغ", mapName:"بلاغ",
   short:"إخطار ميداني رقمي موثّق بالصورة والموقع والوقت بدل الدفاتر الورقية، يوفّر الوقت ويقوّي الدليل.",
-  external:"p/balagh/", cover:"assets/cover-balagh.webp", map:[390,280],
+  external:"p/balagh/", pptx:["pptx/balagh.pptx","بلاغ.pptx"], cover:"assets/cover-balagh.webp", map:[390,280],
   team:["ملازم أحمد العليوي · هندسة معمارية","ملازم محمد المخيزيم · هندسة كهربائية","ملازم حمد المثلا · هندسة كهربائية","ملازم عيسى القفيدي · هندسة معمارية","ملازم سعود المضحي · هندسة مدنية","ملازم ريان العبيدلي · هندسة مدنية"],
   links:[["روابط مشروع بلاغ","https://aaleleewy.github.io/BLAG/links.html"],["النموذج التجريبي لتطبيق بلاغ","https://aaleleewy.github.io/BLAG/"]],
   report:{
@@ -73,7 +73,7 @@ window.PROJECTS = [
 {
   id:"qbank", main:false, theme:{acc:"#5B3FA6",tint:"#F0ECFA",scene:"qbank",tag:"أسئلة الاعتماد"}, group:"مشروع مشترك بين الفرق", name:"بنك الأسئلة", mapName:"بنك الأسئلة",
   short:"بنك أسئلة موثوق بالعربية والإنجليزية من كتب الاشتراطات، يغذّي اختبارات الاعتماد.",
-  external:"p/qbank/", cover:"assets/cover-qbank.webp", map:[890,470],
+  external:"p/qbank/", pptx:["pptx/qbank.pptx","بنك الأسئلة.pptx"], cover:"assets/cover-qbank.webp", map:[890,470],
   team:["مدير المشروع: ملازم ضاري الزنكي","الفرق الأربعة (كتاب لكل فريق)"],
   links:[],
   report:{
@@ -87,7 +87,7 @@ window.PROJECTS = [
 {
   id:"codes", main:false, theme:{acc:"#0B6E78",tint:"#E6F4F5",scene:"codes",tag:"تطوير الكود"}, group:"مشروع مساند", name:"آلية الإضافة على كود قوة الإطفاء", mapName:"آلية الإضافة على الكود",
   short:"سد نقص الكود الكويتي بمواضيع جديدة من المصادر العالمية المعتمدة، بنفس صيغته الرسمية.",
-  external:"p/codes/", cover:"assets/cover-codes.webp", map:[330,80],
+  external:"p/codes/", pptx:["pptx/codes.pptx","آلية الإضافة على الكود.pptx"], cover:"assets/cover-codes.webp", map:[330,80],
   team:["ملازم ضاري الزنكي","ملازم عبدالرزاق العبدالرزاق","ملازم أحمد العليوي"],
   links:[],
   report:{
@@ -103,7 +103,7 @@ window.PROJECTS = [
 {
   id:"cladding", main:false, theme:{acc:"#B24A1E",tint:"#FBEEE7",scene:"cladding",tag:"فحص ميداني"}, group:"مشروع مساند", name:"فحص التكسيات الخارجية", mapName:"فحص التكسيات",
   short:"فحص موحّد وسريع لتكسيات الواجهات من الهاتف، بحكم مبني على الكود واشتراطات IBC.",
-  external:"p/cladding/", cover:"assets/cover-cladding.webp", map:[110,80],
+  external:"p/cladding/", pptx:["pptx/cladding.pptx","فحص التكسيات الخارجية.pptx"], cover:"assets/cover-cladding.webp", map:[110,80],
   team:["ملازم عبدالرزاق العبدالرزاق","ملازم عبدالرحمن العيدان"],
   links:[],
   report:{
@@ -118,7 +118,7 @@ window.PROJECTS = [
 {
   id:"archive", main:false, theme:{acc:"#3D5A80",tint:"#EAF0F6",scene:"archive",tag:"أرشفة رقمية"}, group:"مشروع مساند", name:"نظام أرشفة المعاملات", mapName:"نظام الأرشفة",
   short:"أرشيف رقمي مصنّف لمعاملات القطاع، يسهّل الوصول لأي معاملة قديمة أو جديدة.",
-  external:"p/archive/", cover:"assets/cover-archive.webp", map:[790,80],
+  external:"p/archive/", pptx:["pptx/archive.pptx","نظام أرشفة المعاملات.pptx"], cover:"assets/cover-archive.webp", map:[790,80],
   team:["فريق الإدخال","فريق التصنيف","فريق الربط"],
   links:[],
   report:{

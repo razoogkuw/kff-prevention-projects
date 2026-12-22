@@ -205,6 +205,7 @@ nav.main a:hover{background:var(--soft);color:var(--ink)}
 .pcard .act .btn{min-height:46px;padding:0 20px;font-size:15.5px}
 .lnk{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15.5px;text-decoration:none;color:var(--ink);min-height:44px}
 .lnk span{transition:transform .35s var(--spring)}
+.lnk svg{width:18px;height:18px;flex:none}
 .lnk:hover{color:var(--acc)}
 .lnk:hover span{transform:translateX(-4px)}
 
@@ -481,6 +482,7 @@ const PRINT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 const DEF={acc:"#12235A",tint:"#EEF1F8"};
 const th=p=>p.theme||DEF;
+const DL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
 const vars=p=>`--acc:${th(p).acc};--tint:${th(p).tint}`;
 const byId=k=>P.find(p=>p.id===k);
 
@@ -508,7 +510,7 @@ $("mainGrid").innerHTML=mains.map((p,i)=>{const k=p.report.kpis||[];return `<art
     <h3><a href="#${p.id}">${esc(p.name)}</a></h3>
     <div><span class="goal">هدف المشروع</span><p>${esc(p.short)}</p></div>
     ${k.length?`<div class="kp">${k.slice(0,2).map(([n,l])=>`<div><b>${esc(n)}</b>${esc(l)}</div>`).join("")}</div>`:""}
-    <div class="act"><a class="btn acc" href="${esc(p.external)}">${PLAY}افتح العرض</a><a class="lnk" href="#${p.id}">التقرير المختصر <span>←</span></a></div>
+    <div class="act"><a class="btn acc" href="${esc(p.external)}">${PLAY}افتح العرض</a>${p.pptx?`<a class="lnk dl" href="${esc(p.pptx[0])}" download="${esc(p.pptx[1])}" aria-label="تحميل عرض ${esc(p.name)} باوربوينت">${DL}باوربوينت</a>`:""}<a class="lnk" href="#${p.id}">التقرير المختصر <span>←</span></a></div>
   </div></article>`}).join("");
 $("sideGrid").innerHTML=sides.map((p,i)=>`<a class="pcard s hc" href="#${p.id}" data-rv style="${vars(p)};--i:${i%3}"><span class="scene" data-vt="${p.id}">${SCENE(p)}</span><span class="body"><span class="meta"><span class="tag">${esc(th(p).tag||"")}</span></span><h3>${esc(p.name)}</h3><p>${esc(p.short)}</p><span class="lnk">التقرير والعرض <span>←</span></span></span></a>`).join("");
 
@@ -585,7 +587,7 @@ function renderProject(p){
   pc.style.display=p.cover?"":"none";$("pCoverImg").src=p.cover||"";
   if(p.external){pc.href=p.external;pc.setAttribute("aria-label","افتح العرض التفاعلي لمشروع "+p.name);pc.querySelector(".pl").style.display="";pc.querySelector(".pl i").innerHTML=PLAY+"افتح العرض التفاعلي"}
   else{pc.removeAttribute("href");pc.removeAttribute("aria-label");pc.querySelector(".pl").style.display="none"}
-  $("pCta").innerHTML=(p.external?`<a class="btn acc" href="${esc(p.external)}">${PLAY}افتح العرض التفاعلي</a>`:"")+`<a class="btn o" href="#report" data-scroll="report">التقرير المختصر</a>`;
+  $("pCta").innerHTML=(p.external?`<a class="btn acc" href="${esc(p.external)}">${PLAY}افتح العرض التفاعلي</a>`:"")+(p.pptx?`<a class="btn n" href="${esc(p.pptx[0])}" download="${esc(p.pptx[1])}">${DL}تحميل باوربوينت</a>`:"")+`<a class="btn o" href="#report" data-scroll="report">التقرير المختصر</a>`;
   const R=p.report;
   $("pRep").innerHTML=`<h2 id="report" data-rv>التقرير المختصر</h2><p class="lead" data-rv>${esc(R.summary)}</p>`+
     (R.kpis?`<div class="kpis" id="pK" data-rv>${R.kpis.map(([n,l])=>`<div><b data-v="${esc(n)}">${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>`:"")+

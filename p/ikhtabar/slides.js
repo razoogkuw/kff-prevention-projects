@@ -1,6 +1,6 @@
 const PK='الأسعار كما يعلنها المزود (ديسمبر 2026)، بسعر صرف تقريبي 1 دولار = 0.307 د.ك، والتكلفة النهائية للباقة المخصصة بعرض سعر رسمي.';
 DECK({
-title:'اختبر — العرض التفاعلي', brand:'اختبر', logo:'../../assets/mark-navy.png', back:'../../#ikhtabar',
+title:'اختبر — العرض التفاعلي', brand:'اختبر', logo:'../../assets/mark-navy.png', back:'../../#ikhtabar', pptx:'../../pptx/ikhtabar.pptx', pptxName:'اختبر.pptx',
 foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
 chapters:['المدخل','المشكلة','الحل المقترح','الأثر والتوسع','الملحق'],

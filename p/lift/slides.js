@@ -1,5 +1,5 @@
 DECK({
-title:'حوادث المصاعد في السكن الخاص — العرض التفاعلي', brand:'المصاعد', logo:'../../assets/mark-navy.png', back:'../../#lift',
+title:'حوادث المصاعد في السكن الخاص — العرض التفاعلي', brand:'المصاعد', logo:'../../assets/mark-navy.png', back:'../../#lift', pptx:'../../pptx/lift.pptx', pptxName:'حوادث المصاعد في السكن الخاص.pptx',
 foot:'../../assets/kff-emblem.png', big:1,
 art:['../../assets/mark-white.png'],
 chapters:['المشكلة','الأسباب','المسار التشريعي','المسار الفني','الأثر والخلاصة'],

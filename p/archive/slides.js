@@ -1,5 +1,5 @@
 DECK({
-title:'نظام أرشفة المعاملات — العرض التفاعلي', brand:'الأرشفة الإلكترونية', logo:'../../assets/mark-navy.png', back:'../../#archive',
+title:'نظام أرشفة المعاملات — العرض التفاعلي', brand:'الأرشفة الإلكترونية', logo:'../../assets/mark-navy.png', back:'../../#archive', pptx:'../../pptx/archive.pptx', pptxName:'نظام أرشفة المعاملات.pptx',
 foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
 chapters:['الفرق','الترقيم والأكواد','الغلاف والبحث'],

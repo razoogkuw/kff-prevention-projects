@@ -1,5 +1,5 @@
 DECK({
-title:'نظام فحص التكسيات الخارجية — العرض التفاعلي', brand:'فحص التكسيات', logo:'../../assets/mark-navy.png', back:'../../#cladding',
+title:'نظام فحص التكسيات الخارجية — العرض التفاعلي', brand:'فحص التكسيات', logo:'../../assets/mark-navy.png', back:'../../#cladding', pptx:'../../pptx/cladding.pptx', pptxName:'فحص التكسيات الخارجية.pptx',
 foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
 chapters:['الاشتراطات','التطبيق','الاعتماد'],

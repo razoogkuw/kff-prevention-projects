@@ -97,8 +97,7 @@ def body(t,box=None):
     """box: مستطيل الشكل الحاوي؛ بدونه يُرجع مستطيل صندوق النص أيضًا"""
     n=t['n']; tw=t['tr']-t['tl']; x,w=t['x'],t['w']; wrap='square'
     shift=max(0,(t['lh']-1.25*max(r['z'] for r in t['runs'] if 'z' in r))/2*.8) if n>1 else 0
-    if n==1:
-        if w<tw*1.16: wrap='none'
+    if n==1: wrap='none'   # سطر واحد في الويب = سطر واحد في الباوربوينت، ما ينكسر لو اختلف قياس الخط
     else:
         s=4
         if t['al']=='r': x-=s; w+=s

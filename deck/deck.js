@@ -31,8 +31,9 @@ const art=a=>(a||D.art||[]).map(x=>`<img src="${x}" alt="">`).join('');
 function render(s){ ri=0;
   if(s.type==='cover'||s.type==='end') return `<div class="cv"><div>${s.org?rv(tx(s.org),'org'):''}${rv(tx(s.title),s.title.length>22?'long':'','h1')}${s.sub?rv(tx(s.sub),'','p'):''}${rv('','bar')}${s.team?rv(`${s.teamLabel?`<small>${tx(s.teamLabel)}</small>`:''}`+s.team.map(t=>`<span>${tx(t)}</span>`).join(''),'team'):''}</div>${rv(art(s.art),'cv-art')}</div>`;
   if(s.type==='sec') return `<div class="sec">${s.k?rv(tx(s.k),'k'):''}${rv(tx(s.t),'','h2')}${s.sub?rv(tx(s.sub),'','p'):''}${s.items?`<ul class="secl">${s.items.map(x=>rv(tx(x),'','li')).join('')}</ul>`:''}</div>`;
+  const hd=(s.k?rv(tx(s.k),'eyebrow'):'')+rv(tx(s.t),'h','h2')+(s.lead?rv(tx(s.lead),'lead','p'):''); /* العنوان يظهر أولاً */
   const parts=(s.parts||[s]).map(p=>B[p.type](p)).join('');
-  return `<div class="body">${s.k?rv(tx(s.k),'eyebrow'):''}${rv(tx(s.t),'h','h2')}${s.lead?rv(tx(s.lead),'lead','p'):''}<div class="main">${parts}</div>${s.note?rv(tx(s.note),'note '+(s.noteCls||'')):''}${s.src&&s.type!=='video'?rv(tx(s.src),'src'):''}</div>`;
+  return `<div class="body">${hd}<div class="main">${parts}</div>${s.note?rv(tx(s.note),'note '+(s.noteCls||'')):''}${s.src&&s.type!=='video'?rv(tx(s.src),'src'):''}</div>`;
 }
 const dark=s=>['cover','end','sec'].includes(s.type);
 const ic={dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',prev:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',ov:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',fs:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'};

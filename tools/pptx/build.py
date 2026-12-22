@@ -245,6 +245,9 @@ def video(S,it,root,out):
                 if os.path.exists(q):
                     g=Image.open(q).convert('L').resize((480,270)); from PIL import ImageChops,ImageStat; d=[ImageStat.Stat(ImageChops.difference(g,ImageChops.offset(g,*o))).mean[0] for o in ((2,0),(0,2))]
                     if min(d)>best: best=min(d); os.replace(q,ps)  # وضوح بالاتجاهين: يستبعد لقطات الانتقال المهزوزة
+    if it['bgv']: # بداية كل موضوع: الباوربوينت بصورة ثابتة بدون فيديو (طلب عبدالرزاق 22 ديسمبر)، والفيديو يبقى في التفاعلي فقط
+        b,src=fit(it,vw,vh); prid,_=image(S,ps,b['w']); i=S.nid(); sr=f'<a:srcRect l="{src[0]}" t="{src[1]}" r="{src[2]}" b="{src[3]}"/>' if any(src) else ''
+        return X(f'<p:pic><p:nvPicPr><p:cNvPr id="{i}" name="خلفية {i}" descr="صورة من الميدان"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="{prid}"/>{sr}<a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="{e(b["x"])}" y="{e(b["y"])}"/><a:ext cx="{e(b["w"])}" cy="{e(b["h"])}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>'),i
     b,src=fit(it,vw,vh); prid,_=image(S,ps,b['w']); mrid,vrid=S.part.get_or_add_video_media_part(Video.from_path_or_file_like(path,'video/mp4')); i=S.nid()
     sr=f'<a:srcRect l="{src[0]}" t="{src[1]}" r="{src[2]}" b="{src[3]}"/>' if any(src) else ''
     S.media.append(dict(id=i,dur=dur,mute=it['bgv'] or it.get('mute'),loop=it['bgv'] or it.get('loop')))

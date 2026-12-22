@@ -10,7 +10,7 @@ const srv=http.createServer((q,r)=>{ let p=decodeURIComponent(q.url.split(/[?#]/
 const FD=path.join(__dirname,'fonts');
 const face=(fam,w,f)=>`@font-face{font-family:"${fam}";font-weight:${w};src:url(data:font/ttf;base64,${fs.readFileSync(path.join(FD,f)).toString('base64')})}`;
 const FCSS=[['Alexandria',400,'Alexandria-Regular.ttf'],['Alexandria',500,'Alexandria-Medium.ttf'],['Alexandria',600,'Alexandria-SemiBold.ttf'],['Alexandria',700,'Alexandria-Bold.ttf'],['Alexandria',800,'Alexandria-ExtraBold.ttf'],
- ['IBM Plex Sans Arabic',400,'IBMPlexSansArabic-Regular.ttf'],['IBM Plex Sans Arabic',500,'IBMPlexSansArabic-Medium.ttf'],['IBM Plex Sans Arabic',600,'IBMPlexSansArabic-SemiBold.ttf'],['IBM Plex Sans Arabic',700,'IBMPlexSansArabic-Bold.ttf']].map(a=>face(...a)).join('\n');
+ ['IBM Plex Sans Arabic',400,'IBMPlexSansArabic-Regular.ttf'],['IBM Plex Sans Arabic',500,'IBMPlexSansArabic-Medium.ttf'],['IBM Plex Sans Arabic',600,'IBMPlexSansArabic-SemiBold.ttf'],['IBM Plex Sans Arabic',700,'IBMPlexSansArabic-Bold.ttf'],['Noto Kufi Arabic',700,'NotoKufiArabic-Bold.ttf']].map(a=>face(...a)).join('\n');
 const LIB=fs.readFileSync(path.join(__dirname,'inpage.js'),'utf8');
 (async()=>{
   await new Promise(r=>srv.listen(0,'127.0.0.1',r)); const base=`http://127.0.0.1:${srv.address().port}`;

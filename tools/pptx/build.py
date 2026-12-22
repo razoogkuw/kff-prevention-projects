@@ -24,10 +24,11 @@ fill=lambda c,a=1: f'<a:solidFill>{clr(c,a)}</a:solidFill>'
 
 # ---------- الخطوط ----------
 FACES=[('Alexandria','regular','Alexandria-Regular'),('Alexandria','bold','Alexandria-Bold'),('Alexandria Medium','regular','Alexandria-Medium'),('Alexandria SemiBold','bold','Alexandria-SemiBold'),('Alexandria ExtraBold','bold','Alexandria-ExtraBold'),
- ('IBM Plex Sans Arabic','regular','IBMPlexSansArabic-Regular'),('IBM Plex Sans Arabic','bold','IBMPlexSansArabic-Bold'),('IBM Plex Sans Arabic Medium','regular','IBMPlexSansArabic-Medium'),('IBM Plex Sans Arabic SemiBold','regular','IBMPlexSansArabic-SemiBold')]
+ ('IBM Plex Sans Arabic','regular','IBMPlexSansArabic-Regular'),('IBM Plex Sans Arabic','bold','IBMPlexSansArabic-Bold'),('IBM Plex Sans Arabic Medium','regular','IBMPlexSansArabic-Medium'),('IBM Plex Sans Arabic SemiBold','regular','IBMPlexSansArabic-SemiBold'),('Noto Kufi Arabic','bold','NotoKufiArabic-Bold')]
 def face(f,w):
     w=int(round(w/100)*100) if w else 400
     if f=='Alexandria': return {500:('Alexandria Medium',0),600:('Alexandria SemiBold',1),700:('Alexandria',1),800:('Alexandria ExtraBold',1),900:('Alexandria ExtraBold',1)}.get(w,('Alexandria',0))
+    if f=='Noto Kufi Arabic': return ('Noto Kufi Arabic',1)
     return {500:('IBM Plex Sans Arabic Medium',0),600:('IBM Plex Sans Arabic SemiBold',0),700:('IBM Plex Sans Arabic',1),800:('IBM Plex Sans Arabic',1),900:('IBM Plex Sans Arabic',1)}.get(w,('IBM Plex Sans Arabic',0))
 def eot(path):
     d=open(path,'rb').read(); t=TTFont(path); o=t['OS/2']; n=t['name']; pn=o.panose
@@ -339,6 +340,7 @@ def main(root,out,dst):
             if k=='box': els=boxes(S,it)
             elif k=='text':
                 tx,b=body(it['text']); ti=bool(it.get('title')) and not hast; els=[sp(S,b,'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>',tx=tx,name='عنوان' if ti else ''.join(r.get('t','') for r in it['text']['runs'])[:34],title=ti,tbox=not ti)]; hast=hast or ti
+            elif k=='arrow': els=[sp(S,it,'<a:prstGeom prst="leftArrow"><a:avLst><a:gd name="adj1" fmla="val 46000"/><a:gd name="adj2" fmla="val 88000"/></a:avLst></a:prstGeom>',fill(it['c']),name='سهم')]
             elif k=='pic': els=[pic(S,it,root,out)]
             elif k=='video': els=[video(S,it,root,out)]
             elif k=='table': els=[table(S,it)]

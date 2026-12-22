@@ -1,0 +1,110 @@
+/* ثيم عرض الكودات: نفس القالب المعتمد من عبدالرزاق (PDF، 22 ديسمبر 2026) بخلفية بيضاء.
+   الشريط السفلي واسم الموضوع في الأعلى من محرك العروض ولا يتغيران هنا. */
+.sc{--n:#222e48;--r:#97191d;--p:#f5c4c8;--soft:#f6f5f3;--g:#5b6478;--bd:#dcdbd9;--kf:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif}
+.sc .body{justify-content:center}
+.sc .main{flex:none;margin-top:44px;gap:44px;justify-content:flex-start}
+.sc .eyebrow{font:700 22px/1.5 var(--kf);color:var(--r)}.sc .eyebrow::before{display:none}
+.sc .h{font:700 52px/1.5 var(--kf);color:var(--n);margin-top:6px}
+#stage#stage .sc .lead{font-size:25px;color:var(--g);margin-top:4px}
+.sc .src{color:var(--g)}
+#stage#stage .sc .note{margin-top:44px;border-radius:0;background:var(--r);color:#fff;font:700 25px/1.6 var(--kf);padding:20px 24px}
+.x{font-family:var(--fb);font-weight:700}
+
+/* خطوات بينها أسهم في النص */
+.fl{display:flex;align-items:stretch}
+.fl .bx{flex:1 1 0;background:var(--n);color:#fff;padding:26px 28px 28px}
+.fl .bx b{display:block;font:700 46px/1.25 var(--kf);color:var(--p)}
+.fl .bx h3{font:700 30px/1.55 var(--kf);color:#fff}
+.fl .bx p{font-size:23px;line-height:1.6;color:#d3d8e3;margin-top:4px}
+.aro{flex:none;width:80px;display:flex;align-items:center;justify-content:center}
+.aro svg{display:block;width:46px;height:22px;color:var(--r)}
+.fl.big .bx{padding:28px 28px}
+.pct{background:var(--n);border-top:7px solid var(--r);display:flex;align-items:center;gap:40px;padding:30px 36px}
+.pct .v{font:700 92px/1.3 var(--kf);color:var(--p);direction:ltr}
+.pct h3{font:700 32px/1.5 var(--kf);color:#fff}.pct p{font-size:22px;color:#d3d8e3;line-height:1.6;margin-top:4px}
+
+/* من … إلى */
+.pr{display:flex;align-items:stretch}
+.pr>.l{flex:none;width:240px;align-self:center;font:700 25px/1.5 var(--kf);color:var(--r)}
+.pr>.l small{display:block;font:500 21px/1.5 var(--fb);color:var(--g)}
+.pr>.a,.pr>.b{flex:1 1 0;padding:18px 28px;font:600 27px/1.6 var(--fb)}
+.pr>.a{background:#fff;border:1.5px solid var(--bd);color:var(--g)}
+.pr>.b{background:var(--n);color:#fff}
+.pr.c>.a,.pr.c>.b{text-align:center;padding:22px 28px;font-size:29px}
+.pr.c>.b{background:var(--r);font:700 28px/1.65 var(--kf)}
+.prs{display:grid;gap:18px}
+
+/* بطاقات */
+.cd{display:grid;grid-template-columns:repeat(var(--k,3),minmax(0,1fr));gap:22px}
+.cd>div{background:var(--soft);border-top:7px solid var(--r);padding:20px 26px 22px}
+.cd .v{font:700 35px/1.5 var(--kf);color:var(--r)}
+.cd h3{font:700 23px/1.6 var(--kf);color:var(--n)}
+.cd p{font-size:20px;line-height:1.6;color:var(--g);margin-top:2px}
+.cd.two>div{padding:26px 30px 28px}.cd.two h3{font-size:31px}.cd.two p{font-size:24px;margin-top:6px}
+
+/* غلاف العرض */
+.sc[data-i="0"] .h{display:none}
+.sc[data-i="0"] .main{margin:0}
+#stage:has(.sc.on[data-i="0"]) #chapName{visibility:hidden}
+.cvr{display:flex;align-items:center;justify-content:space-between;padding-right:64px}
+.cvr .o{font-size:23px;line-height:1.7;color:var(--g)}
+.cvr .s{font:700 32px/1.7 var(--kf);color:var(--r)}
+.cvr .ln{width:118px;height:6px;background:var(--r);margin:16px 0 14px}
+.cvr h1{font:700 68px/1.55 var(--kf);color:var(--n)}
+.cvr .bk{display:grid;grid-template-columns:repeat(3,134px);gap:25px;direction:rtl}
+.cvr .bk div{height:134px;background:var(--n);color:var(--p);font:700 46px/134px var(--kf);text-align:center}
+.side{position:absolute;right:-72px;top:-82px;bottom:-100px;width:54px;background:var(--r);z-index:21;pointer-events:none}
+
+/* شريحة الفصل التاسع: الصورة يسار والمحتوى يمين */
+#stage:not(.pt) .sc[data-i="5"] .body>*{max-width:1030px}
+.bkimg{position:absolute;left:0;top:0;bottom:0;width:368px;display:flex;align-items:center}
+.sc .shot{display:block;margin:0}
+.sc .shot button{border-radius:0;border:2px solid var(--bd);padding:2px;background:#fff;overflow:visible}
+.sc .shot img{display:block;width:100%;height:auto;max-height:none;background:none;border-radius:0}
+.tl4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tl4 div{background:var(--n);border-top:7px solid var(--r);padding:18px 22px 22px;min-height:164px}
+.tl4 b{display:block;font:700 44px/1.35 var(--kf);color:var(--p)}
+.tl4 p{font-size:21px;line-height:1.5;color:#e4e7ee}
+.sc[data-i="5"] .main{gap:22px;margin-top:26px}
+.sc .ss{font-size:21px;line-height:1.6;color:var(--n)}
+
+/* المخرجات: العنوان يمين والصفحتان يسار */
+#stage:not(.pt) .sc[data-i="9"] .body>*,#stage:not(.pt) .sc[data-i="10"] .body>*{max-width:540px}
+#stage:not(.pt) .outs{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;gap:26px;max-width:none}
+.outs figure{width:404px}
+.sc .outs figcaption{display:block;text-align:center;margin-top:12px}
+.sc .outs figcaption b{display:block;font:700 23px/1.6 var(--kf);color:var(--n)}
+.sc .outs figcaption span{display:block;font-size:19px;color:var(--g)}
+.sc[data-i="9"] .main,.sc[data-i="10"] .main{margin:0}
+
+/* الجوال بالطول */
+#stage.pt .sc .main{display:flex;margin-top:18px;gap:18px}
+#stage.pt .sc .eyebrow{font-size:14.5px}#stage.pt .sc .h{font-size:26px}
+#stage#stage.pt .sc .lead{font-size:16px}
+#stage#stage.pt .sc .note{font-size:15.5px;padding:12px 14px;margin-top:18px}
+#stage.pt .fl{flex-direction:column}
+#stage.pt .fl .bx{padding:12px 16px;display:grid;grid-template-columns:36px 1fr;gap:0 10px;align-items:center}
+#stage.pt .fl.big .bx{display:block}
+#stage.pt .fl .bx b{font-size:26px;grid-row:span 2}#stage.pt .fl .bx h3{font-size:18px}#stage.pt .fl .bx p{font-size:15px;margin:0;grid-column:2}
+#stage.pt .aro{width:auto;height:34px}#stage.pt .aro svg{width:30px;height:15px;transform:rotate(-90deg)}
+#stage.pt .pct{gap:18px;padding:16px 18px}#stage.pt .pct .v{font-size:44px}#stage.pt .pct h3{font-size:19px}#stage.pt .pct p{font-size:14.5px}
+#stage.pt .pr{flex-direction:column}#stage.pt .pr>.l{width:auto;align-self:flex-start;font-size:17px;margin-bottom:4px}#stage.pt .pr>.l small{display:inline;font-size:14px;margin-right:8px}
+#stage.pt .pr>.a,#stage.pt .pr>.b,#stage.pt .pr.c>.a,#stage.pt .pr.c>.b{font-size:17px;padding:10px 14px}
+#stage.pt .cd{grid-template-columns:1fr;gap:12px}#stage.pt .cd>div{padding:12px 16px;border-top-width:5px}
+#stage.pt .cd .v{font-size:22px}#stage.pt .cd h3{font-size:17px}#stage.pt .cd p{font-size:14.5px}
+#stage.pt .cvr{flex-direction:column;align-items:flex-start;gap:34px;padding-right:18px}
+#stage.pt .cvr .o{font-size:15px}#stage.pt .cvr .s{font-size:18px}#stage.pt .cvr h1{font-size:34px}
+#stage.pt .cvr .bk{grid-template-columns:repeat(3,84px);gap:12px}#stage.pt .cvr .bk div{height:84px;line-height:84px;font-size:28px}
+#stage.pt .side{right:-22px;top:-66px;width:14px}
+#stage.pt .sc[data-i="0"] .body{display:flex;overflow:visible}
+#stage.pt .bkimg{position:static;width:190px;margin:0 auto}
+#stage.pt .tl4{grid-template-columns:1fr 1fr;gap:10px}#stage.pt .tl4 div{min-height:0;padding:10px 14px}#stage.pt .tl4 b{font-size:28px}#stage.pt .tl4 p{font-size:14.5px}#stage.pt .sc .ss{font-size:14.5px}
+#stage.pt .outs{display:grid;gap:22px}#stage.pt .outs figure{width:100%}
+#stage.pt .sc .outs figcaption b{font-size:17px}#stage.pt .sc .outs figcaption span{font-size:14px}
+/* توسيط بلا قص: الشريحة الأطول من الشاشة تبدأ من أعلاها وتُمرَّر */
+#stage.pt .sc .body{justify-content:flex-start}
+#stage.pt .sc .body::before,#stage.pt .sc .body::after{content:"";margin:auto;flex:none}
+#stage.pt .sc .body>*{flex-shrink:0}
+#stage#stage.pt .outs{width:100%}#stage#stage.pt .outs figure,#stage#stage.pt .outs button{width:100%}
+#stage#stage.pt .sc .shot img{width:100%;max-height:none}
+#stage#stage.pt .outs{grid-template-columns:minmax(0,1fr)}#stage#stage.pt .outs figure{margin:0;min-width:0}#stage#stage.pt .sc .shot button{display:block;max-width:100%}#stage#stage.pt .sc .shot img{max-width:100%;min-width:0}

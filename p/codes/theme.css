@@ -59,7 +59,7 @@
 #stage:not(.pt) .sc[data-i="5"] .body>*{max-width:1030px}
 .bkimg{position:absolute;left:0;top:0;bottom:0;width:368px;display:flex;align-items:center}
 .sc .shot{display:block;margin:0}
-.sc .shot button{border-radius:0;border:2px solid var(--bd);padding:2px;background:#fff;overflow:visible}
+.sc .shot button{box-sizing:border-box;border-radius:0;border:2px solid var(--bd);padding:2px;background:#fff;overflow:visible}
 .sc .shot img{display:block;width:100%;height:auto;max-height:none;background:none;border-radius:0}
 .tl4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .tl4 div{background:var(--n);border-top:7px solid var(--r);padding:18px 22px 22px;min-height:164px}
@@ -107,4 +107,4 @@
 #stage.pt .sc .body>*{flex-shrink:0}
 #stage#stage.pt .outs{width:100%}#stage#stage.pt .outs figure,#stage#stage.pt .outs button{width:100%}
 #stage#stage.pt .sc .shot img{width:100%;max-height:none}
-#stage#stage.pt .outs{grid-template-columns:minmax(0,1fr)}#stage#stage.pt .outs figure{margin:0;min-width:0}#stage#stage.pt .sc .shot button{display:block;max-width:100%}#stage#stage.pt .sc .shot img{max-width:100%;min-width:0}
+#stage#stage.pt .outs{grid-template-columns:minmax(0,1fr)}#stage#stage.pt .outs figure{margin:0;min-width:0}#stage#stage.pt .sc .shot button{display:block;width:100%;max-width:100%;margin:0}#stage.pt .sc .outs{max-width:100%;gap:22px 0;position:static}#stage#stage.pt .sc .shot img{max-width:100%;min-width:0}

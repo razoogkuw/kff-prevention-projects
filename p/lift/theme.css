@@ -1,0 +1,4 @@
+/* اسم المقدّم أعلى اليسار، بنفس شكل عرض الهوية الرقمية */
+.by{position:absolute;top:0;left:72px;height:72px;display:flex;align-items:center;z-index:2;font:700 22px var(--fd);color:var(--ink);white-space:nowrap;pointer-events:none}
+.sc.dark .by{color:#fff}
+#stage.pt .by{left:16px;height:58px;font-size:15px}

@@ -264,7 +264,12 @@
 #stage:not(.pt) .sc[data-i="25"] .tw td{padding-block:8px}
 #stage.pt .jr{padding-right:8px}
 
-/* اسم المقدّم أعلى اليسار، بنفس شكل عرض المصاعد والهوية الرقمية */
-.sc .by{position:absolute;top:0;left:72px;height:72px;display:flex;align-items:center;z-index:2;font:700 22px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--ink);white-space:nowrap;pointer-events:none}
-.sc.dark .by{color:#fff}
-#stage.pt .sc .by{left:16px;height:58px;font-size:15px}
+/* اسم المقدّم وتخصصه أعلى اليسار، بنفس مقاسات عرض الهوية الرقمية (#presName) */
+.sc .by{position:absolute;top:0;left:72px;height:72px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;z-index:2;white-space:nowrap;line-height:1.25;pointer-events:none}
+.sc .by b{font:700 22px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--ink)}
+.sc .by small{font:500 16px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--mute)}
+.sc.dark .by b{color:#fff}
+.sc.dark .by small{color:#c6d1e3}
+#stage.pt .sc .by{left:16px;height:58px;gap:1px}
+#stage.pt .sc .by b{font-size:15px}
+#stage.pt .sc .by small{font-size:12px}

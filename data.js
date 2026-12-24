@@ -149,7 +149,7 @@ window.PROJECTS = [
   short:"إجابة سريعة وموثوقة عن أسئلة الكود من نصوص كودات قوة الإطفاء مباشرة.",
   cover:"assets/cover-muejam.webp", map:[670,470],
   team:["ملازم عبدالرزاق العبدالرزاق"],
-  links:[["افتح معجم الوقاية","https://notebooklm.google.com/notebook/80498d5b-6dd5-44e0-b3e5-e6513ae605bf"]],
+  links:[["افتح معجم الوقاية","https://notebooklm.google.com/notebook/80498d5b-6dd5-44e0-b3e5-e6513ae605bf","يتطلب تسجيل الدخول بحساب Google"]],
   report:{
     summary:"مساعد مبني على NotebookLM ومصادره كودات قوة الإطفاء، يجيب عن أسئلة الكود مع الرجوع إلى النص.",
     blocks:[

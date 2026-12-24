@@ -263,3 +263,8 @@
 #stage:not(.pt) .sc[data-i="25"] .ld{font-size:19.5px!important;padding:11px 18px!important}
 #stage:not(.pt) .sc[data-i="25"] .tw td{padding-block:8px}
 #stage.pt .jr{padding-right:8px}
+
+/* اسم المقدّم أعلى اليسار، بنفس شكل عرض المصاعد والهوية الرقمية */
+.sc .by{position:absolute;top:0;left:72px;height:72px;display:flex;align-items:center;z-index:2;font:700 22px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--ink);white-space:nowrap;pointer-events:none}
+.sc.dark .by{color:#fff}
+#stage.pt .sc .by{left:16px;height:58px;font-size:15px}

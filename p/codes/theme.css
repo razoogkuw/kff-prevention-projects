@@ -176,3 +176,13 @@
 #stage.pt .vl{grid-template-columns:minmax(0,1fr);gap:12px}#stage.pt .lf{order:-1}#stage.pt .vi{grid-template-columns:30px minmax(0,1fr);gap:0 11px;padding:8px 11px;min-height:0}#stage.pt .vi>b{width:28px;height:28px;font-size:14px;line-height:28px}#stage.pt .vi .v{font-size:17.5px}#stage.pt .vi .d{grid-column:2}#stage.pt .vi h3{font-size:14.5px}#stage.pt .vi p{font-size:13px}
 #stage.pt .cd.two>div{gap:16px}#stage.pt .cd.two svg{width:76px;height:61px}
 #stage.pt .scr{height:600px;border-width:2px;border-top-width:5px}
+
+/* ---- اسم المقدّم وتخصصه أعلى اليسار (نفس شكل عرض المصاعد والهوية الرقمية) ---- */
+.sc .by{position:absolute;top:0;left:72px;height:72px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;line-height:1.25;z-index:2;white-space:nowrap;pointer-events:none}
+.sc .by b{font:700 22px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:#0c1d38}
+.sc .by small{font:500 16px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:#5a6a85}
+.sc.dark .by b{color:#fff}
+.sc.dark .by small{color:#c6d1e3}
+#stage.pt .sc .by{left:16px;height:58px;gap:1px}
+#stage.pt .sc .by b{font-size:15px}
+#stage.pt .sc .by small{font-size:12px}

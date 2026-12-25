@@ -82,9 +82,9 @@
 .ph button:focus-visible{outline:4px solid var(--blue);outline-offset:-4px}
 .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .scr{width:100%;height:100%;overflow:hidden;direction:ltr}
-.scr iframe{display:block;border:0;width:390px;height:799px;transform:scale(.9436);transform-origin:0 0}
-#stage:not(.pt) .phs .body{padding-left:474px}
-#stage:not(.pt) .phs .ph{position:absolute;left:14px;top:-46px;width:388px;height:774px}
+.scr iframe{display:block;border:0;width:390px;height:800px;transform:scale(.8564);transform-origin:0 0}
+#stage:not(.pt) .phs .body{padding-left:440px}
+#stage:not(.pt) .phs .ph{position:absolute;left:14px;top:-2px;width:354px;height:705px}
 #stage:not(.pt) .phs .h{font-size:46px}
 .pts{display:grid;gap:14px}
 .p3{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;gap:14px;align-items:center;max-width:1240px;width:100%;margin:0 auto}
@@ -135,3 +135,13 @@
 #stage.pt .vp,#stage.pt .vd{flex-direction:column;text-align:center;gap:6px;padding:10px 10px 12px;border-radius:14px;min-height:0;justify-content:flex-start}#stage.pt .vr svg{width:74px;height:58px}#stage.pt .vr p{font-size:14.5px}
 #stage.pt .lanes{gap:12px}#stage.pt .lane{grid-template-columns:1fr 1fr;gap:8px;padding:12px;border-radius:16px}#stage.pt .lane .aw{display:none}#stage.pt .ln{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}#stage.pt .ln b{font-size:20px}#stage.pt .ln small{font-size:14px}
 #stage.pt .stp{padding:10px 8px;border-radius:13px;gap:6px}#stage.pt .stp svg{height:64px}#stage.pt .stp p{font-size:14px;min-height:40px}#stage.pt .stp.ok p{font-size:18px}
+
+/* ---- اسم المقدّم وتخصصه أعلى اليسار (نفس شكل عرض المصاعد والهوية الرقمية) ---- */
+.sc .by{position:absolute;top:0;left:72px;height:72px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;line-height:1.25;z-index:2;white-space:nowrap;pointer-events:none}
+.sc .by b{font:700 22px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:#0c1d38}
+.sc .by small{font:500 16px "Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif;color:#5a6a85}
+.sc.dark .by b{color:#fff}
+.sc.dark .by small{color:#c6d1e3}
+#stage.pt .sc .by{left:16px;height:58px;gap:1px}
+#stage.pt .sc .by b{font-size:15px}
+#stage.pt .sc .by small{font-size:12px}

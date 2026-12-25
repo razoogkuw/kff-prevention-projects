@@ -37,7 +37,7 @@ foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
 chapters:['الورقي والرقمي','فريقا العمل','الترقيم والأكواد','البحث'],
 slides:[
-{ch:0,type:'cover',cls:'vcov',bg:['team.mp4','img/team.webp'],art:[],org:'مشروع الأرشفة الإلكترونية',title:'نظام أرشفة\nالمعاملات',sub:'من الملفات الورقية إلى أرشيف رقمي مصنّف وسهل البحث',teamLabel:'مدير المشروع',team:['ملازم **عبدالرزاق العبدالرزاق** هندسة كهربائية']},
+{by:['ملازم/ عبدالرزاق العبدالرزاق','هندسة كهربائية'],ch:0,type:'cover',cls:'vcov',bg:['team.mp4','img/team.webp'],art:[],org:'مشروع الأرشفة الإلكترونية',title:'نظام أرشفة\nالمعاملات',sub:'من الملفات الورقية إلى أرشيف رقمي مصنّف وسهل البحث',teamLabel:'مدير المشروع',team:['ملازم **عبدالرزاق العبدالرزاق** هندسة كهربائية']},
 
 {ch:0,cls:'sbs',k:'قبل وبعد',t:'من أكياس الورق إلى أرشيف رقمي',type:'html',html:`<div class="ba">
  <figure class="bf rv" style="--i:3"><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/bags.webp" alt="ملفات ورقية محفوظة في أكياس"></button><figcaption><b>قبل</b><span>ملفات ورقية وبحث يدوي</span></figcaption></figure>
@@ -96,6 +96,9 @@ ${lane('ld','رقمي','بحث في النظام',[['type',`كتابة رقم ا
 {ch:3,type:'end',title:'أرشيف موحّد ومصنّف وبحث سريع عن أي معاملة',sub:'من الإدخال إلى التصنيف إلى الوصول، كله في نظام واحد',org:'النتيجة'}
 ]};
 DECK(ARCH);
+/* اسم مقدّم كل شريحة وتخصصه أعلى اليسار: الحقل by على أول شريحة لكل مقدّم، ويستمر حتى المقدّم التالي (طلب عبدالرزاق 25 ديسمبر) */
+{ let by=null; document.querySelectorAll('.sc').forEach((el,i)=>{ by=ARCH.slides[i].by||by;
+  if(by){ const b=document.createElement('div'); b.className='by'; ['b','small'].forEach((t,k)=>{ const x=document.createElement(t); x.textContent=by[k]; b.append(x); }); el.prepend(b); } }); }
 
 /* فيديو الخلفية: يُضاف خلف محتوى الشريحة ويعمل وهي معروضة فقط */
 const els=[...document.querySelectorAll('.sc')];

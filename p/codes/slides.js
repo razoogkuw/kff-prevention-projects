@@ -65,7 +65,7 @@ title:'آلية استحداث الكودات — العرض التفاعلي', 
 foot:'../../assets/kff-emblem.png',
 chapters:['الآلية','مثال: مصاعد السيارات','الجودة والمخرجات'],
 slides:[
-{ch:0,cls:'cv0',type:'html',t:'آلية استحداث الكودات',html:`<div class="side"></div><div class="cvr"><div>${I(1,'o','دولة الكويت – قوة الإطفاء العام')}${I(2,'s','اشتراطات السلامة والوقاية من الحريق')}${I(3,'ln','')}<h1 class="rv" style="--i:4">آلية استحداث الكودات</h1><div class="nm rv" style="--i:6">${name('ملازم','ضاري الزنكي','هندسة مدنية')}${name('ملازم','عبدالرزاق العبدالرزاق','هندسة كهربائية')}${name('ملازم','أحمد العليوي','هندسة معمارية')}</div></div><div class="film rv" style="--i:3"><video muted loop playsinline preload="metadata" poster="img/books.webp" src="books.mp4" aria-hidden="true" tabindex="-1"></video></div></div>`},
+{by:['ملازم/ أحمد العليوي','هندسة معمارية'],ch:0,cls:'cv0',type:'html',t:'آلية استحداث الكودات',html:`<div class="side"></div><div class="cvr"><div>${I(1,'o','دولة الكويت – قوة الإطفاء العام')}${I(2,'s','اشتراطات السلامة والوقاية من الحريق')}${I(3,'ln','')}<h1 class="rv" style="--i:4">آلية استحداث الكودات</h1><div class="nm rv" style="--i:6">${name('ملازم','ضاري الزنكي','هندسة مدنية')}${name('ملازم','عبدالرزاق العبدالرزاق','هندسة كهربائية')}${name('ملازم','أحمد العليوي','هندسة معمارية')}</div></div><div class="film rv" style="--i:3"><video muted loop playsinline preload="metadata" poster="img/books.webp" src="books.mp4" aria-hidden="true" tabindex="-1"></video></div></div>`},
 
 {ch:0,k:'المقارنة',t:'الفرق بين الكتابة اليدوية والآلية',type:'html',
  html:`<div class="prs cmp"><div class="pr hd rv" style="--i:1"><div class="l"></div><div class="a">الكتابة اليدوية</div><div class="aro"></div><div class="b">الكتابة بالآلية</div></div>${cmp('المصادر','a1','مقارنة المصادر يدوياً','b1','جدول اختلافات، وسبب كل قرار',3)}${cmp('المصطلح','a2','قد يختلف من كاتب إلى آخر','b2','مصطلح واحد معتمد لكل مفهوم',5)}${cmp('الصيغة','a3','تنسيق كل فصل يدوياً','b3','قالب الجزء نفسه من الكود الكويتي',7)}${cmp('المرجع','a4','البحث عن مصدر البند عند السؤال','b4','جدول تتبع فيه مرجع كل بند',9)}</div>`},
@@ -108,6 +108,9 @@ slides:[
 {ch:2,cls:'cv0 endp',type:'html',t:'من مصدر عالمي إلى بند بصيغة الكود الكويتي',html:`<div class="side"></div><div class="cvr"><div>${I(1,'s','النتيجة')}${I(2,'ln','')}<h1 class="rv" style="--i:3">من مصدر عالمي<br>إلى بند بصيغة الكود الكويتي</h1>${I(5,'o','كل بند له مرجع، وكل قرار له سبب')}</div><div class="bk">${['01','02','03','04','05','06'].map((n,k)=>I(k+3,k===4?'on':'',n)).join('')}</div></div>`}
 ]};
 DECK(CD);
+/* اسم مقدّم كل شريحة وتخصصه أعلى اليسار: الحقل by على أول شريحة لكل مقدّم، ويستمر حتى المقدّم التالي (طلب عبدالرزاق 25 ديسمبر) */
+{ let by=null; document.querySelectorAll('.sc').forEach((el,i)=>{ by=CD.slides[i].by||by;
+  if(by){ const b=document.createElement('div'); b.className='by'; ['b','small'].forEach((t,k)=>{ const x=document.createElement(t); x.textContent=by[k]; b.append(x); }); el.prepend(b); } }); }
 
 /* فيديو الغلاف يعمل والشريحة معروضة فقط، والنموذج يبدأ عند فتح شريحته */
 const els=[...document.querySelectorAll('.sc')];

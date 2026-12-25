@@ -29,7 +29,7 @@ const B={
 const S=D.slides, CH=D.chapters;
 const art=a=>(a||D.art||[]).map(x=>`<img src="${x}" alt="">`).join('');
 function render(s){ ri=0;
-  if(s.type==='cover'||s.type==='end') return `<div class="cv"><div>${s.org?rv(tx(s.org),'org'):''}${rv(tx(s.title),s.title.length>22?'long':'','h1')}${s.sub?rv(tx(s.sub),'','p'):''}${rv('','bar')}${s.team?rv(`${s.teamLabel?`<small>${tx(s.teamLabel)}</small>`:''}`+s.team.map(t=>`<span>${tx(t)}</span>`).join(''),'team'):''}</div>${rv(art(s.art),'cv-art')}</div>`;
+  if(s.type==='cover'||s.type==='end') return `<div class="cv${s.team?' tm':''}"${s.team?` style="--n:${Math.max(4,s.team.length)}"`:''}><div>${s.org?rv(tx(s.org),'org'):''}${rv(tx(s.title),s.title.length>22?'long':'','h1')}${s.sub?rv(tx(s.sub),'','p'):''}${rv('','bar')}${s.team?rv(`${s.teamLabel?`<small>${tx(s.teamLabel)}</small>`:''}`+s.team.map(t=>`<span>${tx(t)}</span>`).join(''),'team'):''}</div>${rv(art(s.art),'cv-art')}</div>`;
   if(s.type==='sec') return `<div class="sec">${s.k?rv(tx(s.k),'k'):''}${rv(tx(s.t),'','h2')}${s.sub?rv(tx(s.sub),'','p'):''}${s.items?`<ul class="secl">${s.items.map(x=>rv(tx(x),'','li')).join('')}</ul>`:''}</div>`;
   const hd=(s.k?rv(tx(s.k),'eyebrow'):'')+rv(tx(s.t),'h','h2')+(s.lead?rv(tx(s.lead),'lead','p'):''); /* العنوان يظهر أولاً */
   const parts=(s.parts||[s]).map(p=>B[p.type](p)).join('');

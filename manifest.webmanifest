@@ -1,7 +1,7 @@
 {
   "name": "مشاريع قطاع الوقاية",
   "short_name": "مشاريع الوقاية",
-  "description": "عروض تفاعلية وتقارير مختصرة لمشاريع قطاع الوقاية في قوة الإطفاء العام",
+  "description": "مشاريع قطاع الوقاية في قوة الإطفاء العام · دفعة ضباط اختصاص 16",
   "lang": "ar", "dir": "rtl",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#12235A", "theme_color": "#12235A",

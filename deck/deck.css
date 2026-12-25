@@ -73,9 +73,12 @@ h1,h2,h3{font-family:var(--fd);text-wrap:balance}
 .cv h1.long{font-size:64px}
 .cv p{font-size:27px;line-height:1.7;color:#d5def2;max-width:760px}
 .cv .bar{width:180px;height:6px;border-radius:3px;background:var(--acc);margin-top:30px}
-.team{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.team span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 16px;font:500 17px var(--fd)}
-.team small{display:block;width:100%;color:#b9c6e4;font:500 15px var(--fd)}
+/* أسماء الغلاف: نفس بطاقات عرض «اختبر» — الرتبة ثم الاسم ثم التخصص، صف واحد أسفل الغلاف */
+.cv.tm{padding:92px 72px 318px}
+.team{position:absolute;left:72px;right:72px;bottom:126px;margin:0;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:14px}
+.team small{grid-column:1/-1;font:700 22px/1.4 var(--fb);color:#cadcfc}
+.team span{background:rgba(255,255,255,.12);border:1.5px solid rgba(202,220,252,.35);border-radius:16px;padding:16px 8px;text-align:center;font:500 18px/1.5 var(--fb);color:#cadcfc}
+.team span b{display:block;font:700 22px/1.5 var(--fb);color:#fff}
 .sec{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px}
 .sec .k{font:600 26px var(--fd);color:#ffb3ba}
 .sec h2{font-weight:800;font-size:84px;line-height:1.3;margin:12px 0}
@@ -263,7 +266,6 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 #stage.pt .cv-art{order:-1}#stage.pt .cv-art img{max-width:150px;max-height:170px}#stage.pt .cv-art img+img{max-width:84px}
 #stage.pt .cv h1{font-size:46px}#stage.pt .cv h1.long{font-size:34px}
 #stage.pt .cv p{font-size:17px}#stage.pt .cv .org{font-size:14.5px}
-#stage.pt .team span{font-size:13.5px;padding:7px 11px}
 #stage.pt .sec{padding:70px 26px}#stage.pt .sec h2{font-size:42px}#stage.pt .sec p{font-size:17.5px}#stage.pt .sec .k{font-size:17px}
 #stage.pt .vid video{width:100%;height:auto}
 #stage.pt #hint{top:auto;bottom:74px;font-size:13px}
@@ -562,8 +564,10 @@ table.sm{font-size:16.5px}table.sm td{padding:7px 10px}table.sm th{font-size:15.
 #stage.pt .cv-art img{max-width:124px;max-height:140px}
 #stage.pt .cv h1{margin:8px 0 10px}
 #stage.pt .cv .bar{margin-top:18px;width:120px;height:5px}
-#stage.pt .team{margin-top:18px;gap:7px}
-#stage.pt .team span{padding:6px 10px}
+#stage.pt .team{position:static;margin-top:18px;grid-template-columns:1fr 1fr;gap:8px}
+#stage.pt .team small{font-size:14px}
+#stage.pt .team span{font-size:12.5px;padding:9px 6px;border-radius:12px}
+#stage.pt .team span b{font-size:14.5px}
 
 /* جدول برأس من صفّين + نموذج سؤال بلغتين */
 table .gh th{border-inline-start:1px solid rgba(255,255,255,.22)}

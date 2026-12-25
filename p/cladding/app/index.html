@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص التكسيات الخارجية — نموذج توضيحي</title>
+<!-- نفس برنامج الفحص: المواد والبنود ومحرك القواعد كما هي. النموذج بلا حفظ وبلا قراءة ملفات، والمثال مبنى توضيحي غير حقيقي -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>
+/* VOICE: field inspector's tool — calm, exact, official.
+   IDEA: the paper inspection form (كشف الفحص) with a stamped verdict.
+   PICTURE: the verdict stamp and per-material status chips.
+   COLOUR+TYPE: fire red #C8102E, ink, warm paper ground; IBM Plex Sans Arabic.
+   LAYOUT: one phone column, max 600px, sticky bottom action. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F3EF,#121110);--card:light-dark(#FFFFFF,#1D1C1A);--ink:light-dark(#1C1B19,#F1EEE8);--mute:light-dark(#5E5950,#B3AEA4);--line:light-dark(#E2DED6,#34312D);--red:light-dark(#C8102E,#F0516A);--redbg:light-dark(#FBE1E5,#3A1A20);--amb:light-dark(#8A4500,#F2B266);--ambbg:light-dark(#FDEBD3,#3A2A14);--grn:light-dark(#1D6A3B,#7FD4A0);--grnbg:light-dark(#DCEFE2,#16301F);--blu:light-dark(#1F4E8C,#9CC0F0);--blubg:light-dark(#DFE9F7,#17263B);--head:light-dark(#1C1B19,#0A0A09)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Arabic',system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--head);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.hrow{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:34px;height:34px;border-radius:8px;background:#C8102E;display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:16px;line-height:1.2}.brand small{color:#BDB8AE;font-size:12px}
+.tabs{max-width:600px;margin:10px auto 0;display:flex;gap:4px}
+.tabs button{flex:1;background:none;border:0;color:#BDB8AE;padding:10px 4px 12px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer;font-size:14px}
+.tabs button[aria-selected=true]{color:#fff;border-color:#C8102E;font-weight:600}
+main{max-width:600px;margin:0 auto;padding:16px 14px 120px}
+h1{font-size:24px;line-height:1.2;margin:4px 0 4px}h2{font-size:17px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.mute{color:var(--mute);font-size:13px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute);margin-bottom:10px}
+input,select,textarea{font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);width:100%;min-height:46px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #C8102E55;outline-offset:1px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin-bottom:10px}
+.seg button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;padding:0 6px}
+.seg button[aria-pressed=true]{border:2px solid var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.btn.pri{background:#C8102E;border-color:#C8102E;color:#fff;font-weight:700}
+.btn.full{width:100%}.btn.sm{min-height:44px;font-size:14px;padding:0 12px}
+.chip{display:inline-block;align-self:flex-start;flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.s-ok{background:var(--grnbg);color:var(--grn)}.s-app{background:var(--blubg);color:var(--blu)}.s-inc{background:var(--ambbg);color:var(--amb)}.s-vio{background:var(--redbg);color:var(--red)}.s-info{background:var(--line);color:var(--ink)}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:4}
+.bar div{max-width:600px;margin:0 auto;display:flex;gap:8px}
+.steps{display:flex;gap:4px;margin:8px 0 14px}.steps span{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps span.on{background:#C8102E}
+.mhead{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.mname{font-weight:600;font-size:16px;line-height:1.35}
+.why{font-size:13px;line-height:1.65;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg)}
+.why li{margin-bottom:4px}.why ul{margin:0;padding:0 16px 0 0}
+.cite{font-size:12px;color:var(--mute);white-space:nowrap}
+details{border-top:1px dashed var(--line);margin-top:10px;padding-top:6px}
+summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:600;list-style:none}
+summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--bg);margin-inline-end:8px}
+details[open] summary::before{content:"−"}
+.crule{border-radius:10px;padding:8px 10px;font-size:14px;margin-top:10px;border-inline-start:4px solid}.crule.ok{background:color-mix(in srgb,var(--grn) 10%,transparent);border-color:var(--grn)}.crule.req{background:color-mix(in srgb,var(--red) 9%,transparent);border-color:var(--red)}.crule.ask{background:color-mix(in srgb,var(--amb) 12%,transparent);border-color:var(--amb)}
+.stamp{border:3px solid currentColor;border-radius:14px;padding:12px 14px;text-align:center;transform:rotate(-2deg);margin:4px auto 12px;max-width:320px}
+.stamp b{display:block;font-size:26px;line-height:1.2}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.list a,.list button.row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;color:inherit;text-decoration:none;min-height:56px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.sheet{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:600px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 14px 24px}
+.pick{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;cursor:pointer;min-height:52px}
+.grp{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+.clause{font-size:14px;line-height:1.75}.clause b.id{font-size:12px;color:var(--red);display:block}
+.note{font-size:12px;color:var(--mute);margin-top:6px}
+.ai{border:2px solid var(--blu);background:var(--blubg)}
+.ai h2{color:var(--blu)}
+.prop{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:flex-start}
+.prop input{width:22px;height:22px;min-height:0;flex:none;margin-top:3px}
+.aimark{font-size:12px;line-height:1.6;margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--blubg);color:var(--ink)}
+.clink{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--blu);background:var(--card);color:var(--blu);font-size:12px;font-weight:600;cursor:pointer;margin-inline-start:6px;vertical-align:middle}
+.flab{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.toast{position:fixed;bottom:90px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:30;font-size:14px}
+</style>
+<header>
+<div class="hrow">
+<div class="brand"><div class="logo"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg></div>
+<div><b>فحص التكسيات الخارجية</b><small>قطاع الوقاية · كودات قوة الإطفاء 2020</small></div></div>
+</div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-tab="list" aria-selected="true">الفحوصات</button>
+<button role="tab" data-tab="lib" aria-selected="false">المواد</button>
+<button role="tab" data-tab="code" aria-selected="false">البنود</button>
+</nav>
+</header>
+<main id="app"><h1>جاري التحميل…</h1></main>
+<div class="bar" id="bar" hidden><div id="barin"></div></div>
+<div id="sheet"></div>
+
+<script>
+{
+/* ======================= بنود الكود ======================= */
+const C={
+"B1-DEF":{b:"كتاب 01",p:"ص 36",t:"تعريف التكسيات",x:"مادة سطحية مكشوفة تستخدم لغرض التجميل أو العزل بأنواعه (الصوت، الحرارة، الماء) للحوائط والأسقف والأرضيات، ويشمل بعضها مواد قماشية ومعدنية وأخرى زجاجية، قد تثبت بشكل مباشر أو من خلال دعامات بنظام محدد يعتمد بشكل متكامل."},
+"B1-12-1":{b:"كتاب 01",p:"ص 76 (53) · ثاني عشر",t:"التكسيات الخارجية — الأصل",x:"يجب أن تكون المواد المستخدمة للتكسيات الخارجية من مواد غير قابلة للاشتعال (مثل أنواع الحجر والسيجما وما شابه)."},
+"B1-12-2":{b:"كتاب 01",p:"ص 76 (53) · ثاني عشر",t:"تكسيات قابلة للاشتعال",x:"إذا احتوى المبنى على تكسيات خارجية من مواد قابلة للاشتعال يجب أخذ الموافقة والاعتماد لهذا المبنى من قبل قوة الإطفاء (مثل ألواح الألمنيوم)."},
+"B1-12-3":{b:"كتاب 01",p:"ص 76 (53) · ثاني عشر",t:"مواد غير قابلة للاشتعال تتأثر بالحريق",x:"إذا احتوى المبنى على تكسيات خارجية من مواد غير قابلة للاشتعال ولكنها تتأثر بالحريق بحيث تشكل خطورة على المبنى يجب أخذ الموافقة والاعتماد لهذا المبنى من قبل قوة الإطفاء."},
+"B1-PROJ-2":{b:"كتاب 01",p:"ص 65 (42)",t:"البروزات الإنشائية",x:"لا يسمح بالبروزات الإنشائية لواجهات المباني بأن تكون من المواد القابلة للاشتعال مثل (الخشب أو ما شابه). وفي حال وجود بروزات تحسب المسافة بين المبنيين من طرف البروز وليس من طرف الحائط."},
+"B1-EW-T":{s:"كلما اقترب المبنى من المبنى المجاور احتاج الجدار الخارجي إلى مقاومة حريق أكبر، حتى لا ينتقل الحريق. اختر عمود المبنى: خطورة عالية، أو متاجر ومصانع ومخازن متوسطة، أو باقي الاستغلالات. فالمطعم والمكتب مثلاً ضمن «باقي الاستغلالات».",b:"كتاب 01",p:"ص 65 (42) · جدول 2-5",t:"حماية الحوائط الخارجية غير الحاملة",x:"حسب الارتداد: (أقل من 3 م) خطورة عالية 3 س، متاجر ومصانع ومخازن متوسطة 2 س، باقي الاستغلالات 1 س — (3 إلى 9 م) 2 / 1 / 1 — (أكثر من 9 م) 0 / 0 / 0. ودرجة (0 ساعة) تعني حوائط من مواد غير قابلة للاحتراق ولكنها غير مقاومة للحريق."},
+"B1-EW-1":{b:"كتاب 01",p:"ص 67–68 (44–45)",t:"الجدران الخارجية",x:"يجب أن تكون الجدران الخارجية من مواد مقاومة للحريق بناء على الجدول (2-5) لنوع البناء بشرط ألا تقل درجة المقاومة عن ساعتين. وإذا كانت من مواد غير مقاومة للحريق يجب أخذ الموافقة على هذه المواد من قبل قوة الإطفاء."},
+"B1-EW-3":{b:"كتاب 01",p:"ص 68 (45)",t:"ارتداد أكثر من 9 م",x:"إذا زاد الارتداد بين مبنيين عن (9 م) يسمح أن تكون الجدران الخارجية من مواد غير مقاومة للحريق بشرط ألا تكون قابلة للاشتعال."},
+"B1-EW-4":{b:"كتاب 01",p:"ص 68 (45)",t:"مباني الخطورة العالية",x:"يجب أن تكون الجدران الخارجية للمباني التي تصنف كخطورة عالية من مواد مقاومة للحريق لمدة (3 ساعات) بغض النظر عن مسافة الارتداد."},
+"B1-EW-5":{s:"بين حافة بلاطة كل دور والتكسية الخارجية فراغ. إذا لم يُسد بمادة مانعة للحريق انتقل الدخان واللهب عبره من دور إلى آخر. تحقق منه في الموقع أو من تفاصيل المخطط.",b:"كتاب 01",p:"ص 68 (45) · شكل 3-5",t:"سد الفراغ بين البلاطة والواجهة",x:"يجب أن يتم سد الفراغات بمواد مقاومة للحريق بين بلاطة الدور والواجهة أو الجدار الخارجي لمنع انتشار الدخان واللهب بين الأدوار بشكل رأسي."},
+"B1-OP-T":{b:"كتاب 01",p:"ص 68–69 (45–46) · جدول 3-5",t:"نسبة الفتحات المواجهة لمبنى آخر",x:"أقل من 1.5 م: لا يسمح. من 1.5 إلى 3 م: 10% بدون رشاشات، 25% مع رشاشات أو فتحات محمية. من 3 إلى 9 م: 15% بدون رشاشات، 35% مع رشاشات أو فتحات محمية. أكثر من 9 م: مسموح. النسبة من مساحة الجدار الخارجي للدور الواحد المقابل للمبنى المجاور، والفتحات المحمية مقاومة للحريق ساعة على الأقل."},
+"B1-MERC":{b:"كتاب 01",p:"ص 138 (115)",t:"واجهات المحلات داخل المبنى",x:"يجب حماية واجهة الاستغلالات التجارية (داخل المبنى) بمواد مقاومة للحريق لمدة لا تقل عن ساعة، ويستثنى: إذا كانت الواجهة تطل على مساحة مكشوفة على الهواء، أو إذا توفرت مرشات مياه تلقائية بجميع أجزاء المبنى."},
+"B5-1/1/1":{b:"كتاب 05",p:"ص 350 (327) · 1/1/1",t:"النوع المطلوب",x:"يجب أن تكون التكسيات الخارجية والداخلية والأسقف من النوع المقاوم للحريق أو من النوع المبطئ لانتشار اللهب والدخان بدرجة معينة حسب نوع استغلال المبنى والارتفاع والتصميم، ويتم التحقق من ذلك من خلال المواصفة التي يتم تطبيق الفحص بموجبها من قبل المختبر."},
+"B5-1/1/2":{s:"يجب أن تكون الشهادة من مختبر مسجل لدى قوة الإطفاء. ولا تُقبل شهادة من مختبر غير مسجل، حتى إن كانت النتيجة ناجحة.",b:"كتاب 05",p:"ص 350 (327) · 1/1/2",t:"الشهادات والمختبر",x:"يجب أن تكون التكسيات تحمل شهادات مطابقة للمواصفات المطلوبة ومفحوصة من قبل مختبرات مسجلة لدى قوة الإطفاء العام."},
+"B5-1/1/3":{s:"قبل بدء التركيب يجب أن يحصل المقاول على موافقة قوة الإطفاء على مواد التكسية لهذا المشروع تحديدًا، ولا تكفي موافقة مشروع آخر. يُطلب من المقاول كتاب الموافقة، وإذا لم يوجد تكون نتيجة الفحص «ناقص».",b:"كتاب 05",p:"ص 350 (327) · 1/1/3",t:"موافقة لكل مشروع",x:"يجب تقديم كل مشروع بشكل منفرد وأخذ موافقة لاستخدام المواد والأنظمة المتكاملة للتكسيات الخارجية والداخلية وذلك قبل المباشرة بتنفيذ الأعمال."},
+"B5-1/2/1":{b:"كتاب 05",p:"ص 350 (327) · 1/2/1",t:"ACP / MCM المقاومة للحريق",x:"الاختبار الأول للألواح كمنتج (التجويف + الألواح) حسب EN 13501-1 والنجاح A2 أو A1، ويمكن تصنيف النجاح B حسب نوع المبنى ودرجة الخطورة بعد موافقة قوة الإطفاء. الاختبار الثاني لنظام التكسية بالكامل: ASTM E119 أو EN 1364-3 أو EN 1364-4."},
+"B5-1/2/2":{b:"كتاب 05",p:"ص 351 (328) · 1/2/2",t:"ACP / MCM المبطئة للهب",x:"الاختبار الأول نفسه (EN 13501-1: A2 أو A1، أو B بموافقة). الاختبار الثاني لنظام التكسية بالكامل: BS 8414-1/BS 8414-2 أو NFPA 285 أو ISO 13785-2."},
+"B5-1/2/3":{b:"كتاب 05",p:"ص 351 (328) · 1/2/3 و 1/2/4",t:"EIFS / ETICS",x:"الاختبار الأول للألواح والمركبات كمنتج حسب ASTM E84 لجميع المركبات (الطبقات، الدهانات، العوازل، الشبك، المادة اللاصقة والتشطيب) على ألا يقل التصنيف عن A لكل مركب بشكل منفرد، بالإضافة إلى NFPA 268. الاختبار الثاني للنظام: ASTM E119 / EN 1364 (المقاوم) أو BS 8414 / NFPA 285 / ISO 13785-2 (المبطئ)."},
+"B5-1/4/1":{s:"إذا كان المبنى 15 م أو أقل تكفي شهادة كل مادة بشكل منفرد (الاختبار الأول)، ولا يلزم اختبار النظام كاملًا.",b:"كتاب 05",p:"ص 351 (328) · 1/4/1",t:"مبنى 15 م أو أقل",x:"يتم الموافقة على استخدام المنتج أو الألواح بشكل منفرد حسب الاختبار الأول، وتكون مسؤولية المورد أو المصنع عمل الاختبار، ويتم الاستخدام في المباني التي لا يزيد ارتفاعها عن 15 م لكل مشروع مع التقيد بطريقة التركيب حسب تعليمات المصنع."},
+"B5-1/4/2":{s:"إذا كان المبنى أعلى من 15 م لا تكفي شهادة المادة وحدها. يجب أن ينجح النظام كاملًا (الألواح مع الإطار والعازل) في اختبار واجهة مثل BS 8414 أو NFPA 285.",b:"كتاب 05",p:"ص 352 (329) · 1/4/2",t:"مبنى أعلى من 15 م",x:"يتم الموافقة على التكسيات كأنظمة متكاملة بعد اجتياز الاختبار الثاني بشرط التركيب حسب تقرير الفحص، ويجب تقديم: الكتالوجات والبيانات الفنية (MSDS)، شهادات المطابقة وتقارير الفحص للمنتجات والمواد وأنظمة التكسية بالكامل، قائمة المنتجات وطريقة التركيب حسب تعليمات المصنع."},
+"B5-1/4/3":{s:"يجب أن يظهر على الألواح في الموقع ختم المختبر أو طباعته، للتأكد من أن المنتج المركّب هو نفسه المذكور في الشهادة.",b:"كتاب 05",p:"ص 352 (329) · 1/4/3",t:"علامة المختبر",x:"يجب أن تحمل التكسيات علامة أو طباعة أو ختم معتمد من قبل المختبر المسجل لدى قوة الإطفاء."},
+"B5-FS-CW":{b:"كتاب 05",p:"ص 336 (313) · الباب الثامن",t:"فواصل الكساء الخارجي",x:"أنظمة مواد سد الفراغات بين السقف وجدار الكساء الخارجي (مقاوم أو غير مقاوم) يجب أن تكون مصممة ومختبرة ومدرجة حسب ASTM E2307 و NFPA 285، وبمعدل مقاومة يساوي أو أعلى من معدل مقاومة الأرضية."},
+"B6-GEN-3":{b:"كتاب 06",p:"ص 102 · الجداول الملحقة · شروط عامة 3",t:"شرط الترخيص",x:"يجب أن تكون التكسيات الخارجية من مواد مقاومة للحريق."},
+"B6-CHK-10":{b:"كتاب 06",p:"ص 127 · نموذج الاشتراطات المعمارية · بند 10",t:"بند كشف الفحص",x:"توجد تكسيات خارجية غير مقاومة للحريق (نعم / لا)."},
+"IBC-703.3":{"b": "IBC 2021", "p": "7-3 · 703.3", "t": "تعريف «غير قابل للاحتراق»", "x": "المادة تُعتبر غير قابلة للاحتراق إذا اجتازت ASTM E136 (أو ASTM E2652 بمعايير E136). ويُقبل أساس غير قابل للاحتراق عليه طبقة سطحية سمكها 3.18 مم أو أقل ومؤشر انتشار لهبها 50 أو أقل حسب ASTM E84.", "s": "هذا هو الاختبار الذي يثبت أن المادة «غير قابلة للاحتراق» فعلًا، ويفيد عندما يذكر المقاول أن مادته غير قابلة للاشتعال دون شهادة EN 13501-1."},
+"IBC-1405.1.1":{"b": "IBC 2021", "p": "14-9 · 1405.1.1", "t": "التكسيات القابلة للاشتعال — حد المساحة والارتفاع", "x": "في المباني من أنواع الإنشاء I إلى IV يُسمح بتكسيات خارجية قابلة للاشتعال بشروط: (1) لا تتجاوز 10% من مساحة سطح الجدار الخارجي إذا كانت مسافة الفصل للحريق 1.52 م (5 قدم) أو أقل. (2) لا تتجاوز ارتفاع 12.2 م (40 قدم) فوق مستوى الأرض. (3) الخشب المعالج ضد الحريق للاستخدام الخارجي لا يُحد بالمساحة، ويُسمح حتى 18.3 م.", "s": "هذا مصدر رقم الـ 10%. يُطبق فقط إذا كانت الواجهة قريبة من حد القسيمة (1.52 م أو أقل)، وتُحسب النسبة لكل جدار. وفوق 12.2 م لا يُسمح بتكسية قابلة للاشتعال أصلًا."},
+"IBC-1405.1.1.1":{"b": "IBC 2021", "p": "14-9 · 1405.1.1.1", "t": "مقاومة الاشتعال NFPA 268", "x": "التكسيات القابلة للاشتعال تُفحص حسب NFPA 268. إذا كانت مسافة الفصل للحريق 1.52 م أو أقل يجب ألا يحصل اشتعال مستمر. وإذا كانت أكبر تُحدد المسافة الدنيا من جدول 1405.1.1.1.2 حسب الإشعاع الحراري المحتمل. ويُستثنى الخشب، والمواد المغطاة بتكسية سماكتها حسب جدول 1404.2، والألمنيوم بسماكة 0.48 مم أو أكثر.", "s": "إذا كانت الواجهة قريبة من حد القسيمة يجب أن تكون المادة القابلة للاشتعال مفحوصة حسب NFPA 268 دون أن تشتعل."},
+"IBC-1405.1.3":{"b": "IBC 2021", "p": "14-10 · 1405.1.3 و 718.2.6", "t": "موانع الحريق خلف التكسية", "x": "إذا كانت التكسية القابلة للاشتعال مركبة على إطار وتشكل سطحاً مصمتاً، لا تزيد المسافة بين ظهرها والجدار عن 41 مم، ويُوضع مانع حريق (Fireblocking) في الفراغ كل 6.1 م كحد أقصى بحيث لا يزيد أي فراغ مخفي عن 9.3 م².", "s": "الفراغ خلف التكسية يعمل كالمدخنة إذا لم يُقطع، فيجب أن يكون صغيرًا ومقطّعًا بموانع حريق."},
+"IBC-1406":{"b": "IBC 2021", "p": "14-10 · 1406", "t": "ألواح MCM / ACP", "x": "حتى ارتفاع 12.2 م: مؤشر انتشار اللهب 25 أو أقل ومؤشر الدخان 450 أو أقل حسب ASTM E84 بالسماكة القصوى، مع حاجز حراري من الداخل (جبس 12.7 مم أو مادة تجتاز NFPA 275). فوق 12.2 م: يُضاف اختبار النظام كامل حسب NFPA 285. ويجب أن تحمل الألواح علامة (Label).", "s": "الكود الكويتي يطلب اختبار النظام فوق 15 م، والـ IBC يطلبه من فوق 12.2 م. فالمباني بين 12.2 و 15 م تحتاج NFPA 285 حسب الـ IBC."},
+"IBC-1407":{"b": "IBC 2021", "p": "14-11 · 1407", "t": "أنظمة EIFS", "x": "يجب أن تحقق خصائص الأداء حسب ASTM E2568، وأن تُركب حسب تعليمات المصنع، وأن تخضع للتفتيش الخاص (1704.2 و 1705.17)."},
+"IBC-1408":{"b": "IBC 2021", "p": "14-11 · 1408", "t": "ألواح HPL", "x": "في أنواع الإنشاء I–IV: مؤشر انتشار اللهب 25 أو أقل والدخان 450 أو أقل (ASTM E84)، وحاجز حراري، واختبار NFPA 285. أو كبديل حتى ارتفاع 12.2 م: إذا مسافة الفصل للحريق 1.52 م أو أقل لا تتجاوز مساحة HPL ‏10% من سطح الجدار، وإذا أكثر من 1.52 م لا يُحد بالمساحة.", "s": "الكود الكويتي لا يذكر HPL بالاسم. الـ IBC يعامله معاملة المادة القابلة للاشتعال إذا لم تتوفر له الاختبارات."},
+"IBC-2603.5":{"b": "IBC 2021", "p": "26-3 · 2603.5", "t": "العوازل الرغوية في الجدران الخارجية (EPS / XPS / PU / PIR)", "x": "في أي ارتفاع: حاجز حراري من الداخل، وكل من العازل والطلاء والوجه بمؤشر انتشار لهب 25 أو أقل ودخان 450 أو أقل (ASTM E84)، وفحص الحرارة الكامنة NFPA 259، واختبار النظام NFPA 285، واختبار الاشتعال NFPA 268، وعلامة على كل قطعة. ويُستثنى من NFPA 285 المبنى من دور واحد، أو العازل المغطى من الجهتين بخرسانة أو بناء سماكته 25 مم على الأقل.", "s": "أي تكسية فيها عازل فوم (مثل EIFS أو ألواح الساندويتش PU/PIR أو شرائح الطابوق على فوم) تحتاج NFPA 285 حتى لو المبنى أقل من 15 م."},
+"IBC-1402.5":{"b": "IBC 2021", "p": "14-1 · 1402.5", "t": "الحاجز المائي القابل للاشتعال", "x": "في المباني أعلى من 12.2 م، إذا كان في الجدار حاجز مائي (WRB) قابل للاشتعال، يُختبر الجدار حسب NFPA 285. ويُستثنى إذا كان الحاجز هو المكون القابل للاشتعال الوحيد والتكسية من طابوق أو خرسانة أو حجر أو تيراكوتا أو لياسة أو حديد بالسماكات المحددة."},
+"IBC-705.2":{"b": "IBC 2021", "p": "7-11 · 705.2", "t": "البروزات", "x": "لا تقترب البروزات من خط مسافة الفصل للحريق أكثر من: (أقل من 0.61 م) غير مسموح، (0.61 إلى أقل من 0.91 م) 61 سم، (0.91 إلى أقل من 1.52 م) ثلثا المسافة، (1.52 م أو أكثر) 1.02 م. في أنواع الإنشاء I و II تكون البروزات من مواد غير قابلة للاحتراق. والبروزات الواقعة ضمن 1.52 م من الخط تكون غير قابلة للاحتراق، أو مقاومة ساعة، أو خشب ثقيل، أو خشب معالج ضد الحريق.", "s": "يكمّل بند البروزات في الكتاب 01، ويحدد المسافات بالأرقام."},
+"IBC-3105":{"b": "IBC 2021", "p": "31-4 · 3105", "t": "المظلات والكانوبي", "x": "إطار المظلة من مادة غير قابلة للاحتراق، أو خشب معالج ضد الحريق، أو خشب ثقيل، أو إنشاء مقاوم ساعة. والغطاء يجتاز واحداً من: NFPA 701 (طريقة 1 أو 2)، أو مؤشر انتشار لهب 25 أو أقل حسب ASTM E84، أو معايير NFPA 286.", "s": "هذا البند يسد فراغ الكود الكويتي في المظلات القماشية: اطلب شهادة القماش NFPA 701 أو ASTM E84 ≤ 25."},
+"IBC-H107":{"b": "IBC 2021", "p": "الملحق H · H107", "t": "مواد اللوحات الإعلانية", "x": "البلاستيك في وجه اللوحة والحروف يُقبل إذا كان معدل احتراقه لا يزيد عن 64 مم في الدقيقة حسب ASTM D635. ووجه اللوحة الكهربائية البلاستيكي الواحد لا يزيد عن 18.6 م². (الملحق H اختياري ويطبق إذا اعتمدته الجهة).", "s": "يسد فراغ الكود الكويتي في اللوحات: اطلب نتيجة ASTM D635 لبلاستيك اللوحة."},
+"IBC-2605.2":{"b": "IBC 2021", "p": "26-8 · 2605.2", "t": "البلاستيك كتكسية خارجية", "x": "يُسمح بقشرة بلاستيكية خارجية بشرط: ألا تُركب أعلى من 15.2 م، وألا تزيد القطعة الواحدة عن 27.9 م²، وأن تُفصل القطع رأسياً بمسافة 1.22 م على الأقل، وأن تحقق 2606.4."},
+"IBC-1403":{"b": "IBC 2021", "p": "14-2 · 1403", "t": "مواصفات مواد محددة", "x": "الفينيل: ASTM D3679. الألواح الأسمنتية: ASTM C1186 النوع A. البولي بروبيلين: ASTM D7254 ولا تقل المسافة بين المبنى والمبنى المجاور عن 3.05 م."},
+"GAP":{b:"غير وارد في الكود",p:"—",t:"حالة غير مغطاة",x:"لا يوجد بند صريح يغطي هذه المادة على الواجهة (مثل المظلات القماش واللوحات الإعلانية)، والكود الكويتي لا يحدد نسبة لمساحة التكسيات القابلة للاشتعال؛ نسبة 10% فيه تخص الفتحات فقط (جدول 3-5). الـ IBC يغطي بعض هذه الحالات (المظلات 3105، اللوحات H107، ونسبة 10% في 1405.1.1)."}
+};
+
+/* ======================= مكتبة المواد ======================= */
+/* g: nc غير قابلة للاشتعال · cert حسب الشهادة · comb قابلة للاشتعال · ask يحتاج تحديد
+   f: acp | eifs | other (أي اختبار ينطبق) */
+const M=[
+/* ===== غير قابلة للاشتعال — مصمتة / طبيعية ===== */
+{id:"stone",s:"solid",n:"حجر طبيعي (رخام، جرانيت، حجر جيري)",g:"nc",f:"other",i:"لصق بمونة أو تثبيت ميكانيكي بكانات (واجهة مهوّاة)",k:"إذا كان الحجر رقيقًا وملصقًا على لوح ألمنيوم Honeycomb اختر «حجر أو بورسلان على لوح مركّب». في الواجهة المهوّاة تأكد من نوع العازل خلفه."},
+{id:"sigma",s:"solid",n:"لياسة أسمنتية ودهان (سيجما)",g:"nc",f:"other",i:"على جدار طابوق أو خرسانة",k:"مذكورة كمثال صريح في الكود الكويتي. إذا كانت اللياسة فوق ألواح فوم فهي نظام EIFS."},
+{id:"concrete",s:"solid",n:"خرسانة / خرسانة مسبقة الصب / GRC / GFRC",g:"nc",f:"other",i:"ألواح مسبقة الصب بتثبيت ميكانيكي",k:"تُطلب شهادة إذا كانت نسبة البوليمر في الألواح عالية أو كان خلفها عازل."},
+{id:"brick",s:"solid",n:"طابوق حقيقي (طيني أو خرساني) على جدار",g:"nc",f:"other",i:"بناء تقليدي بمونة",k:"تأكد من عدم وجود عازل فوم خلفه. سماكة الطابوق الحقيقي عادة 6 سم أو أكثر."},
+{id:"tile",s:"solid",n:"سيراميك / بورسلان / تيراكوتا",g:"nc",f:"other",i:"لصق بمونة أسمنتية أو نظام مهوّى على إطار",k:"في الواجهات المهوّاة تأكد من نوع العازل خلفها."},
+{id:"glass",s:"solid",n:"زجاج (واجهات زجاجية / Curtain Wall / Spandrel)",g:"nc",f:"other",i:"إطارات ألمنيوم أو Structural Glazing",k:"راجع سد الفراغ بين البلاطة والواجهة. ألواح الـ Spandrel قد يكون خلفها عازل."},
+{id:"alu_solid",s:"solid",n:"صفائح ألمنيوم مصمتة (2–4 مم)",g:"nc",f:"other",i:"صفائح مطوية (Cassette) على إطار",k:"اطلب ورقة بيانات تثبت إنها مصمتة؛ الكود يذكر «ألواح الألمنيوم» كمثال على القابل للاشتعال، والمقصود غالبًا المركّبة."},
+{id:"metal_solid",s:"solid",n:"صفائح حديد / ستانلس / زنك / نحاس / كورتن مصمتة",g:"nc",f:"other",i:"صفائح أو ألواح مطوية على إطار",k:"الحديد ينجذب للمغناطيس. تأكد من أنها ليست زنكًا أو نحاسًا مركّبًا (MCM)."},
+{id:"louver_metal",s:"solid",n:"لوفرات وشرائح وزعانف معدنية مصمتة (Extruded)",g:"nc",f:"other",i:"شرائح ألمنيوم أو حديد مسحوبة على إطار",k:"إذا الشرائح مجوفة من الألمنيوم نفسه فهي مصمتة. إذا فيها قلب بلاستيك أو فوم فهي مركّبة."},
+{id:"metal_profiled",s:"solid",n:"ألواح معدنية مضلّعة / مموجة (Profiled / Standing Seam)",g:"nc",f:"other",i:"صاج مشكّل على إطار",k:"غير قابلة للاشتعال إذا كانت صاج مفرد. إذا كانت من طبقتين بينهما عازل فهي ألواح ساندويتش."},
+{id:"mesh_metal",s:"solid",n:"شبك معدني مثقّب / Expanded / Mesh",g:"nc",f:"other",i:"ألواح مثقبة أو شبك على إطار",k:"غير قابل للاشتعال، مع التأكد من المادة التي خلفه."},
+{id:"calsil",s:"solid",n:"ألواح سيليكات الكالسيوم / ألواح جبسية خارجية",g:"nc",f:"other",i:"ألواح على إطار",k:"عادة A1 أو A2؛ اطلب الشهادة إذا فيها طبقة سطحية."},
+{id:"minwool",s:"ins",n:"عزل صوف صخري / زجاجي خلف التكسية",g:"nc",f:"other",i:"ألواح عزل في تجويف الواجهة",k:"عادة A1 أو A2 وهو البديل الآمن للعوازل الرغوية."},
+/* ===== حسب الشهادة — مركّبة ===== */
+{id:"acp",s:"comp",n:"ألواح ألمنيوم مركّبة ACP (قلب PE / FR / A2)",g:"cert",f:"acp",i:"كاسيت معلق على إطار ألمنيوم مع تجويف هوائي",k:"القلب هو ما يحدد التصنيف: PE قابل للاشتعال، FR بين B وA2 حسب الشهادة، A2 مقبول. حافة اللوح تُظهر طبقتي ألمنيوم بينهما قلب."},
+{id:"mcm",s:"comp",n:"ألواح معدنية مركّبة MCM (زنك، نحاس، ستانلس، تيتانيوم)",g:"cert",f:"acp",i:"نفس نظام ACP",k:"نفس شروط ACP."},
+{id:"hc_panel",s:"comp",n:"ألواح ألمنيوم بقلب Honeycomb",g:"cert",f:"acp",i:"وجهان من الألمنيوم بينهما خلايا ألمنيوم ملصقة",k:"القلب معدني، لكن اللاصق يحتاج شهادة EN 13501-1."},
+{id:"stone_comp",s:"comp",n:"حجر أو بورسلان على لوح مركّب (Honeycomb / خفيف)",g:"cert",f:"acp",i:"قشرة رقيقة ملصوقة على لوح ألمنيوم",k:"الطبقة اللاصقة والقلب يحتاجان شهادة."},
+{id:"hpl",s:"comp",n:"ألواح HPL (ألياف خشبية مضغوطة)",g:"cert",f:"other",i:"ألواح على إطار مع تجويف",k:"العادي قابل للاشتعال؛ النوع FR يحتاج شهادة EN 13501-1."},
+{id:"fibrecem",s:"comp",n:"ألواح أسمنتية بألياف (Fibre Cement)",g:"cert",f:"other",i:"ألواح على إطار مع تجويف",k:"غالبًا A2، اطلب الشهادة. حسب IBC: ASTM C1186 النوع A."},
+{id:"frt_wood",s:"comp",n:"خشب معالج ضد الحريق (FRT) للاستخدام الخارجي",g:"cert",f:"other",i:"شرائح على إطار",k:"يحتاج شهادة المعالجة. يسمح به IBC حتى 18.3 م دون حد للمساحة."},
+/* ===== حسب الشهادة — أنظمة فيها عزل ===== */
+{id:"eifs",s:"sys",n:"نظام عزل خارجي EIFS / ETICS",g:"cert",f:"eifs",i:"ألواح عزل (EPS / XPS / صوف صخري) + شبك + لياسة",k:"EPS وXPS قابلان للاشتعال؛ الصوف الصخري غير قابل. كل مكوّن يحتاج ASTM E84 فئة A."},
+{id:"brick_slip",s:"sys",n:"شرائح طابوق أو حجر على عازل (Brick Slips)",g:"cert",f:"eifs",i:"شرائح رقيقة (1–2 سم) ملصوقة على ألواح عزل",k:"تعامل كنظام عزل خارجي."},
+{id:"sandwich",s:"sys",n:"ألواح ساندويتش (قلب PU / PIR / صوف صخري)",g:"cert",f:"other",i:"ألواح معدنية بقلب عازل",k:"قلب PU أو PIR قابل للاشتعال؛ قلب الصوف الصخري يكون غالبًا A1 أو A2."},
+{id:"membrane",s:"sys",n:"أغشية شد (Tensile) PTFE / PVC",g:"cert",f:"other",i:"غشاء مشدود على هيكل",k:"PTFE على ألياف زجاجية غالبًا A2 أو B؛ الـ PVC قابل للاشتعال. اطلب الشهادة."},
+/* ===== قابلة للاشتعال ===== */
+{id:"wood",s:"plastic",n:"خشب طبيعي",g:"comb",f:"other",i:"شرائح على إطار",k:"قابل للاشتعال، وممنوع في البروزات الإنشائية."},
+{id:"wpc",s:"plastic",n:"خشب بلاستيكي WPC",g:"comb",f:"other",i:"شرائح على إطار",k:"قابل للاشتعال."},
+{id:"pvc",s:"plastic",n:"ألواح PVC / فينيل (Vinyl Siding)",g:"comb",f:"other",i:"شرائح متداخلة",k:"قابل للاشتعال. حسب IBC: ASTM D3679."},
+{id:"pp_siding",s:"plastic",n:"ألواح بولي بروبيلين (Polypropylene Siding)",g:"comb",f:"other",i:"شرائح متداخلة",k:"قابل للاشتعال. حسب IBC: ASTM D7254، والمسافة للمبنى المجاور 3.05 م على الأقل."},
+{id:"grp",s:"plastic",n:"ألياف زجاجية GRP / FRP",g:"comb",f:"other",i:"قطع مشكّلة",k:"قابل للاشتعال إلا بشهادة."},
+{id:"polycarb",s:"plastic",n:"ألواح بولي كربونات / أكريليك كتكسية",g:"comb",f:"other",i:"ألواح شفافة أو ملونة على إطار",k:"قابل للاشتعال. حسب IBC 2605.2: حتى 15.2 م، والقطعة حتى 27.9 م²."},
+{id:"foam_ins",s:"ins",n:"عازل رغوي (EPS / XPS / PU / PIR) خلف التكسية",g:"comb",f:"eifs",i:"ألواح عزل في تجويف الواجهة",k:"قابل للاشتعال؛ حسب IBC 2603.5 يحتاج NFPA 285 وحاجز حراري."},
+{id:"fabric",s:"sign",n:"مظلات قماش",g:"comb",f:"other",i:"قماش على هيكل معدني بارز",k:"اطلب شهادة القماش: NFPA 701 أو ASTM E84 ≤ 25 (IBC 3105)."},
+{id:"sign",s:"sign",n:"لوحات إعلانية أكريليك / بولي كربونات / LED",g:"comb",f:"other",i:"أحرف أو صناديق مضيئة على الواجهة",k:"اطلب نتيجة ASTM D635 للبلاستيك (IBC H107)."},
+{id:"grass",s:"plastic",n:"عشب صناعي أو نباتات صناعية على الواجهة",g:"comb",f:"other",i:"لصق أو تعليق",k:"قابل للاشتعال."},
+/* ===== يحتاج تحديد ===== */
+{id:"panel_q",s:"ask",n:"ألواح — غير معروف: مصمتة أو مركّبة",g:"ask",f:"acp",i:"—",k:"افحص حافة اللوح: طبقة واحدة = مصمت، طبقتان بينهما قلب = مركّب."},
+{id:"alu_q",s:"ask",n:"ألمنيوم — نوع غير معروف أو بدون شهادات",g:"ask",f:"acp",i:"كوبنج، كاسيت، ألواح، شرائح — غير معروف: مصمت أو مركّب",k:"استخدم «التعرف على الألمنيوم في الموقع» أدناه: حافة اللوح، والقلب، والسماكة. وإلى أن يُحسم النوع يُعامل معاملة ACP بقلب PE (الأسوأ)."},
+{id:"brick_q",s:"ask",n:"تكسية طابوق — غير معروف: حقيقي أو على عازل",g:"ask",f:"eifs",i:"—",k:"حدد: طابوق حقيقي، أو شرائح على عازل."},
+{id:"other_q",s:"ask",n:"مادة أخرى غير معروفة",g:"ask",f:"other",i:"—",k:"اكتب الوصف واطلب ورقة بيانات المنتج."}
+];
+const SG={solid:"مصمتة / طبيعية",comp:"مركّبة (طبقات ملصقة)",sys:"أنظمة فيها عزل",ins:"عوازل خلف التكسية",plastic:"خشبية وبلاستيكية",sign:"مظلات ولوحات",ask:"يحتاج تحديد"};
+const GN={nc:"غير قابلة للاشتعال",cert:"قابلة للاشتعال حتى تثبت الشهادة العكس",comb:"قابلة للاشتعال",ask:"يحتاج تحديد"};
+const CERTQ=m=>m.g==="nc"?null:m.f==="eifs"?"ASTM E84 فئة A لكل مكوّن + NFPA 268، من مختبر مسجل لدى الإطفاء":"شهادة EN 13501-1 (أو ASTM E84) من مختبر مسجل لدى الإطفاء + ورقة بيانات المنتج";
+function certRule(m){if(m.g==="nc")return`<div class="crule ok"><b>غير قابلة للاشتعال</b> — لا تحتاج شهادات.</div>`;if(m.g==="ask")return`<div class="crule ask"><b>النوع غير محدد</b> — تُعامل كقابلة للاشتعال حتى يُحدد: اطلب ${esc(CERTQ(m))}.</div>`;return`<div class="crule req"><b>قابلة للاشتعال${m.g==="cert"?" أو يحتاج إثبات":""}</b> — اطلب ${esc(CERTQ(m))}.</div>`}
+const mat=id=>M.find(m=>m.id===id)||M[M.length-1];
+
+/* ======================= الحالة والحفظ ======================= */
+let S={list:[],cur:null,tab:"list",step:1};
+function save(){} /* النموذج لا يحفظ شيئًا على الجهاز */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const num=v=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(",","."));return isFinite(n)?n:null};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const cur=()=>S.cur==="example"?EX:S.list.find(x=>x.id===S.cur);
+const RO=()=>{const c=cur();return!!(c&&c.ro)};
+
+function newInsp(mode){return{id:uid(),mode:mode||"manual",date:today(),name:"",use:"تجاري",hz:"other",h:"",floors:"",setback:"",spr:"?",approval:"?",cavity:"?",facade:"",fsd:"",ibc:"y",mats:[],decision:"",note:""}}
+function newMat(id){return{id:uid(),m:id,edge:"",core:"",thk:"",label:"",area:"",loc:"",proj:false,std:"",cls:"",lab:"?",stamp:"?",sys:"",docs:"?",ibct:"",foam:"?",photos:[]}}
+
+function example(){
+ const e=newInsp(),a=(id,o)=>Object.assign(newMat(id),o);
+ Object.assign(e,{id:"example",name:"مبنى تجاري — مثال توضيحي",date:"2026-12-25",h:"11",floors:"2",setback:"6",spr:"y",approval:"y",cavity:"y",facade:"250",fsd:"3"});
+ e.mats=[a("stone",{label:"حجر طبيعي",area:"100",loc:"البرج الأيمن"}),
+ a("acp",{label:"ألواح ACP",area:"70",loc:"البرج الأيسر",std:"EN13501",cls:"A2",lab:"y",stamp:"y"}),
+ a("fabric",{label:"مظلات قماش",area:"10",loc:"فوق النوافذ",std:"E84",cls:"A",ibct:"NFPA701"}),
+ a("alu_q",{label:"ألواح ألمنيوم",area:"55",loc:"الجزء الأوسط"}),
+ a("sign",{label:"لوحة إعلانية",area:"8",loc:"فوق المدخل"}),
+ a("wood",{label:"بروز خشبي",area:"7",loc:"فوق المدخل",proj:true})];
+ return e}
+let EX=example();
+
+/* ======================= محرك القواعد ======================= */
+const RANK={ok:0,info:1,app:2,inc:3,vio:4};
+const SN={ok:"مطابق",info:"للعلم",app:"يحتاج موافقة الإطفاء",inc:"ناقص / يحتاج استكمال",vio:"مخالف"};
+function evalMat(x,b){const e=evalKW(x,b);if(b.ibc!=="n")ibcMat(x,b,e);return e}
+function evalKW(x,b){
+ const m=mat(x.m),r=[];let st="ok";const add=(s,t,c)=>{r.push({s,t,c});if(RANK[s]>RANK[st])st=s};
+ const H=num(b.h),tall=H!==null&&H>15,cls=(x.cls||"").toUpperCase();
+ if(m.g==="ask"){const sg=(m.id==="alu_q"||m.id==="panel_q")?aluSuggest(x):null;add("inc",sg?"المؤشرات في الموقع: "+sg[1]+". اعتمد الاقتراح أو اطلب ورقة بيانات المنتج.":"نوع المادة غير محدد — "+m.k,"B5-1/1/1");if(m.id==="alu_q"||m.id==="panel_q")add("app","إلى أن يُحسم النوع: يُعامل كألواح مركّبة بقلب PE قابل للاشتعال ويحتاج موافقة الإطفاء.","B1-12-2");return{st,r}}
+ if(m.g==="nc"){
+  add("ok","المادة غير قابلة للاشتعال: مسموحة كتكسية خارجية ولا تحتاج شهادات.","B1-12-1");
+  if(m.id==="alu_solid")r.push({s:"info",t:"تأكد في الموقع من أن حافة اللوح طبقة واحدة، لا طبقتان بينهما قلب. إذا تبيّن أنها مركّبة تُعد قابلة للاشتعال وتُطلب الشهادات.",c:"B1-12-2"});
+  if(m.id==="glass"&&num(b.floors)>1&&b.cavity!=="y")add("inc","تأكد من سد الفراغ بين البلاطة والواجهة الزجاجية بنظام مختبر.","B5-FS-CW");
+  return{st,r}}
+ if(m.g==="comb"){
+  if(x.proj)add("vio","بروز إنشائي من مادة قابلة للاشتعال — ممنوع.","B1-PROJ-2");
+  const fr=(x.std==="EN13501"&&/^(A1|A2|B)$/.test(cls))||(x.std==="E84"&&cls==="A");
+  if(fr)add("app","له شهادة مقاومة ("+esc(x.std)+" "+esc(cls)+")، ويبقى بحاجة إلى موافقة الإطفاء واعتمادها للمبنى.","B1-12-2");
+  else add("app","مادة قابلة للاشتعال: يجب الحصول على موافقة الإطفاء واعتمادها لهذا المبنى.","B1-12-2");
+  if(!x.std)add("inc","مادة قابلة للاشتعال: اطلب الشهادات — "+CERTQ(m)+".","B5-1/1/1");
+  if(m.id==="fabric"||m.id==="sign")add("info",b.ibc!=="n"?"لا يوجد لها بند صريح في الكود الكويتي، ويغطيها IBC "+(m.id==="fabric"?"3105":"H107")+" (أدناه).":"لا يوجد لها بند صريح في الكود، والقرار للمسؤول.","GAP");
+  if(b.approval==="y")r.push({s:"ok",t:"لدى صاحب المبنى موافقة الإطفاء على مواد التكسيات.",c:"B5-1/1/3"});
+  return{st,r}}
+ /* g=cert */
+ if(m.f==="acp"&&!x.std&&x.core==="dark")add("app","قلب اللوح غامق في الموقع: غالبًا PE قابل للاشتعال، ويحتاج موافقة الإطفاء وشهادة.","B1-12-2");
+ if(!x.std||!cls){add("inc","لا توجد شهادة. المطلوب: "+(m.f==="eifs"?"ASTM E84 فئة A لكل مكوّن + NFPA 268":"EN 13501-1 بدرجة A1 أو A2")+" من مختبر مسجل لدى الإطفاء.",m.f==="eifs"?"B5-1/2/3":"B5-1/2/1")}
+ else if(m.f==="eifs"){
+  if(x.std!=="E84")add("inc","أنظمة العزل الخارجي تُفحص بـ ASTM E84 لكل مكوّن + NFPA 268.","B5-1/2/3");
+  else if(cls==="A")add("ok","ASTM E84 فئة A — مطابق للاختبار الأول (تأكد من أنها لكل مكوّن ومن وجود NFPA 268).","B5-1/2/3");
+  else add("vio","ASTM E84 فئة "+esc(cls)+" — أقل من A المطلوبة.","B5-1/2/3");
+ }else{
+  if(x.std==="EN13501"){
+   if(cls==="A1"||cls==="A2")add("ok","EN 13501-1 درجة "+esc(cls)+" — ناجح في الاختبار الأول.",m.f==="acp"?"B5-1/2/1":"B5-1/1/1");
+   else if(cls==="B")add("app","درجة B تُقبل حسب نوع المبنى ودرجة الخطورة بعد موافقة قوة الإطفاء.","B5-1/2/1");
+   else add("vio","درجة "+esc(cls)+" — غير ناجحة (المطلوب A1 أو A2). المادة تُعامل كقابلة للاشتعال.","B5-1/2/1");
+  }else if(x.std==="E84"){
+   if(m.f==="acp")add("inc","ألواح ACP/MCM يجب أن تُفحص حسب EN 13501-1، لا ASTM E84.","B5-1/2/1");
+   else if(cls==="A")add("app","ASTM E84 فئة A — مبطئ للهب، يحتاج تقييم وموافقة.","B5-1/1/1");
+   else add("vio","ASTM E84 فئة "+esc(cls)+" — قابلة للاشتعال.","B1-12-2");
+  }else add("inc","المواصفة غير معروفة — يرجع للمختبر والقسم المختص.","B5-1/1/1");
+ }
+ if(x.lab==="n")add("vio","المختبر غير مسجل لدى قوة الإطفاء — الشهادة غير مقبولة.","B5-1/1/2");
+ else if(x.lab!=="y"&&x.std)add("inc","تأكد من أن المختبر مسجل لدى قوة الإطفاء.","B5-1/1/2");
+ if(x.stamp==="n")add("inc","الألواح في الموقع لا تحمل ختم المختبر أو علامته.","B5-1/4/3");
+ else if(x.stamp!=="y")add("inc","تحقق من وجود ختم أو علامة المختبر على الألواح.","B5-1/4/3");
+ if(tall){
+  if(!x.sys)add("inc","المبنى أعلى من 15 م: يجب نجاح النظام كاملًا في الاختبار الثاني ("+(m.f==="eifs"||m.f==="acp"?"BS 8414 أو NFPA 285 أو ISO 13785-2، أو ASTM E119 / EN 1364 للمقاوم":"اختبار نظام")+") + الكتالوجات وMSDS وطريقة التركيب.","B5-1/4/2");
+  else add("ok","المبنى أعلى من 15 م، والنظام ناجح في "+esc(x.sys)+".","B5-1/4/2");
+ }else if(H!==null)r.push({s:"ok",t:"المبنى 15 م أو أقل: يكفي الاختبار الأول للمنتج، مع التركيب حسب تعليمات المصنع.",c:"B5-1/4/1"});
+ if(x.proj&&RANK[st]>=RANK.app)add("vio","بروز إنشائي من مادة لم يثبت أنها غير قابلة للاشتعال.","B1-PROJ-2");
+ return{st,r}}
+
+const FOAMY={eifs:1,brick_slip:1,sandwich:1,foam_ins:1};
+const IBCT={fabric:[["NFPA701","NFPA 701"],["E84-25","ASTM E84 ≤ 25"],["NFPA286","NFPA 286"]],sign:[["D635","ASTM D635 لا يزيد عن 64 مم/د"]],hpl:[["E84-25","ASTM E84 ≤ 25 / دخان لا يزيد عن 450"]],acp:[["E84-25","ASTM E84 ≤ 25 / دخان لا يزيد عن 450"]],mcm:[["E84-25","ASTM E84 ≤ 25 / دخان لا يزيد عن 450"]],stone_comp:[["E84-25","ASTM E84 ≤ 25 / دخان لا يزيد عن 450"]],hc_panel:[["E84-25","ASTM E84 ≤ 25 / دخان لا يزيد عن 450"]],membrane:[["NFPA701","NFPA 701"],["E84-25","ASTM E84 ≤ 25"]]};
+const isComb=(x,m)=>{const c=(x.cls||"").toUpperCase();if(m.g==="comb")return true;if((m.id==="alu_q"||m.id==="panel_q")&&x.edge!=="solid")return true;if(m.f==="acp"&&m.g==="cert"&&!(x.std==="EN13501"&&/^(A1|A2|B)$/.test(c))&&x.core!=="light")return true;if(m.g!=="cert")return false;if(x.std==="EN13501"&&/^[C-F]$/.test(c))return true;if(x.std==="E84"&&/^[BC]$/.test(c))return true;return false};
+function ibcMat(x,b,e){const m=mat(x.m),H=num(b.h),F=num(b.fsd),add=(s,t,c)=>{e.r.push({s,t:"IBC: "+t,c});if(s!=="info"&&RANK[s]>RANK[e.st])e.st=s};
+ if(m.id==="fabric"){if(x.ibct)add("ok","غطاء المظلة يجتاز "+esc((IBCT.fabric.find(o=>o[0]===x.ibct)||[,x.ibct])[1])+".","IBC-3105");else add("inc","اطلب شهادة قماش المظلة: NFPA 701 أو ASTM E84 ≤ 25 أو NFPA 286، وتأكد من أن الإطار غير قابل للاحتراق.","IBC-3105");return}
+ if(m.id==="sign"){if(x.ibct==="D635")add("ok","بلاستيك اللوحة مفحوص ASTM D635 (لا يزيد عن 64 مم/دقيقة).","IBC-H107");else add("inc","اطلب نتيجة ASTM D635 لبلاستيك اللوحة (معدل احتراق لا يزيد عن 64 مم/دقيقة).","IBC-H107");if((num(x.area)||0)>18.6)add("info","وجه اللوحة البلاستيكي الواحد لا يزيد عن 18.6 م² — تأكد من مساحة كل وجه.","IBC-H107");return}
+ if(FOAMY[m.id]||(m.id==="sandwich")){if(m.id==="sandwich"&&x.foam==="n")return;
+  if(x.sys==="NFPA 285")add("ok","النظام مفحوص NFPA 285.","IBC-2603.5");else if(num(b.floors)===1)add("info","مبنى دور واحد: يُستثنى من NFPA 285، وتبقى بقية شروط العازل الرغوي.","IBC-2603.5");else add("inc",(m.id==="sandwich"&&x.foam!=="y"?"إذا قلب الألواح فوم (PU / PIR): ":"")+"العازل الرغوي يحتاج اختبار النظام NFPA 285 في أي ارتفاع، وحاجز حراري من الداخل، وE84 ≤ 25 لكل مكوّن.","IBC-2603.5");return}
+ if(m.id==="acp"||m.id==="mcm"||m.id==="stone_comp"||m.id==="hc_panel"){const okEN=x.std==="EN13501"&&/^(A1|A2)$/.test((x.cls||"").toUpperCase());
+  if(!okEN&&x.ibct!=="E84-25")add("inc","مطلوب مؤشر انتشار لهب لا يزيد عن 25 ودخان لا يزيد عن 450 (ASTM E84)، أو شهادة EN 13501-1 A1/A2 وهي أشد.","IBC-1406");
+  if(H!==null&&H>12.2&&H<=15&&x.sys!=="NFPA 285")add("inc","المبنى أعلى من 12.2 م: يطلب IBC اختبار النظام NFPA 285 (والكود الكويتي يطلبه فوق 15 م).","IBC-1406");return}
+ if(m.id==="hpl"){const fr=x.ibct==="E84-25";if(H!==null&&H>12.2){if(!(fr&&x.sys==="NFPA 285"))add("inc","فوق 12.2 م: HPL يحتاج E84 ≤ 25 ودخان لا يزيد عن 450 وحاجز حراري ونظام مفحوص NFPA 285.","IBC-1408")}else if(!fr)add("info","HPL بدون E84 ≤ 25 يُسمح حتى 12.2 م، وإذا مسافة الفصل 1.52 م أو أقل لا يتجاوز 10% من الجدار (محسوبة في النتيجة).","IBC-1408");return}
+ if(m.id==="frt_wood"){if(H!==null&&H>18.3)add("inc","الخشب المعالج ضد الحريق مسموح حتى 18.3 م فقط.","IBC-1405.1.1");return}
+ if(m.id==="membrane"){if(x.ibct)add("ok","الغشاء مفحوص "+(x.ibct==="NFPA701"?"NFPA 701":"ASTM E84 ≤ 25")+".","IBC-3105");else add("inc","اطلب شهادة الغشاء: NFPA 701 أو ASTM E84 ≤ 25.","IBC-3105")}
+ if(m.id==="pp_siding"){const F2=num(b.fsd);add(F2!==null&&F2<3.05?"vio":"info","ألواح البولي بروبيلين: يجب ألا تقل المسافة إلى المبنى المجاور عن 3.05 م.","IBC-1403")}
+ if(m.id==="pvc"||m.id==="grp"||m.id==="polycarb"){if(H!==null&&H>15.2)add("inc","البلاستيك كتكسية لا يُركب أعلى من 15.2 م — تأكد من ارتفاع المادة.","IBC-2605.2");if((num(x.area)||0)>27.9)add("info","القطعة الواحدة لا تزيد عن 27.9 م² مع فصل رأسي لا يقل عن 1.22 م بين القطع.","IBC-2605.2")}
+ if(m.id==="fibrecem"&&!x.std)add("info","الألواح الأسمنتية حسب ASTM C1186 النوع A.","IBC-1403");
+ if(m.g==="nc"&&["alu_solid","metal_solid","louver_metal","calsil","minwool"].includes(m.id))add("info","إثبات «غير قابل للاحتراق» يكون باختبار ASTM E136.","IBC-703.3");
+ if(isComb(x,m)){if(H!==null&&H>12.2)add("inc","تكسية قابلة للاشتعال: لا يُسمح بها أعلى من 12.2 م فوق الأرض — تأكد من ارتفاع المادة.","IBC-1405.1.1");
+  if(F!==null&&F<=1.52)add("inc","مسافة الفصل للحريق 1.52 م أو أقل: تلزم نتيجة NFPA 268 دون اشتعال مستمر.","IBC-1405.1.1.1");
+  if(x.proj){if(F!==null&&F<1.52)add("vio","بروز قابل للاشتعال ضمن 1.52 م من خط مسافة الفصل.","IBC-705.2");else add("inc","البروزات في مباني الإنشاء I و II تكون غير قابلة للاحتراق.","IBC-705.2")}}
+}
+function evalAll(b){
+ const items=b.mats.map(x=>({x,m:mat(x.m),...evalMat(x,b)}));
+ const g=[];let st=items.reduce((a,i)=>RANK[i.st]>RANK[a]?i.st:a,"ok");
+ const gadd=(s,t,c)=>{g.push({s,t,c});if(RANK[s]>RANK[st])st=s};
+ if(!b.mats.length)gadd("inc","لم تُضف أي مادة.","B1-DEF");
+ if(b.approval==="n"&&items.some(i=>i.m.g!=="nc"))gadd("inc","لا توجد موافقة مسبقة من الإطفاء على مواد التكسيات لهذا المشروع.","B5-1/1/3");
+ if(num(b.floors)>1&&b.cavity==="n")gadd("vio","الفراغ بين البلاطة والواجهة غير مسدود.","B1-EW-5");
+ else if(num(b.floors)>1&&b.cavity!=="y"&&items.some(i=>i.m.g!=="nc"||i.m.id==="glass"))gadd("inc","تحقق من سد الفراغ بين بلاطة كل دور والتكسية (ASTM E2307 / NFPA 285).","B5-FS-CW");
+ const sb=num(b.setback);
+ if(sb!==null){const col=b.hz==="high"?0:b.hz==="mid"?1:2;const T=sb<3?[3,2,1]:sb<=9?[2,1,1]:[0,0,0];
+  const hrs=T[col];g.push({s:"info",t:"الحائط الخارجي المطلوب حسب الارتداد ("+sb+" م): "+(hrs?("مقاوم للحريق "+hrs+" ساعة"):"غير قابل للاحتراق (0 ساعة)")+". تأكد من أن التكسية لا تضعف ذلك.",c:"B1-EW-T"});
+  if(sb>9&&items.some(i=>i.m.g==="comb"))gadd("app","حتى مع ارتداد أكثر من 9 م، يجب ألا يكون الحائط قابلًا للاشتعال.","B1-EW-3")}
+ if(b.hz==="high")g.push({s:"info",t:"مبنى خطورة عالية: الجدران الخارجية مقاومة 3 ساعات بغض النظر عن الارتداد.",c:"B1-EW-4"});
+ if(b.ibc!=="n"){const F=num(b.fsd),T=num(b.facade);const combA=items.filter(i=>isComb(i.x,i.m)&&i.m.id!=="fabric"&&i.m.id!=="sign").reduce((a,i)=>a+(num(i.x.area)||0),0);
+  if(combA>0){const pc=T?Math.round(combA/T*1000)/10:null;
+   if(F===null)gadd("inc","IBC: التكسيات القابلة للاشتعال "+combA.toFixed(1)+" م²"+(pc!==null?" ("+pc+"% من الواجهات)":"")+". حدد مسافة الفصل للحريق لتطبيق حد الـ 10%.","IBC-1405.1.1");
+   else if(F<=1.52&&Array.isArray(b.elev)&&b.elev.length&&items.some(i=>i.x.byElev)){const bad=[],okk=[];b.elev.forEach(e=>{const ca=items.filter(i=>isComb(i.x,i.m)&&i.m.id!=="fabric"&&i.m.id!=="sign").reduce((a,i)=>a+((i.x.byElev&&num(i.x.byElev[e.name]))||0),0);if(!e.gross)return;const q=Math.round(ca/e.gross*1000)/10;(q>10?bad:okk).push(e.name+": "+q+"%")});if(bad.length)gadd("vio","IBC: التكسيات القابلة للاشتعال أكثر من 10% في: "+bad.join("، ")+" (مسافة فصل 1.52 م أو أقل).","IBC-1405.1.1");else g.push({s:"ok",t:"IBC: كل واجهة ضمن حد 10% — "+okk.join("، "),c:"IBC-1405.1.1"})}
+   else if(F<=1.52){if(pc===null)gadd("inc","IBC: مسافة الفصل 1.52 م أو أقل: أدخل مساحة الواجهات لحساب نسبة الـ 10%.","IBC-1405.1.1");else if(pc>10)gadd("vio","IBC: التكسيات القابلة للاشتعال "+pc+"% من الواجهات — أكثر من 10% مع مسافة فصل 1.52 م أو أقل (تُحسب لكل جدار).","IBC-1405.1.1");else g.push({s:"ok",t:"IBC: التكسيات القابلة للاشتعال "+pc+"% — ضمن حد 10%.",c:"IBC-1405.1.1"})}
+   else g.push({s:"info",t:"IBC: مسافة الفصل أكثر من 1.52 م، فلا يُطبق حد الـ 10% (تبقى شروط الارتفاع وNFPA 268).",c:"IBC-1405.1.1"});
+   g.push({s:"info",t:"IBC: التكسية القابلة للاشتعال المركبة على إطار: فراغ خلفها لا يزيد عن 41 مم وموانع حريق كل 6.1 م.",c:"IBC-1405.1.3"})}
+  if(num(b.h)>12.2)g.push({s:"info",t:"IBC: المبنى أعلى من 12.2 م — إذا خلف التكسية حاجز مائي قابل للاشتعال يلزم NFPA 285.",c:"IBC-1402.5"})}
+ const tot=num(b.facade),sum=k=>items.filter(i=>i.m.g===k).reduce((a,i)=>a+(num(i.x.area)||0),0);
+ const areas={nc:sum("nc"),cert:sum("cert"),comb:sum("comb"),ask:sum("ask")};
+ const known=areas.nc+areas.cert+areas.comb+areas.ask;
+ return{items,g,st,areas,tot:tot||known}}
+
+
+/* ======================= التحليل الذكي (صور + مخطط) ======================= */
+const SAMPLE=null,AI={files:[],docs:[]},aiCard=()=>"";
+/* ======================= الواجهة ======================= */
+const app=document.getElementById("app"),bar=document.getElementById("bar"),barin=document.getElementById("barin"),sheet=document.getElementById("sheet");
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const chip=s=>`<span class="chip s-${s}">${SN[s]}</span>`;
+const cite=c=>C[c]?`<button class="cite" data-cl="${c}" style="background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted">${esc(C[c].b)} · ${esc(C[c].p)}</button>`:"";
+const clink=(c,l)=>`<button type="button" class="clink" data-cl="${c}" aria-label="اقرأ نص ${esc(l)}">${esc(l)} ؟</button>`;
+function seg(field,opts,val,scope){return`<div class="seg">${opts.map(([v,l])=>`<button type="button" data-seg="${field}" data-v="${v}" data-scope="${scope||""}" aria-pressed="${val===v}">${l}</button>`).join("")}</div>`}
+
+function render(){
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===S.tab));
+ bar.hidden=true;
+ if(S.tab==="lib")return renderLib();
+ if(S.tab==="code")return renderCode();
+ if(!cur())return renderList();
+ if(S.step<=1)renderStep1();else if(S.step===2)renderStep2();else renderStep3();
+}
+
+function renderList(){
+ app.innerHTML=`<h1>الفحوصات</h1><p class="mute" style="margin:0 0 14px">نموذج توضيحي للعرض: لا يحفظ أي بيانات.</p>
+ <button class="btn pri full" data-act="new">+ فحص جديد</button>
+ <div class="grp">مثال توضيحي</div>
+ <div class="list"><button class="row" data-open="example"><span><b>${esc(EX.name)}</b><br><span class="mute">غيّر أي معلومة، ويتغير الحكم مباشرة</span></span>${chip(evalAll(EX).st)}</button></div>
+ <div class="grp">فحوصاتي (${S.list.length})</div>
+ <div class="list">${S.list.length?S.list.slice().reverse().map(i=>{const e=evalAll(i);return`<div style="display:flex;gap:6px;align-items:stretch"><button class="row" style="flex:1" data-open="${i.id}"><span><b>${esc(i.name||"بدون اسم")}</b><br><span class="mute">${esc(i.date)} · ${i.mats.length} مواد</span></span>${chip(e.st)}</button><button class="btn sm" style="margin-bottom:8px;color:var(--red);min-width:64px" data-delinsp="${i.id}" aria-label="حذف ${esc(i.name||"الفحص")}">حذف</button></div>`}).join(""):`<div class="card mute">لا توجد فحوصات.</div>`}</div>
+ `;
+}
+
+const isF=b=>b&&b.mode==="files";
+function stepsBar(n){const b=cur(),f=isF(b),tot=f?4:3,k=f?n+1:n;return`<div class="steps">${Array.from({length:tot},(_,i)=>`<span class="${i<k?"on":""}"></span>`).join("")}</div>`}
+function stepLbl(n){const b=cur(),f=isF(b);return`الخطوة ${f?n+1:n} من ${f?4:3}`}
+function navBar(back,next,nextLbl){bar.hidden=false;barin.innerHTML=`<button class="btn" data-act="${back}">${back==="home"?"القائمة":"رجوع"}</button><button class="btn pri" style="flex:1" data-act="${next}">${nextLbl}</button>`}
+
+function renderStep1(){const b=cur();
+ app.innerHTML=`${stepsBar(1)}<h1>بيانات المبنى</h1><p class="mute" style="margin:0 0 12px">${stepLbl(1)}</p>
+ <div class="card">
+ <label class="f">اسم المشروع / المحل<input data-f="name" value="${esc(b.name)}" placeholder="مثلاً: مطعم … — قطعة …"></label>
+ <label class="f">الاستغلال<select data-f="use">${["تجاري","تجمعات (مطاعم، قاعات)","إداري","سكني","تعليمي","رعاية صحية","صناعي / مخازن","أخرى"].map(u=>`<option ${b.use===u?"selected":""}>${u}</option>`).join("")}</select></label>
+ <div class="flab">عمود الخطورة في جدول الحوائط الخارجية ${clink("B1-EW-T","جدول 2-5")}</div>
+ ${seg("hz",[["high","خطورة عالية"],["mid","متاجر / مصانع متوسطة"],["other","باقي الاستغلالات"]],b.hz)}
+ <div class="g2"><label class="f">ارتفاع المبنى (م)<input inputmode="decimal" data-f="h" value="${esc(b.h)}" placeholder="مثلاً 11"></label>
+ <label class="f">عدد الأدوار<input inputmode="numeric" data-f="floors" value="${esc(b.floors)}" placeholder="مثلاً 2"></label></div>
+ <div class="g2"><label class="f">أقرب ارتداد لمبنى (م)<input inputmode="decimal" data-f="setback" value="${esc(b.setback)}" placeholder="اختياري"></label>
+ <label class="f">مساحة الواجهات الكلية (م²)<input inputmode="decimal" data-f="facade" value="${esc(b.facade)}" placeholder="اختياري"></label></div>
+ <div id="hnote">${hNote(b)}</div>
+ </div>
+ <div class="card"><div class="flab">اشتراطات IBC 2021 المكمّلة ${clink("IBC-1405.1.1","IBC")}</div>${seg("ibc",[["y","مفعّلة"],["n","الكود الكويتي بس"]],b.ibc||"y")}
+ ${b.ibc!=="n"?`<label class="f">مسافة الفصل للحريق FSD (م) — من الواجهة لحد القسيمة أو منتصف الشارع<input inputmode="decimal" data-f="fsd" value="${esc(b.fsd||"")}" placeholder="مثلاً 1.5"></label><p class="note" style="margin:-4px 0 0">تُستخدم لحد الـ 10% (1.52 م أو أقل) وللبروزات. ${clink("IBC-705.2","البروزات")}</p>`:""}</div>
+ <div class="card"><div class="f" style="margin-bottom:4px">رشاشات مياه تلقائية بالمبنى</div>${seg("spr",[["y","نعم"],["n","لا"],["?","غير معلوم"]],b.spr)}
+ <div class="flab">موافقة الإطفاء المسبقة على مواد التكسيات ${clink("B5-1/1/3","بند 1/1/3")}</div>${seg("approval",[["y","موجودة"],["n","لا يوجد"],["?","غير معلوم"]],b.approval)}
+ <div class="flab">الفراغ بين البلاطة والتكسية مسدود بمواد مانعة للحريق ${clink("B1-EW-5","البند")}</div>${seg("cavity",[["y","نعم"],["n","لا"],["?","غير واضح"]],b.cavity)}
+ </div>`;
+ navBar(isF(b)?"to0":"home","to2","التالي: المواد");
+}
+function hNote(b){const H=num(b.h);if(H===null)return"";return`<p class="why" style="margin:0">${H>15?"المبنى أعلى من 15 م: تلزم شهادة اختبار النظام كاملًا لكل تكسية مركّبة.":"المبنى 15 م أو أقل: يكفي اختبار كل منتج بشكل منفرد (الاختبار الأول)."} ${cite(H>15?"B5-1/4/2":"B5-1/4/1")}</p>`}
+
+function renderStep2(){const b=cur();
+ app.innerHTML=`${stepsBar(2)}<h1>المواد والشهادات</h1><p class="mute" style="margin:0 0 12px">${stepLbl(2)} · ${b.mats.length} مواد</p>
+ ${b.mats.map(x=>matCard(x,b)).join("")||`<div class="card mute">أضف أول مادة في الواجهة أو المخطط.</div>`}
+ <button class="btn full" data-act="addmat">+ أضف مادة</button>`;
+ navBar("to1","to3","عرض النتيجة");
+}
+const ALUISH=id=>["alu_q","panel_q","acp","mcm","hc_panel","alu_solid"].includes(id);
+function aluSuggest(x){if(x.edge==="solid")return["alu_solid","صفائح ألمنيوم مصمتة"];if(x.edge==="honey")return["hc_panel","ألواح Honeycomb"];if(x.edge==="comp")return["acp","ACP مركّب"+(x.core==="dark"?" — القلب غامق: غالبًا PE قابل للاشتعال":x.core==="light"?" — القلب فاتح/معدني: محتمل FR أو A2 (يحتاج شهادة)":"")];
+ if(x.thk==="lt3"&&x.sound==="ring")return["alu_solid","غالبًا صفائح مصمتة (رقيقة ورنينها معدني)"];if(x.thk==="gt6")return["hc_panel","غالبًا Honeycomb (سماكة كبيرة)"];return null}
+function aluID(x,m){if(!ALUISH(m.id)||(m.id!=="alu_q"&&m.id!=="panel_q"&&x.std))return"";const sg=aluSuggest(x),open=m.id==="alu_q"||m.id==="panel_q";
+ return`<details class="why" style="margin-top:10px;border:1px solid var(--line)" ${open?"open":""}><summary>التعرف على الألمنيوم في الموقع (بدون شهادات)</summary>
+ <div class="f" style="margin:6px 0 4px">حافة اللوح أو مقطعه (عند القص أو الفتحات أو نهاية الكوبنج)</div>${seg("edge",[["solid","طبقة واحدة"],["comp","طبقتان بينهما قلب"],["honey","خلايا سداسية"],["","غير واضح"]],x.edge||"",x.id)}
+ ${x.edge==="comp"?`<div class="f" style="margin-bottom:4px">لون القلب</div>${seg("core",[["dark","أسود / رمادي غامق"],["light","أبيض / رمادي فاتح"],["","غير واضح"]],x.core||"",x.id)}`:""}
+ <div class="f" style="margin-bottom:4px">السماكة التقريبية</div>${seg("thk",[["lt3","أقل من 3 مم"],["3to6","3 إلى 6 مم"],["gt6","أكثر من 6 مم"]],x.thk||"",x.id)}
+ <div class="f" style="margin-bottom:4px">صوت الطرق</div>${seg("sound",[["ring","رنين معدني"],["dull","مكتوم"],["","لم يُجرّب"]],x.sound||"",x.id)}
+ ${sg?`<div style="background:var(--card);border-radius:10px;padding:8px 10px;font-size:14px"><b>الاقتراح:</b> ${esc(sg[1])}${sg[0]!==m.id?` <button type="button" class="btn sm" data-retype="${sg[0]}" style="min-height:36px;margin-inline-start:6px">اعتماد</button>`:""}</div>`:`<p class="note" style="margin:0">أجب عن الأسئلة ليظهر الاقتراح.</p>`}
+ <p class="note">إذا كان مصمتًا: غير قابل للاشتعال ولا يحتاج شهادات. إذا كان مركّبًا أو لم يُحسم: يُعامل كقلب PE قابل للاشتعال، وتُطلب شهادة EN 13501-1 من مختبر مسجل.</p></details>`}
+function matCard(x,b){const m=mat(x.m),e=evalMat(x,b),isC=m.g==="cert",isComb=m.g==="comb";
+ const showCert=isC||isComb||m.g==="ask";
+ return`<article class="card" data-mid="${x.id}">
+ <div class="mhead"><div><div class="mname">${esc(x.label||m.n)}</div><div class="mute">${esc(m.n)} · ${GN[m.g]}</div></div>${chip(e.st)}</div>
+ ${certRule(m)}
+ <div class="g2" style="margin-top:10px"><label class="f">المساحة (م²)<input inputmode="decimal" data-mf="area" value="${esc(x.area)}"></label>
+ <label class="f">الوصف / الموقع<input data-mf="label" value="${esc(x.label)}" placeholder="${esc(m.n)}"></label></div>
+ ${aluID(x,m)}
+ ${m.g==="ask"?`<div class="f" style="margin-bottom:4px">حدد النوع</div><div class="seg">${(m.id==="alu_q"?[["alu_solid","مصمت"],["acp","ACP"],["hc_panel","Honeycomb"]]:m.id==="panel_q"?[["alu_solid","ألمنيوم مصمت"],["metal_solid","معدن مصمت"],["acp","ACP"],["hpl","HPL"]]:m.id==="brick_q"?[["brick","طابوق حقيقي"],["brick_slip","شرائح على عازل"]]:[["acp","ACP"],["hpl","HPL"],["eifs","EIFS"]]).map(([v,l])=>`<button type="button" data-retype="${v}">${l}</button>`).join("")}</div>`:""}
+ <div class="f" style="margin-bottom:4px">هل هي بروز إنشائي من الواجهة؟</div>${seg("proj",[["1","نعم"],["0","لا"]],x.proj?"1":"0",x.id)}
+ ${showCert?`<div class="g2"><label class="f">المواصفة<select data-mf="std"><option value="">بدون شهادة</option><option value="EN13501" ${x.std==="EN13501"?"selected":""}>EN 13501-1</option><option value="E84" ${x.std==="E84"?"selected":""}>ASTM E84</option><option value="other" ${x.std==="other"?"selected":""}>أخرى</option></select></label>
+ <label class="f">الدرجة<select data-mf="cls"><option value="">—</option>${(x.std==="E84"?["A","B","C"]:["A1","A2","B","C","D","E","F"]).map(c=>`<option ${x.cls===c?"selected":""}>${c}</option>`).join("")}</select></label></div>
+ ${isC?`<div class="f" style="margin-bottom:4px">المختبر مسجل لدى الإطفاء؟</div>${seg("lab",[["y","نعم"],["n","لا"],["?","غير معلوم"]],x.lab,x.id)}
+ <div class="f" style="margin-bottom:4px">ختم المختبر أو علامته على الألواح في الموقع؟</div>${seg("stamp",[["y","موجود"],["n","لا يوجد"],["?","غير واضح"]],x.stamp,x.id)}
+ ${num(b.h)>15?`<label class="f">اختبار النظام كامل (للمباني فوق 15 م)<select data-mf="sys"><option value="">لا يوجد</option>${["BS 8414","NFPA 285","ISO 13785-2","ASTM E119","EN 1364-3/4"].map(s=>`<option ${x.sys===s?"selected":""}>${s}</option>`).join("")}</select></label>`:""}`:""}`:""}
+ ${b.ibc!=="n"&&IBCT[m.id]?`<label class="f">شهادة IBC${m.id==="fabric"?" لغطاء المظلة":m.id==="sign"?" لبلاستيك اللوحة":""}<select data-mf="ibct"><option value="">لا يوجد</option>${IBCT[m.id].map(([v,l])=>`<option value="${v}" ${x.ibct===v?"selected":""}>${l}</option>`).join("")}</select></label>`:""}
+ ${b.ibc!=="n"&&m.id==="sandwich"?`<div class="f" style="margin-bottom:4px">قلب الألواح</div>${seg("foam",[["y","فوم PU / PIR"],["n","صوف صخري"],["?","غير معلوم"]],x.foam,x.id)}`:""}
+ ${(b.ibc!=="n"&&(FOAMY[m.id]||m.id==="hpl"||((m.id==="acp"||m.id==="mcm"||m.id==="stone_comp"||m.id==="hc_panel")&&num(b.h)>12.2))&&!(num(b.h)>15))?`<label class="f">اختبار النظام (IBC)<select data-mf="sys"><option value="">لا يوجد</option>${["NFPA 285","BS 8414","ISO 13785-2"].map(s=>`<option ${x.sys===s?"selected":""}>${s}</option>`).join("")}</select></label>`:""}
+ <label class="btn sm" style="margin-top:4px;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> صورة (المادة / الشهادة / الختم)<input type="file" accept="image/*" capture="environment" data-photo="${x.id}" hidden></label>
+ ${x.photos.length?`<div class="thumbs">${x.photos.map((p,i)=>`<img src="${p}" alt="صورة ${i+1} للمادة">`).join("")}</div>`:""}
+ <details ${e.st!=="ok"?"open":""}><summary>سبب الحكم (${e.r.length})</summary><div class="why"><ul>${e.r.map(r=>`<li><span class="chip s-${r.s}" style="font-size:11px">${SN[r.s]}</span> ${r.t} ${cite(r.c)}</li>`).join("")}</ul><div class="note">${esc(m.k)}</div></div></details>
+ <button class="btn sm" data-del="${x.id}" style="margin-top:8px;color:var(--red)">حذف المادة</button>
+ </article>`}
+
+function renderStep3(){const b=cur(),E=evalAll(b),T=E.tot||1;
+ const col={ok:"var(--grn)",app:"var(--blu)",inc:"var(--amb)",vio:"var(--red)",info:"var(--ink)"}[E.st];
+ const pct=v=>Math.round(v/T*1000)/10;
+ const needs=[];E.items.forEach(i=>i.r.forEach(r=>{if(r.s==="inc"||r.s==="vio")needs.push(`${esc(i.x.label||i.m.n)}: ${r.t}`)}));E.g.forEach(r=>{if(r.s==="inc"||r.s==="vio")needs.push(r.t)});
+ const cites=[...new Set([...E.items.flatMap(i=>i.r.map(r=>r.c)),...E.g.map(r=>r.c)])].filter(c=>C[c]);
+ app.innerHTML=`${stepsBar(3)}<h1>النتيجة</h1><p class="mute" style="margin:0 0 12px">${esc(b.name||"بدون اسم")} · ${esc(b.date)}</p>
+ <div class="card"><div class="stamp" style="color:${col}"><span class="mute" style="color:inherit">الحكم المبدئي</span><b>${SN[E.st]}</b></div>
+ <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:12px">${["ok","app","inc","vio"].map(s=>`<div class="chip s-${s}" style="white-space:normal;padding:6px 2px"><b style="font-size:18px;display:block">${E.items.filter(i=>i.st===s).length}</b>${SN[s]}</div>`).join("")}</div></div>
+ <div class="card"><h2>توزيع المساحات</h2>
+ <div class="meter" role="img" aria-label="توزيع مساحات المواد">${["nc","cert","comb","ask"].map(k=>`<i style="width:${pct(E.areas[k])}%;background:${{nc:"var(--grn)",cert:"var(--blu)",comb:"var(--red)",ask:"var(--amb)"}[k]}"></i>`).join("")}</div>
+ <div style="margin-top:8px;font-size:14px">${["nc","cert","comb","ask"].map(k=>`<div style="display:flex;justify-content:space-between"><span>${GN[k]}</span><span><bdi>${E.areas[k].toFixed(1)}</bdi> م² · <bdi>${pct(E.areas[k])}%</bdi></span></div>`).join("")}</div>
+ <p class="note">${b.ibc!=="n"?`الكود الكويتي لا يحدد نسبة للتكسيات القابلة للاشتعال، ويحدها IBC بـ 10% من كل جدار إذا مسافة الفصل للحريق 1.52 م أو أقل. ${cite("IBC-1405.1.1")}`:`النسبة للعلم فقط، والكود لا يحدد نسبة للتكسيات القابلة للاشتعال. ${cite("GAP")}`}</p></div>
+ ${needs.length?`<div class="card"><h2>المطلوب من المقاول / المالك</h2><ul style="margin:0;padding:0 18px 0 0;font-size:14px;line-height:1.8">${needs.map(n=>`<li>${n}</li>`).join("")}</ul></div>`:""}
+ ${E.g.some(r=>r.s==="info"||r.s==="app")?`<div class="card"><h2>ملاحظات على المبنى</h2><div class="why"><ul>${E.g.filter(r=>r.s==="info"||r.s==="app").map(r=>`<li><span class="chip s-${r.s}" style="font-size:11px">${SN[r.s]}</span> ${r.t} ${cite(r.c)}</li>`).join("")}</ul></div></div>`:""}
+ <div class="card"><h2>المواد</h2>${E.items.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(i.x.label||i.m.n)}<br><span class="mute"><bdi>${esc(i.x.area||"—")}</bdi> م²</span></span>${chip(i.st)}</div>`).join("")}</div>
+ <div class="card"><h2>البنود المستند عليها</h2>${cites.map(c=>`<div style="padding:6px 0;font-size:14px">${cite(c)} — ${esc(C[c].t)}</div>`).join("")}</div>
+ <div class="card"><h2>قرار المفتش</h2>${seg("decision",[["مطابق","مطابق"],["استكمال","استكمال"],["مخالف","مخالف"]],b.decision)}
+ <label class="f">ملاحظة (خصوصاً إذا خالفت اقتراح النظام)<textarea rows="3" data-f="note">${esc(b.note)}</textarea></label>
+ <button class="btn full" data-act="copy">نسخ التقرير كنص</button></div>`;
+ navBar("to2","home","الرجوع إلى القائمة");
+}
+
+function reportText(){const b=cur(),E=evalAll(b);const L=[];
+ L.push("تقرير فحص التكسيات الخارجية — قطاع الوقاية");L.push("المشروع: "+(b.name||"—")+" | التاريخ: "+b.date);
+ L.push("الاستغلال: "+b.use+" | الارتفاع: "+(b.h||"—")+" م | الأدوار: "+(b.floors||"—"));
+ L.push("الحكم المبدئي: "+SN[E.st]+(b.decision?" | قرار المفتش: "+b.decision:""));L.push("");L.push("المواد:");
+ E.items.forEach(i=>{L.push("• "+(i.x.label||i.m.n)+" ("+(i.x.area||"—")+" م²) — "+SN[i.st]);i.r.filter(r=>r.s!=="ok").forEach(r=>L.push("   - "+r.t.replace(/<[^>]+>/g,"")+" ["+(C[r.c]?C[r.c].b+" "+C[r.c].p:"")+"]"))});
+ E.g.forEach(r=>L.push("• "+r.t+" ["+(C[r.c]?C[r.c].b+" "+C[r.c].p:"")+"]"));
+ if(b.note)L.push("","ملاحظة المفتش: "+b.note);return L.join("\n")}
+
+function renderLib(){
+ app.innerHTML=`<h1>مكتبة المواد</h1><p class="mute" style="margin:0 0 12px">${M.length} مادة. التصنيف هنا مرجع فني للتسهيل، والحكم النهائي بالشهادة والبند.</p>
+ <div class="card"><h2 style="margin-top:0">القاعدة</h2><div class="crule ok"><b>غير قابلة للاشتعال</b> — لا تحتاج شهادات.</div><div class="crule req"><b>قابلة للاشتعال، أو لم يثبت أنها غير قابلة</b> — اطلب الشهادات.</div><div class="crule ask"><b>النوع غير مؤكد</b> — تُعامل كقابلة للاشتعال حتى يُحدد.</div></div>
+ <details class="card" open><summary>التفريق بين المصمت والمركّب في الموقع</summary><ul style="margin:6px 0 0;padding:0 18px 0 0;font-size:14px;line-height:1.8">
+<li><b>حافة اللوح:</b> المصمت طبقة معدن واحدة. المركّب (ACP / MCM) طبقتا معدن رقيقتان بينهما قلب أسود أو رمادي أو أبيض. والـ Honeycomb خلايا سداسية.</li>
+<li><b>السماكة:</b> صفائح الألمنيوم المصمتة عادة 2–4 مم. الـ ACP عادة 3–6 مم، والـ Honeycomb من 10 مم وفوق.</li>
+<li><b>الطرق:</b> المصمت له رنين معدني، والمركّب صوته مكتوم.</li>
+<li><b>المغناطيس:</b> ينجذب إلى الحديد، ولا ينجذب إلى الألمنيوم والزنك والنحاس.</li>
+<li><b>الثقوب والقص:</b> عند وجود لوح مقصوص أو فتحة تكييف أو إنارة يُفحص المقطع.</li>
+<li><b>الطابوق:</b> الحقيقي سماكته 6 سم أو أكثر ومبني بمونة. الشرائح 1–2 سم ملصقة، وغالبًا تحتها عازل فوم (يظهر عند الزوايا والفتحات).</li>
+<li><b>الملفات:</b> ورقة بيانات المنتج (Data Sheet) وملف اعتماد المواد هما المرجع، وشكل المادة في الموقع للتأكد فقط.</li></ul></details>
+ ${["nc","cert","comb","ask"].map(g=>`<div class="grp" style="font-size:15px;color:var(--ink)">${GN[g]} (${M.filter(m=>m.g===g).length})</div>${Object.keys(SG).filter(s=>M.some(m=>m.g===g&&m.s===s)).map(s=>`<div class="grp">${SG[s]}</div>${M.filter(m=>m.g===g&&m.s===s).map(m=>`<div class="card" style="padding:12px"><b>${esc(m.n)}</b><div class="mute">${esc(m.i)}</div><div style="font-size:14px;margin-top:4px">${esc(m.k)}</div></div>`).join("")}`).join("")}`).join("")}`}
+function renderCode(){
+ app.innerHTML=`<h1>بنود الكود</h1><p class="mute" style="margin:0 0 12px">كودات قوة الإطفاء 2020 (الكتب 01 و05 و06): رقم «ص» هو صفحة الـ PDF والرقم بين القوسين هو المطبوع. ثم اشتراطات IBC 2021 المكمّلة (ملخصة ومترجمة): الرقم هو صفحة الكتاب.</p>
+ ${Object.entries(C).map(([k,c])=>`<div class="card clause" id="cl-${k.replace(/[^A-Za-z0-9-]/g,"-")}"><b class="id">${esc(c.b)} · ${esc(c.p)}</b><b>${esc(c.t)}</b><div>${esc(c.x)}</div></div>`).join("")}`}
+
+function openSheet(html){sheet.innerHTML=`<div class="sheet" data-close="1"><div role="dialog" aria-modal="true">${html}<button class="btn full" data-close="1" style="margin-top:10px">إغلاق</button></div></div>`}
+function pickMat(){openSheet(`<h2>أضف مادة</h2><input id="q" placeholder="ابحث: ACP، طابوق، قماش…" aria-label="بحث المواد"><div id="pl"></div>`);
+ const q=document.getElementById("q"),pl=document.getElementById("pl");
+ const draw=()=>{const t=q.value.trim();pl.innerHTML=["ask","nc","cert","comb"].map(g=>{const xs=M.filter(m=>m.g===g&&(!t||m.n.includes(t)||m.id.includes(t.toLowerCase())));return xs.length?`<div class="grp">${GN[g]}</div>`+xs.map(m=>`<button class="pick" data-pick="${m.id}"><b>${esc(m.n)}</b><br><span class="mute">${esc(m.i)}</span></button>`).join(""):""}).join("")};
+ q.addEventListener("input",draw);draw()}
+
+/* ======================= الأحداث ======================= */
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(!t)return;S.tab=t.dataset.tab;if(S.tab!=="list")S.cur=S.cur;render();scrollTo(0,0)});
+document.body.addEventListener("click",e=>{
+ const t=e.target.closest("button,[data-close]");if(!t)return;
+ if(t.dataset.close&&(e.target===t||t.tagName==="BUTTON")){sheet.innerHTML="";return}
+ if(t.dataset.cl){const c=C[t.dataset.cl];openSheet(`<div class="clause"><b class="id">${esc(c.b)} · ${esc(c.p)}</b><h2>${esc(c.t)}</h2><p><b>نص البند:</b> ${esc(c.x)}</p>${c.s?`<p style="background:var(--blubg);border-radius:10px;padding:10px 12px"><b>الشرح:</b> ${esc(c.s)}</p>`:""}</div>`);return}
+ const a=t.dataset.act;
+ if(a==="new"||a==="home"){AI.files=[];AI.docs=[]}
+ if(a==="new"){const n=newInsp("manual");S.list.push(n);S.cur=n.id;S.step=1;render();scrollTo(0,0);return}
+ if(t.dataset.delinsp){const x=S.list.find(i=>i.id===t.dataset.delinsp);if(!x)return;openSheet(`<h2>حذف الفحص؟</h2><p>«${esc(x.name||"بدون اسم")}» (${esc(x.date)}) سيُحذف.</p><button class="btn pri full" data-delyes="${x.id}">نعم، احذفه</button>`);return}
+ if(t.dataset.delyes){S.list=S.list.filter(i=>i.id!==t.dataset.delyes);save();sheet.innerHTML="";render();toast("حُذف الفحص");return}
+ if(RO()&&(t.dataset.seg||t.dataset.retype||t.dataset.del||t.dataset.pick||t.dataset.aidel||["addmat","runai","aiadd","aibld"].includes(a)))return;
+ if(a==="home"){S.cur=null;S.step=1;save();render();scrollTo(0,0);return}
+ if(a&&/^to[0123]$/.test(a)){S.step=+a[2];save();render();scrollTo(0,0);return}
+ if(a==="addmat"){pickMat();return}
+ if(a==="copy"){const txt=reportText();try{navigator.clipboard.writeText(txt).then(()=>toast("نُسخ التقرير"),()=>showText(txt))}catch(err){showText(txt)}return}
+ if(t.dataset.open){AI.files=[];AI.docs=[];S.cur=t.dataset.open;S.step=t.dataset.open==="example"?1:3;render();scrollTo(0,0);return}
+ if(t.dataset.pick){const b=cur();b.mats.push(newMat(t.dataset.pick));sheet.innerHTML="";save();render();setTimeout(()=>{const l=app.querySelectorAll("article");l[l.length-1]?.scrollIntoView({block:"start"})},30);return}
+ if(t.dataset.retype){const card=t.closest("[data-mid]"),b=cur(),x=b.mats.find(m=>m.id===card.dataset.mid);x.m=t.dataset.retype;save();render();return}
+ if(t.dataset.del){const b=cur();b.mats=b.mats.filter(m=>m.id!==t.dataset.del);save();render();toast("حُذفت المادة");return}
+ if(t.dataset.seg){const b=cur();const f=t.dataset.seg,v=t.dataset.v,sc=t.dataset.scope;
+  if(sc){const x=b.mats.find(m=>m.id===sc);if(f==="proj")x.proj=v==="1";else x[f]=v}else b[f]=v;save();
+  const y=scrollY;render();scrollTo(0,y);return}
+});
+function showText(txt){openSheet(`<h2>نص التقرير</h2><textarea rows="14" readonly>${esc(txt)}</textarea><p class="mute">حدد النص وانسخه.</p>`)}
+app.addEventListener("change",e=>{const el=e.target,b=cur();if(!b||b.ro)return;
+ if(el.dataset.f){b[el.dataset.f]=el.value;save();if(el.dataset.f==="h"){const n=document.getElementById("hnote");if(n)n.innerHTML=hNote(b)}return}
+ if(el.dataset.mf){const x=b.mats.find(m=>m.id===el.closest("[data-mid]").dataset.mid);x[el.dataset.mf]=el.value;if(el.dataset.mf==="std")x.cls="";save();const y=scrollY;render();scrollTo(0,y);return}
+ if(el.dataset.photo&&el.files&&el.files[0]){const x=b.mats.find(m=>m.id===el.dataset.photo);shrink(el.files[0]).then(u=>{x.photos.push(u);save();const y=scrollY;render();scrollTo(0,y)}).catch(()=>toast("تعذّرت قراءة الصورة"))}
+});
+app.addEventListener("input",e=>{const el=e.target,b=cur();if(!b||b.ro)return;if(el.dataset.f&&el.dataset.f!=="h"){b[el.dataset.f]=el.value;save()}else if(el.dataset.mf==="area"||el.dataset.mf==="label"){const x=b.mats.find(m=>m.id===el.closest("[data-mid]").dataset.mid);x[el.dataset.mf]=el.value;save()}});
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,720/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",0.6))};im.src=r.result};r.readAsDataURL(file)})}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sheet.innerHTML=""});
+render();
+/* العرض يستدعي demo() عند فتح شريحة البرنامج: بيانات المبنى، ثم المواد، ثم النتيجة. أول لمسة توقفه */
+let dt=[];const stop=()=>{dt.forEach(clearTimeout);dt=[]},step=n=>{S.tab="list";S.cur="example";S.step=n;sheet.innerHTML="";render();scrollTo(0,0)};
+window.demo=()=>{stop();EX=example();S.list=[];if(navigator.webdriver&&!window.__play)return step(3);
+ step(1);const at=(t,f)=>dt.push(setTimeout(f,t));at(2600,()=>step(2));at(4300,()=>scrollTo({top:460,behavior:"smooth"}));at(6000,()=>scrollTo({top:1500,behavior:"smooth"}));at(8200,()=>step(3))};
+window.show=(n,y)=>{stop();step(n);scrollTo(0,y||0)};
+["pointerdown","wheel","touchstart"].forEach(v=>addEventListener(v,stop,{passive:true}));
+addEventListener("keydown",e=>{const nav=["PageDown","PageUp"].includes(e.key)||(["ArrowRight","ArrowLeft"].includes(e.key)&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));
+ if(nav&&parent!==window){e.preventDefault();stop();try{parent.dispatchEvent(new KeyboardEvent("keydown",{key:e.key}))}catch(_){}}});
+}
+</script>
+</body>
+</html>

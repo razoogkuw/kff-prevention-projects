@@ -8,7 +8,7 @@
 .vcov.sc.dark::before,.vcov.sc.dark::after{content:none}
 .vcov .vbg video{left:0;right:auto;width:74%;object-position:22% 50%}
 .vcov .sh1{inset:0;background:linear-gradient(to right,rgba(15,36,89,.3) 0%,rgba(15,36,89,.42) 34%,rgba(15,36,89,1) 73%,rgba(15,36,89,1) 100%)}
-.vcov .sh2{left:0;right:0;bottom:0;height:46%;background:linear-gradient(to bottom,rgba(15,36,89,0) 0%,rgba(15,36,89,.92) 78%,rgba(15,36,89,1) 100%)}
+.vcov .sh2{left:0;right:0;bottom:0;height:46%;background:linear-gradient(to bottom,rgba(15,36,89,.01) 0%,rgba(15,36,89,.92) 78%,rgba(15,36,89,1) 100%)}
 .vside .vbg video{left:0;right:auto;width:70%;object-position:12% 50%}
 .vside .sh1{inset:0;background:linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,1) 66%,rgba(255,255,255,1) 100%)}
 .vside .sh2{left:0;right:0;bottom:0;height:22%;background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,1) 62%,rgba(255,255,255,1) 100%)}

@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>البحث في الأرشيف — نموذج توضيحي</title>
+<!-- تبويب البحث من واجهة نظام الأرشفة (razoogkuw/kff-archive) كما هو: نفس الشكل ونفس محرك البحث، ببيانات توضيحية وأسماء شركات غير حقيقية، وبدون أي اتصال بالأرشيف الفعلي -->
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<style>
+:root{
+  --navy:#15213d; --navy2:#22305a; --green:#11704f; --green2:#0c5a3f; --mint:#e3f2ec; --mint2:#cfe9de;
+  --cream:#f7f5ef; --card:#ffffff; --line:#e4e1d8; --ink:#1d2333; --muted:#6b7183;
+  --amber:#fbf0dc; --amber-ink:#8a5a12; --rose:#fbe9e7; --rose-ink:#a23b2a; --blue:#e8eefb;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:"Segoe UI","Tahoma","Noto Kufi Arabic","Arial",sans-serif;font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--green)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.hidden{display:none!important}
+
+/* header */
+header{background:var(--navy);color:#fff;padding:18px 28px 0}
+.hrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{flex:1;min-width:260px}
+.brand small{color:#8fd3b6;font-size:12px;letter-spacing:.3px}
+.brand h1{margin:2px 0 0;font-size:24px;font-weight:800}
+.brand p{margin:2px 0 0;color:#c3cbe0;font-size:13px}
+.conn{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#e76f51}
+.dot.ok{background:#3ecf8e}
+.btn{border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:600;background:var(--green);color:#fff;transition:.15s}
+.btn:hover{background:var(--green2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.9}
+.btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.light:hover{background:#f1efe8}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}
+.btn.danger{background:var(--rose-ink)}
+.tabs{display:flex;gap:4px;margin-top:16px}
+.tab{background:transparent;border:0;color:#c3cbe0;padding:12px 20px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:700;font-size:15px}
+.tab.on{background:var(--cream);color:var(--navy)}
+.stats{display:flex;gap:18px;font-size:12.5px;color:#c3cbe0;margin-top:10px;flex-wrap:wrap}
+.stats b{color:#fff;font-size:15px}
+
+main{padding:22px 28px 60px;max-width:1500px;margin:0 auto}
+.banner{background:var(--amber);color:var(--amber-ink);border-radius:var(--r);padding:12px 16px;margin-bottom:16px;font-size:14px}
+.banner.err{background:var(--rose);color:var(--rose-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{margin:0 0 12px;font-size:16px;color:var(--navy)}
+.eyebrow{color:var(--green);font-size:12px;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* steps */
+.steps{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:13.5px;color:var(--muted)}
+.step i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px}
+.step.on{border-color:var(--green);color:var(--ink)}
+.step.on i{background:var(--green);color:#fff}
+.step.done i{background:var(--green);color:#fff}
+
+/* entry layout */
+.grid2{display:grid;grid-template-columns:minmax(330px,42%) 1fr;gap:18px;align-items:start}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.drop{border:2px dashed #b9c7bf;border-radius:var(--r);background:#fbfcfa;padding:26px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--green);background:var(--mint)}
+.drop .big{font-size:34px}
+.drop b{display:block;font-size:16px;margin:6px 0 2px}
+.viewer{margin-top:14px}
+.viewer canvas{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.vbar{display:flex;align-items:center;gap:8px;margin-top:8px;justify-content:space-between;font-size:13px}
+.filelist{margin-top:10px;font-size:13px}
+.filelist div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.form .full{grid-column:1/-1}
+.fld label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid #d6d3c9;border-radius:9px;padding:9px 11px;background:#fff;outline:none}
+.fld textarea{min-height:64px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--mint)}
+.fld.auto input,.fld.auto select,.fld.auto textarea{background:var(--mint);border-color:#9fd2bb}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.tag.ai{background:var(--mint);color:var(--green)}
+.tag.warn{background:var(--amber);color:var(--amber-ink)}
+.tag.bad{background:var(--rose);color:var(--rose-ink)}
+.tag.info{background:var(--blue);color:#2a4a8a}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+
+.ai-box{background:#f3f8f5;border:1px solid var(--mint2);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:13.5px}
+.ai-box .row{display:flex;align-items:center;gap:10px}
+.prog{height:6px;background:#dfe9e3;border-radius:6px;overflow:hidden;margin-top:8px}
+.prog>div{height:100%;width:0;background:var(--green);transition:width .2s}
+.evidence{margin:8px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--muted)}
+.evidence li{padding:2px 0}
+.evidence b{color:var(--ink)}
+
+/* serial */
+.serial{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px;direction:ltr}
+.seg{background:#fff;border:1px solid var(--line);border-radius:10px;text-align:center;padding:10px 4px}
+.seg .v{font-size:22px;font-weight:800;color:var(--navy);font-family:Consolas,monospace}
+.seg .l{font-size:11.5px;color:var(--muted);direction:rtl}
+.seg.hl{background:var(--green);border-color:var(--green)}
+.seg.hl .v,.seg.hl .l{color:#fff}
+.seg.empty .v{color:#c9c6bd}
+.serial-full{margin-top:10px;background:var(--mint);border-radius:10px;padding:10px;text-align:center}
+.serial-full code{font-size:18px;font-weight:800;color:var(--green2);direction:ltr;display:inline-block}
+.serial-full div{font-size:12.5px;color:var(--muted)}
+
+.docs{columns:2;column-gap:18px;font-size:13px}
+@media(max-width:700px){.docs{columns:1}}
+.docs label{display:flex;gap:8px;align-items:flex-start;break-inside:avoid;padding:3px 0;cursor:pointer}
+.docs input{margin-top:4px}
+.actions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.msgs{margin-top:10px;font-size:13px}
+.msgs div{padding:6px 10px;border-radius:8px;margin-top:6px}
+.msgs .w{background:var(--amber);color:var(--amber-ink)}
+.msgs .e{background:var(--rose);color:var(--rose-ink)}
+.msgs .ok{background:var(--mint);color:var(--green2)}
+
+/* search */
+.sbox{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:6px 8px 6px 14px}
+.sbox:focus-within{border-color:var(--green)}
+.sbox input{flex:1;border:0;outline:none;font-size:19px;padding:10px 6px;background:transparent}
+.sbox .ic{font-size:22px;opacity:.6;padding-right:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;font-size:13.5px;max-width:260px}
+.qhint{font-size:12.5px;color:var(--muted);margin-top:8px}
+.qhint code{font-family:inherit;background:#fff;border:1px solid var(--line);border-radius:5px;padding:0 5px;cursor:pointer}
+.sum{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px;font-size:13.5px;color:var(--muted)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbl th{background:#f1efe7;text-align:right;font-size:12.5px;color:var(--navy);padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid #f0eee7;vertical-align:top;font-size:13.5px}
+.tbl tr.r{cursor:pointer}
+.btbl td{vertical-align:middle;font-size:12.5px;padding:7px 8px}
+.btbl select,.btbl input[type=date]{font-size:12.5px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:230px;width:100%}
+.btbl .fname{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.btbl .ser{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--green);white-space:nowrap;direction:ltr;display:inline-block}
+.btbl .pth{font-size:11.5px;color:var(--muted);max-width:260px}
+.btbl tr.ok td{background:#f7fcf9}.btbl tr.bad td{background:#fffaf0}.btbl tr.saved td{background:#eef8f2}.btbl tr.off td{opacity:.55}
+.bst{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.bst.wait{background:#eee;color:#666}.bst.run{background:#e8f0fb;color:#1d4f91}.bst.ok{background:#e3f5ea;color:#11643a}.bst.bad{background:#fdf0d9;color:#8a5a00}.bst.err{background:#fde4e1;color:#a02a1a}.bst.done{background:#11643a;color:#fff}
+.tbl tr.r:hover td{background:#f6fbf8}
+.tbl .num{font-family:Consolas,monospace;direction:ltr;white-space:nowrap;color:var(--green2);font-weight:700}
+.snip{color:var(--muted);font-size:12.5px;margin-top:3px}
+mark{background:#ffe58f;color:inherit;border-radius:3px;padding:0 1px}
+.st{font-size:11.5px;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.st.ok{background:var(--mint);color:var(--green2)}
+.st.w{background:var(--amber);color:var(--amber-ink)}
+.st.e{background:var(--rose);color:var(--rose-ink)}
+.st.n{background:#eef0f4;color:#4b5268}
+.company-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.company-card .no{background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:20px;font-family:Consolas,monospace}
+.company-card h4{margin:0;font-size:16px}
+.secs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+/* drawer */
+.drawer{position:fixed;inset:0;background:rgba(21,33,61,.35);display:flex;justify-content:flex-start;z-index:40}
+.drawer .panel{width:min(620px,96vw);height:100%;background:var(--cream);overflow:auto;padding:22px;box-shadow:0 0 40px rgba(0,0,0,.2)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.kv div:nth-child(odd){color:var(--muted)}
+.textbox{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;font-size:12.5px;max-height:260px;overflow:auto;color:#444}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(21,33,61,.45);display:grid;place-items:center;z-index:50;padding:20px}
+.modal .box{background:#fff;border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.toast{position:fixed;bottom:22px;left:22px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;max-width:420px;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+
+/* cover */
+.cover{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
+.cover .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.cover .top h2{margin:0;color:var(--navy)}
+.cover .code{background:var(--green);color:#fff;border-radius:10px;padding:8px 14px;font-weight:800;font-family:Consolas,monospace;direction:ltr;font-size:17px}
+.cover .g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px}
+.cover .g div small{display:block;color:var(--muted);font-size:11.5px}
+.cover .g div b{font-size:14px}
+.cover .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;border-top:1px dashed var(--line);padding-top:14px;font-size:13px}
+.stamp{width:86px;height:86px;border-radius:50%;border:3px solid var(--green);color:var(--green);display:grid;place-items:center;font-weight:800;transform:rotate(-12deg)}
+
+/* indexing */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:900px){.cards4{grid-template-columns:1fr 1fr}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.kpi b{display:block;font-size:26px;color:var(--navy)}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.loglist{max-height:220px;overflow:auto;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-family:Consolas,monospace;direction:ltr;text-align:left}
+.issues .tbl td{font-size:12.5px}
+
+/* ---------- phone ---------- */
+.only-mobile{display:none}
+@media(max-width:760px){
+  .only-mobile{display:initial}
+  .only-desktop{display:none!important}
+  header{padding:12px 14px 0}
+  .brand h1{font-size:20px}.brand p{display:none}.brand{min-width:0}
+  .conn{width:100%}.conn .btn{flex:1;padding:9px 10px;font-size:14px}.pill{width:100%;justify-content:center}
+  .stats{gap:10px;font-size:12px}.stats b{font-size:13px}
+  .tabs{overflow-x:auto;scrollbar-width:none}.tab{padding:10px 12px;font-size:14px;white-space:nowrap;flex:1}
+  main{padding:14px 12px 80px}
+  .steps{display:none}
+  .card{padding:14px}
+  .form{grid-template-columns:1fr}
+  .fld input,.fld select,.fld textarea{font-size:16px;padding:11px}
+  .serial{grid-template-columns:repeat(3,1fr)}.seg .v{font-size:18px}
+  .serial-full code{font-size:15px}
+  .docs{columns:1}
+  .actions .btn{flex:1}
+  #btnSave{width:100%}
+  .drop{padding:18px}
+  .sbox input{font-size:16px;padding:8px 4px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .filters select,.filters .btn{width:100%;max-width:none;min-width:0;font-size:14px;padding:7px 8px}
+  .qhint{display:none}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-bottom:1px solid var(--line);padding:10px 4px}
+  .tbl td{border:0;padding:2px 10px}
+  .tbl td.num{font-size:14px}
+  .tbl td[data-l]:empty{display:none}
+  .company-card{flex-direction:column;gap:8px}
+  .drawer .panel{width:100vw;padding:16px}
+  .kv{grid-template-columns:110px 1fr}
+  .modal{padding:8px}.modal .box{padding:16px;max-height:96vh}
+  .cover .g{grid-template-columns:1fr 1fr}
+  .cards4{grid-template-columns:1fr 1fr}
+  .grid2[style]{grid-template-columns:1fr!important}
+}
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:absolute;inset:0;padding:10mm}
+  .noprint{display:none!important}
+}
+
+/* ---- إضافات النموذج داخل العرض ---- */
+html,body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.brand h1{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:700}
+header{padding:16px 26px 0} main{padding:18px 26px 26px}
+.dot.demo{background:#f2c230}
+.tab{cursor:default}
+.demo-note{margin-top:12px;background:var(--mint);color:var(--green2);border-radius:10px;padding:10px 14px;font-size:14px}
+.tbl .num{font-family:"IBM Plex Sans Arabic",Consolas,monospace;font-variant-numeric:tabular-nums}
+.company-card .no{font-family:"Alexandria",sans-serif}
+@media(min-width:761px){ header{padding:9px 26px 0} .brand h1{font-size:25px;line-height:1.35} .tabs{margin-top:3px} .tab{padding:9px 22px;font-size:17px} main{padding:13px 26px 20px}
+ .sbox{padding:3px 8px 3px 14px} .sbox input{font-size:22px;padding:8px 6px} .qhint{font-size:14.5px} .qhint code{padding:1px 9px} .filters{margin:9px 0 7px;flex-wrap:nowrap} .filters select{flex:1 1 0;min-width:0;font-size:15px;padding:7px 8px} .filters .btn{white-space:nowrap}
+ .tbl td{font-size:16px;padding:11px 10px} .tbl th{font-size:15px} .tbl .small{font-size:15px} .sum{font-size:16px} .st{font-size:14px;padding:3px 11px} .pill{font-size:14.5px} .brand small{font-size:13.5px} .kv{font-size:16px} .kv .small{font-size:14.5px} .drawer .panel{width:min(620px,96vw)} }
+@media(max-width:760px){ .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -12px;padding:0 12px} .filters select,.filters .btn{flex:none;width:132px} .conn .pill{padding:4px 12px} header{padding-top:9px} .tabs{margin-top:9px} }
+.qhint code,.sbox input{unicode-bidi:plaintext}
+.sbox input{text-align:right;min-width:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <small>مشروع الأرشفة الإلكترونية · قطاع الوقاية</small>
+      <h1>نظام أرشفة المعاملات</h1>
+    </div>
+    <div class="conn"><span class="pill"><span class="dot demo"></span>نموذج توضيحي · البيانات غير حقيقية</span></div>
+  </div>
+  <nav class="tabs"><span class="tab on">🔍 البحث</span></nav>
+</header>
+<main>
+  <section id="tab-search">
+    <div class="sbox">
+      <span class="ic">🔍</span>
+      <input id="q" aria-label="البحث في الأرشيف" placeholder="ابحث باسم الشركة أو المعدة أو الموضوع أو الرقم…" autocomplete="off">
+      <button class="btn light small" id="qClear">مسح</button>
+    </div>
+    <div class="qhint" style="display:block">أمثلة: <code dir="ltr">03-06</code> <code>مضخات</code> <code>أبواب مقاومة</code> <code>مصاعد</code> <code>050</code> <code>2025</code></div>
+    <div class="filters">
+      <select id="ff-company" aria-label="الشركة"></select>
+      <select id="ff-sec" aria-label="القسم"></select>
+      <select id="ff-type" aria-label="النوع"></select>
+      <select id="ff-svc" aria-label="الخدمة"></select>
+      <select id="ff-year" aria-label="السنة"></select>
+      <select id="ff-status" aria-label="الحالة"></select>
+      <button class="btn light small" id="ffReset">إلغاء الفلاتر</button>
+    </div>
+    <div id="companyCard"></div>
+    <div class="sum"><span id="sumText"></span><span></span></div>
+    <div id="results"></div>
+  </section>
+</main>
+<div id="drawer" class="drawer hidden"><div class="panel" id="drawerPanel"></div></div>
+<script>
+'use strict';
+const MODE='demo';
+const SECTIONS = [
+  ['00','ملف الشركة الأساسي'],['01','ترخيص نشاط مقاول الإطفاء'],['02','الجهاز الفني'],['03','معدات الإطفاء'],
+  ['04','الخدمات الهندسية'],['05','المواد الكيميائية والخطرة'],['06','تصاريح الإفراج الجمركي'],['07','اعتماد منتج لمشروع'],
+  ['08','تقارير التركيب والتشغيل'],['09','تراخيص واعتمادات خاصة'],['10','تعديل البيانات'],['11','المراسلات والمخالفات']
+];
+const TYPES = {
+  '03':['طفايات الحريق','ورش طفايات الحريق','خراطيم الحريق','خراطيم الحريق مع البكرات','صناديق الحريق','رؤوس المرشات','صمامات - محابس - قوافف','أنابيب ووصلاتها','مضخات الحريق وملحقاتها','فوهات الحريق الداخلية والخارجية','أنظمة الغمر المائي','أنظمة الضباب المائي','أنظمة إنذار الحريق','أجهزة إنذار الحريق','لوحات التحكم','كاشفات الحريق','نقاط النداء اليدوية','أجهزة تنبيه الحريق (مرئية - صوتية)','إنارة الطوارئ والمخارج','أنظمة إنارة الطوارئ والمخارج','أجهزة قياس - تشغيل','معدات ملحقة لأنظمة','أنظمة إطفاء مستحدثة','معدات أو مواد إطفاء مستحدثة'],
+  '04':['مصاعد','سلالم وممرات متحركة','مراوح سحب الدخان','خوانق حريق - دخان','أبواب مقاومة للحريق','ستائر مقاومة وعازلة للحريق','أسقف - قواطع - تكسيات - عوازل','أسلاك كهربائية','أجهزة قياس - تشغيل','معدات ملحقة لأنظمة','أنظمة إطفاء مستحدثة','معدات أو مواد إطفاء مستحدثة'],
+  '05':['مواد إطفاء','مواد رغوة','مواد حماية الهياكل الحديدية','مواد سد الفراغات','مواد مبطئة لانتشار اللهب','أنظمة الرغوة','أنظمة البودرة الجافة','أنظمة البودرة الرطبة','أنظمة الوسائط النظيفة','أنظمة ثاني أكسيد الكربون','صمامات - محابس - قوافف','شبكات الغاز وملحقاتها','خزانات السوائل القابلة للاشتعال','أجهزة قياس - تشغيل','معدات ملحقة لأنظمة','أنظمة إطفاء مستحدثة','معدات أو مواد إطفاء مستحدثة']
+};
+const SUBS = {
+  '00':['الترخيص التجاري ومستخرج وزارة التجارة','قيد الوكالة التجارية والترخيص الصناعي','عقد التأسيس وتعديلاته','المفوض بالتوقيع واعتماد التوقيع','شهادة العنوان - الرقم الآلي','الوكالات والاتفاقيات مع المصنعين','تسجيل مستخدم الأنظمة الإلكترونية'],
+  '01':['ترخيص نشاط جديد','تجديد الترخيص','رفع أو خفض التصنيف','موافقة مزاولة نشاط'],
+  '02':['البطاقات المدنية وأذونات العمل','الخبرات وشهادات التدريب','اختبارات الكفاءة وعضوية جمعية المهندسين','إضافة أو إلغاء أعضاء','الهويات'],
+  '08':['تقارير إنجاز التركيب','تقارير التشغيل'],
+  '09':['ترخيص جهة فحص المصاعد والسلالم','اعتماد ورشة مطفآت حريق','اعتماد موزع منتجات وطنية','تسجيل مختبر']
+};
+// [code, name, section ('EQ' = 03/04/05 حسب المعدة), subfolder]
+const SERVICES = [
+  ['01','اعتماد منتج جديد','EQ',''],['02','تجديد اعتماد (نموذج 3)','EQ',''],['03','اعتماد منتج لمشروع','07',''],
+  ['04','تصريح إفراج جمركي','06',''],['05','ترخيص نشاط مقاول جديد','01','01'],['06','تجديد ترخيص نشاط مقاول','01','02'],
+  ['07','رفع أو خفض التصنيف','01','03'],['08','موافقة لمزاولة نشاط','01','04'],['09','إضافة أو إلغاء جهاز فني','02','04'],
+  ['10','تسجيل اختبار كفاءة','02','03'],['11','هويات الجهاز الفني','02','05'],['12','تعديل الاسم التجاري','10',''],
+  ['13','تعديل العنوان والتواصل','10',''],['14','ترخيص جهة فحص مصاعد','09','01'],['15','تجديد جهة فحص مصاعد','09','01'],
+  ['16','اعتماد ورشة مطفآت','09','02'],['17','اعتماد موزع منتجات وطنية','09','03'],['18','تسجيل مختبر','09','04'],
+  ['19','تقرير إنجاز تركيب','08','01'],['20','تقرير تشغيل','08','02'],['21','تسجيل مستخدم (نموذج 22)','00','07'],
+  ['00','بدون خدمة (مستند للشركة / مراسلة / مخالفة)','',''],
+];
+const SVC = Object.fromEntries(SERVICES.map(s=>[s[0],{code:s[0],name:s[1],sec:s[2],sub:s[3]}]));
+const SEC = Object.fromEntries(SECTIONS);
+const STATUSES = ['معتمدة','تحت الدراسة','استيفاء ملاحظات','غير واضحة'];
+
+/* keywords used both for automatic classification and for search synonyms */
+const KW = {
+ '03-01':['طفايه','طفايات','مطفاه','مطفات','مطفآت','extinguisher','extinguishers'],
+ '03-02':['ورشه','ورشة صيانه','workshop','refilling'],
+ '03-03':['خرطوم','خراطيم','fire hose','hose','layflat'],
+ '03-04':['hose reel','reel','بكره','بكرات'],
+ '03-05':['صندوق حريق','صناديق','cabinet','cabinets','cabinet type','fire cabinet'],
+ '03-06':['مرشات','مرش','رشاشات','sprinkler','sprinklers'],
+ '03-07':['صمام','صمامات','محابس','قوافف','valve','valves','check valve','alarm valve'],
+ '03-08':['انابيب','أنابيب','وصلات','pipe','pipes','fittings','grooved'],
+ '03-09':['مضخه','مضخات','pump','pumps','jockey','fire pump'],
+ '03-10':['فوهه','فوهات','nozzle','nozzles','hydrant','landing valve'],
+ '03-11':['غمر','deluge','drencher'],
+ '03-12':['ضباب','water mist','mist'],
+ '03-13':['نظام انذار','انظمه انذار','fire alarm system','addressable','conventional'],
+ '03-14':['اجهزه انذار','alarm device'],
+ '03-15':['لوحه تحكم','لوحات التحكم','control panel','panel','facp'],
+ '03-16':['كاشف','كاشفات','detector','detectors','smoke detector','heat detector'],
+ '03-17':['نقاط النداء','نقطه نداء','manual call point','call point','break glass'],
+ '03-18':['تنبيه','sounder','strobe','horn','beacon','bell'],
+ '03-19':['اناره الطوارئ','انارة طوارئ','مخارج','emergency light','emergency lighting','exit sign','exit'],
+ '03-20':['انظمه اناره','central battery'],
+ '03-21':['قياس','gauge','meter','pressure switch'],
+ '03-22':['ملحقه','ملحقات','accessories'],
+ '04-01':['مصاعد','مصعد','elevator','elevators','lift','lifts','traction','gearless'],
+ '04-02':['سلالم متحركه','السلالم المتحركه','ممرات متحركه','escalator','escalators','moving walk','travelator'],
+ '04-03':['مراوح','مروحه','سحب الدخان','fan','fans','smoke fan','smoke fans','jet fan','extract'],
+ '04-04':['خوانق','خانق','damper','dampers','fire damper','smoke damper'],
+ '04-05':['ابواب','أبواب','باب','door','doors','fire door','fire rated door','doorset'],
+ '04-06':['ستائر','ستاره','curtain','curtains','shutter','shutters'],
+ '04-07':['اسقف','أسقف','قواطع','تكسيات','تكسيه','عوازل','عازل','جبس','الواح','ألواح','cladding','gypsum','board','boards','ceiling','partition','insulation','acp','aluminium composite','panel'],
+ '04-08':['كابلات','كابل','اسلاك','أسلاك','cable','cables','wire','wires','fire resistant cable','lszh'],
+ '05-01':['مواد اطفاء','ماده اطفاء','بودره طفايات','بودره','مسحوق','extinguishing agent','extinguishing powder','powder'],
+ '05-02':['رغوه','foam','afff','ar-afff','foam concentrate'],
+ '05-03':['حمايه الهياكل','الهياكل الحديديه','intumescent','steel protection','fireproofing'],
+ '05-04':['سد الفراغات','firestop','fire stop','sealant','penetration seal'],
+ '05-05':['مبطئه','مثبط','retardant','flame retardant'],
+ '05-06':['انظمه الرغوه','foam system'],
+ '05-07':['انظمه البودره الجافه','نظام بودره جافه','dry powder system','dry chemical system'],
+ '05-08':['بودره رطبه','wet chemical','kitchen','hood','مطابخ','حمايه المطابخ'],
+ '05-09':['وسائط نظيفه','الوسائط النظيفه','clean agent','fm-200','fm200','novec','fk-5-1-12','hfc-227','flouro','fluoro','inergen','ig-541'],
+ '05-10':['ثاني اكسيد الكربون','co2','carbon dioxide'],
+ '05-12':['شبكات الغاز','شبكه غاز','غاز طبيعي','كاشف غاز','تسرب غاز','lpg','natural gas','gas detector','gas leak'],
+ '05-13':['خزانات','خزان','tank','tanks','flammable liquid'],
+};
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = (n, w) => String(n).padStart(w, '0');
+const NFC = s => String(s ?? '').normalize('NFC');
+
+function norm(s){
+  return NFC(s)
+    .replace(/[‎‏‪-‮ً-ٰٟـ]/g,'')
+    .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[٠-٩]/g, d => d.charCodeAt(0)-1632).replace(/[۰-۹]/g, d => d.charCodeAt(0)-1776)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\-\/\.\s]/gu,' ')
+    .replace(/\s+/g,' ').trim();
+}
+const tokens = s => norm(s).split(' ').filter(Boolean);
+const cnt = n => n===0 ? "لا نتائج" : n===1 ? "نتيجة واحدة" : n===2 ? "نتيجتان" : n<11 ? n+" نتائج" : n+" نتيجة";
+
+function fmtDate(d){ if(!d) return ''; const x = d instanceof Date ? d : new Date(d); if (isNaN(x)) return String(d); return pad(x.getDate(),2)+'/'+pad(x.getMonth()+1,2)+'/'+x.getFullYear(); }
+const SERIAL_RE = /^(\d{3})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{4,6})/;
+function parseSerial(name){
+  const m = NFC(name).match(SERIAL_RE); if (!m) return null;
+  return { co:m[1], sec:m[2], tt:m[3], vv:m[4], yy:m[5], seq:m[6], seqN: parseInt(m[6],10), legacy: m[6].length===4 };
+}
+const typeName = (sec, tt) => (TYPES[sec] && TYPES[sec][parseInt(tt,10)-1]) || '';
+const subName = (sec, sub) => (SUBS[sec] && SUBS[sec][parseInt(sub,10)-1]) || '';
+/* ---- البيانات التوضيحية ---- */
+const S={ready:true,companies:new Map(),docs:[],textIndex:{files:{}}};
+for(const [no,name] of [['050', 'شركة (أ) لمعدات الإطفاء'], ['035', 'شركة (ب) لأنظمة الحماية من الحريق'], ['112', 'شركة (ج) للمقاولات الهندسية'], ['078', 'شركة (د) للمصاعد والسلالم']]) S.companies.set(no,{no,name});
+const DEMO=[
+ ['050-03-06-01-26-000012', '06', 'اعتماد رؤوس مرشات', '2026-11-09', 'معتمدة'],
+ ['035-03-06-02-26-000008', '', 'تجديد اعتماد رؤوس مرشات', '2026-11-23', 'معتمدة'],
+ ['112-03-06-01-25-000005', '', 'اعتماد رؤوس مرشات لمخازن', '2025-06-15', 'معتمدة'],
+ ['050-03-09-01-26-000018', '', 'اعتماد مضخات حريق', '2026-11-12', 'معتمدة'],
+ ['035-03-16-02-25-000026', '', 'تجديد اعتماد كاشفات دخان وحرارة', '2025-03-10', 'معتمدة'],
+ ['112-04-05-01-26-000033', '', 'اعتماد أبواب معدنية مقاومة للحريق', '2026-11-24', 'تحت الدراسة'],
+ ['078-04-01-01-26-000021', '', 'اعتماد مصاعد ركاب', '2026-11-16', 'معتمدة'],
+ ['050-05-09-01-25-000024', '', 'اعتماد نظام وسائط نظيفة', '2025-09-02', 'معتمدة'],
+ ['112-04-07-02-24-000015', '', 'تجديد اعتماد ألواح تكسيات', '2024-12-08', 'استيفاء ملاحظات'],
+ ['035-03-13-01-24-000038', '', 'اعتماد نظام إنذار حريق', '2024-05-20', 'معتمدة'],
+ ['078-04-02-01-25-000040', '', 'اعتماد سلالم متحركة', '2025-10-14', 'معتمدة'],
+ ['050-01-00-06-26-000009', '02', 'تجديد ترخيص نشاط مقاول إطفاء', '2026-11-05', 'معتمدة']
+];
+function haystack(d){
+  const c = S.companies.get(d.co) || {};
+  const key = d.sec+'-'+d.tt;
+  const parts = [d.name, d.co, c.name, c.classes, SEC[d.sec], typeName(d.sec,d.tt), subName(d.sec,d.sub), SVC[d.vv]?.name, d.subject, d.equip, d.kind, d.status, d.missing, d.notes,
+    d.yy ? '20'+d.yy : '', (KW[key]||[]).join(' '), d.text];
+  return norm(parts.filter(Boolean).join(' \n '));
+}
+
+function fillSelect(sel, items, placeholder){ sel.innerHTML = (placeholder?`<option value="">${esc(placeholder)}</option>`:'') + items.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join(''); }
+function fillFilterOptions(){
+  const used = new Set(S.docs.map(d=>d.co));
+  fillSelect($('#ff-company'), [...S.companies.values()].filter(c=>used.has(c.no)).sort((a,b)=>a.no.localeCompare(b.no)).map(c=>[c.no, c.no+' - '+c.name.slice(0,45)]), 'كل الشركات');
+  fillSelect($('#ff-sec'), SECTIONS.map(s=>[s[0], s[0]+' — '+s[1]]), 'كل الأقسام');
+  updateFilterTypes();
+  fillSelect($('#ff-svc'), SERVICES.map(s=>[s[0], s[0]+' — '+s[1]]), 'كل الخدمات');
+  const years = [...new Set(S.docs.map(d=>d.yy).filter(Boolean))].sort().reverse();
+  fillSelect($('#ff-year'), years.map(y=>[y, '20'+y]), 'كل السنوات');
+  fillSelect($('#ff-status'), [...STATUSES, 'بدون حالة'].map(s=>[s,s]), 'كل الحالات');
+}
+function updateFilterTypes(){
+  const sec = $('#ff-sec').value; const prev = $('#ff-type').value;
+  const opts = sec ? (TYPES[sec]||[]).map((n,i)=>[sec+'-'+pad(i+1,2), pad(i+1,2)+' — '+n]) : Object.entries(TYPES).flatMap(([s,l])=>l.map((n,i)=>[s+'-'+pad(i+1,2), s+'-'+pad(i+1,2)+' '+n]));
+  fillSelect($('#ff-type'), opts, 'كل الأنواع'); if ([...$('#ff-type').options].some(o=>o.value===prev)) $('#ff-type').value = prev;
+}
+let SEARCH_LIMIT = 100;
+function runSearch(){
+  if (!S.docs) return;
+  const raw = $('#q').value.trim();
+  const F = { co: $('#ff-company').value, sec: $('#ff-sec').value, type: $('#ff-type').value, svc: $('#ff-svc').value, yy: $('#ff-year').value, st: $('#ff-status').value };
+  let toks = tokens(raw);
+  // smart query parts: 03-06 (section-type), full or partial serial, company number, year
+  const extra = { secType: null, serial: null, coNo: null, year: null };
+  toks = toks.filter(t => {
+    if (/^\d{3}-\d{2}-\d{2}-\d{2}-\d{2}(-\d+)?$/.test(t)){ extra.serial = t; return false; }
+    if (/^\d{2}-\d{2}$/.test(t) && TYPES[t.slice(0,2)]){ extra.secType = t; return false; }
+    if (/^\d{3}$/.test(t) && S.companies.has(t)){ extra.coNo = t; return false; }
+    if (/^20\d{2}$/.test(t)){ extra.year = t.slice(2); return false; }
+    return true;
+  });
+  const res = [];
+  for (const d of S.docs){
+    if (F.co && d.co!==F.co) continue;
+    if (F.sec && d.sec!==F.sec) continue;
+    if (F.type && (d.sec+'-'+d.tt)!==F.type) continue;
+    if (F.svc && d.vv!==F.svc) continue;
+    if (F.yy && d.yy!==F.yy) continue;
+    if (F.st && (F.st==='بدون حالة' ? d.status : d.status!==F.st)) continue;
+    if (extra.secType && (d.sec+'-'+d.tt)!==extra.secType) continue;
+    if (extra.serial && !norm(d.name).startsWith(extra.serial)) continue;
+    if (extra.year && d.yy!==extra.year) continue;
+    let score = 0; let ok = true;
+    if (extra.coNo){ if (d.co!==extra.coNo) continue; score += 5; }
+    const meta = norm([S.companies.get(d.co)?.name, typeName(d.sec,d.tt), SEC[d.sec], SVC[d.vv]?.name, d.subject, d.equip, d.name].join(' '));
+    for (const t of toks){
+      if (!d.hay.includes(t)){ ok = false; break; }
+      score += meta.includes(t) ? 3 : 1;
+    }
+    if (!ok) continue;
+    res.push({ d, score });
+  }
+  res.sort((a,b)=> b.score-a.score || (b.d.seq||'').localeCompare(a.d.seq||''));
+  renderResults(res, toks, raw);
+  renderCompanyCard(toks, extra, F);
+}
+function snippet(d, toks){
+  if (!toks.length || !d.text) return '';
+  const nt = norm(d.text); let pos = -1, tk = '';
+  for (const t of toks){ const p = nt.indexOf(t); if (p>=0){ pos=p; tk=t; break; } }
+  if (pos<0) return '';
+  const s = Math.max(0, pos-70), e = Math.min(nt.length, pos+110);
+  let frag = esc((s>0?'… ':'') + nt.slice(s,e) + (e<nt.length?' …':''));
+  for (const t of toks){ if (t.length<2) continue; frag = frag.replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'), m=>'<mark>'+m+'</mark>'); }
+  return '<div class="snip">📄 '+frag+'</div>';
+}
+function hl(text, toks){ let h = esc(text); for (const t of toks){ if (t.length<2) continue; const re = new RegExp('('+esc(t).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'); if (norm(text).includes(t) && text.toLowerCase().includes(t)) h = h.replace(re,'<mark>$1</mark>'); } return h; }
+function statusBadge(d){
+  if (d.noFile) return '<span class="st e">سجل بدون ملف</span>';
+  if (d.misplaced) return '<span class="st e">مكان غير مطابق</span>';
+  const s = d.status; if (!s) return '<span class="st n">—</span>';
+  return `<span class="st ${s==='معتمدة'?'ok':(s==='غير واضحة'?'e':'w')}">${esc(s)}</span>`;
+}
+function renderResults(res, toks, raw){
+  const total = res.length; const shown = res.slice(0, SEARCH_LIMIT);
+  const anyFilter = raw || [...$$('.filters select')].some(s=>s.value);
+  $('#sumText').textContent = S.ready ? (anyFilter ? cnt(total) : `كل المعاملات (${total})`) : '';
+  if (!S.ready){ $('#results').innerHTML = `<div class="empty"></div>`; return; }
+  if (!total){ $('#results').innerHTML = '<div class="empty">لا توجد نتائج. جرّب كلمة أخرى أو ألغِ بعض الفلاتر.</div>'; return; }
+  $('#results').innerHTML = `<table class="tbl"><thead><tr><th>الرقم</th><th>الشركة</th><th>القسم / النوع</th><th>الخدمة</th><th>السنة</th><th>الموضوع</th><th>الحالة</th></tr></thead><tbody>${
+    shown.map((r,i)=>{ const d = r.d; const c = S.companies.get(d.co)||{};
+      const st = TYPES[d.sec] ? typeName(d.sec,d.tt) : (d.sub ? subName(d.sec,d.sub) : '');
+      return `<tr class="r" data-i="${i}"><td class="num">${esc(d.name.replace(/\.pdf$/i,''))} <span class="only-mobile">${statusBadge(d)}</span></td><td><b>${esc(d.co)}</b> ${hl(c.name||'', toks)}</td><td data-l>${esc(d.sec)} ${esc(SEC[d.sec]||'')}${st?' · <span class="muted small">'+hl(st,toks)+'</span>':''}</td><td class="small" data-l>${esc(SVC[d.vv]?.name||'')}${d.yy?'<span class="only-mobile"> · 20'+esc(d.yy)+'</span>':''}</td><td class="only-desktop">${d.yy?'20'+esc(d.yy):''}</td><td data-l>${hl(d.subject||'',toks)}${snippet(d,toks)}</td><td class="only-desktop">${statusBadge(d)}</td></tr>`; }).join('')
+  }</tbody></table>${total>SEARCH_LIMIT?`<div class="actions" style="justify-content:center"><button class="btn light" id="more">عرض المزيد (${total-SEARCH_LIMIT})</button></div>`:''}`;
+  $$('#results tr.r').forEach(tr=>tr.onclick=()=>openDrawer(shown[+tr.dataset.i].d, toks));
+  const m = $('#more'); if (m) m.onclick = () => { SEARCH_LIMIT += 200; runSearch(); };
+}
+function renderCompanyCard(toks, extra, F){
+  const box = $('#companyCard'); let c = null;
+  if (F.co) c = S.companies.get(F.co); else if (extra.coNo) c = S.companies.get(extra.coNo);
+  else if (toks.length){ const q = toks.join(' '); const hits = [...S.companies.values()].filter(x=>norm(x.name).includes(q)); if (hits.length===1) c = hits[0]; }
+  if (!c){ box.innerHTML=''; return; }
+  const docs = S.docs.filter(d=>d.co===c.no && !d.noFile);
+  const bySec = {}; docs.forEach(d=>bySec[d.sec]=(bySec[d.sec]||0)+1);
+  box.innerHTML = `<div class="company-card"><div class="no">${esc(c.no)}</div><div style="flex:1"><h4>${esc(c.name)}</h4>
+    <div class="small muted">${docs.length} معاملة${c.classes?' · التصنيفات المعتمدة: '+esc(c.classes):''}</div>
+    <div class="secs">${Object.entries(bySec).sort().map(([s,n])=>`<span class="chip" data-sec="${s}">${s} ${esc(SEC[s])} (${n})</span>`).join('')}</div></div></div>`;
+  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{ $('#ff-company').value = c.no; $('#ff-sec').value = ch.dataset.sec; updateFilterTypes(); runSearch(); });
+}
+
+for(const [n,sub,s,d,st] of DEMO){ const r=parseSerial(n), c=S.companies.get(r.co);
+  const x={name:n+'.pdf',co:r.co,sec:r.sec,tt:r.tt,sub:sub&&!TYPES[r.sec]?sub:'',vv:r.vv,yy:r.yy,seq:r.seq,serial:r,subject:s,reqDate:new Date(d),status:st,text:''};
+  x.rel=[c.no+' - '+c.name, r.sec+' '+SEC[r.sec], TYPES[r.sec]?r.tt+' '+typeName(r.sec,r.tt):(x.sub?x.sub+' '+subName(r.sec,x.sub):'')].filter(Boolean).join(' / ');
+  x.hay=haystack(x); S.docs.push(x); }
+function openDrawer(d){ const c=S.companies.get(d.co)||{};
+  $('#drawerPanel').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">تفاصيل المعاملة</span><button class="btn light small" id="dw-close">✕ إغلاق</button></div>
+    <h2 style="margin:8px 0 6px;direction:ltr;text-align:right;color:var(--green2);font-size:23px">${esc(d.name.replace(/\.pdf$/,''))}</h2>
+    <div style="margin-bottom:12px">${statusBadge(d)}</div>
+    <div class="kv">
+      <div>الشركة</div><div><b>${esc(d.co)}</b> ${esc(c.name)}</div>
+      <div>القسم</div><div>${esc(d.sec+' '+SEC[d.sec])}</div>
+      <div>${TYPES[d.sec]?'نوع المعدة':'المجلد الفرعي'}</div><div>${esc(TYPES[d.sec]?d.tt+' '+typeName(d.sec,d.tt):(d.sub?d.sub+' '+subName(d.sec,d.sub):'—'))}</div>
+      <div>الخدمة</div><div>${esc(d.vv+' '+SVC[d.vv].name)}</div>
+      <div>موضوع الطلب</div><div>${esc(d.subject)}</div>
+      <div>تاريخ الطلب</div><div>${fmtDate(d.reqDate)}</div>
+      <div>المسار</div><div class="small">${esc(d.rel)}</div>
+    </div>
+    <div class="actions"><button class="btn" id="dw-open">📄 فتح الملف</button><button class="btn light" id="dw-co">كل ملفات الشركة</button></div>
+    <div class="demo-note hidden" id="dw-note">في النظام الفعلي يُفتح هنا ملف المعاملة نفسه من الأرشيف.</div>`;
+  $('#drawer').classList.remove('hidden');
+  $('#dw-close').onclick=closeDrawer; $('#dw-open').onclick=()=>$('#dw-note').classList.remove('hidden');
+  $('#dw-co').onclick=()=>{ closeDrawer(); $('#q').value=''; $('#ff-company').value=d.co; runSearch(); }; }
+function closeDrawer(){ $('#drawer').classList.add('hidden'); }
+let qt; $('#q').oninput=()=>{ stopDemo(); clearTimeout(qt); qt=setTimeout(runSearch,160); };
+$('#qClear').onclick=()=>{ stopDemo(); $('#q').value=''; runSearch(); };
+$$('.filters select').forEach(s=>s.onchange=()=>{ stopDemo(); if(s.id==='ff-sec') updateFilterTypes(); runSearch(); });
+$('#ffReset').onclick=()=>{ stopDemo(); $$('.filters select').forEach(s=>s.value=''); updateFilterTypes(); runSearch(); };
+$$('.qhint code').forEach(c=>c.onclick=()=>{ stopDemo(); $('#q').value=c.textContent; runSearch(); });
+$('#drawer').onclick=e=>{ if(e.target.id==='drawer') closeDrawer(); };
+fillFilterOptions(); runSearch();
+/* العرض يستدعي demo() عند فتح شريحة البحث: يكتب 03-06 حرفًا حرفًا وتظهر النتائج */
+let dt=[]; function stopDemo(){ dt.forEach(clearTimeout); dt=[]; }
+window.demo=()=>{ stopDemo(); closeDrawer(); $$('.filters select').forEach(s=>s.value=''); updateFilterTypes(); $('#q').value=''; runSearch(); const t='03-06';
+  [...t].forEach((_,i)=>dt.push(setTimeout(()=>{ $('#q').value=t.slice(0,i+1); if(i===t.length-1) runSearch(); },700+i*170))); };
+/* أزرار التنقل بين الشرائح تبقى تعمل والتركيز داخل النموذج */
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeDrawer(); return; } const nav=['PageDown','PageUp'].includes(e.key)||(['ArrowRight','ArrowLeft'].includes(e.key)&&!/INPUT|SELECT/.test(document.activeElement.tagName));
+  if(nav&&parent!==window){ e.preventDefault(); try{ parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key})); }catch(_){} } });
+</script>
+</body>
+</html>

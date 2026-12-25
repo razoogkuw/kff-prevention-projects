@@ -277,7 +277,9 @@ def table(S,it):
             tx=paras(c['t']) if head and c.get('t') else '<a:p><a:endParaRPr lang="ar-KW" sz="800"/></a:p>'
             L=lambda tag,q,w=1:f'<a:{tag} w="{e(w)}">{fill(mix(q)["c"])}</a:{tag}>' if q else f'<a:{tag} w="0">{no}</a:{tag}>'
             br=c.get('bs'); bot=it['rows'][ri+1]['cells'][0].get('bt') if ri+1<nr and it['rows'][ri+1]['cells'] else {'c':'0C1D38','a':.13}
-            pr=f'<a:tcPr marL="{e(c["pl"]*.45)}" marR="{e(c["pr"]*.7)}" marT="{e(3)}" marB="{e(3)}" anchor="ctr">{L("lnL",{"c":"0C1D38","a":.13} if k==0 else None)}{L("lnR",br if br and br.get("c") else ({"c":"0C1D38","a":.13} if k+cs>=nc else None),(br or {}).get("w",1) if br and br.get("c") else 1)}{L("lnT",c.get("bt"))}{L("lnB",bot)}{fill(mix(c["bg"])["c"]) if c.get("bg") else no}</a:tcPr>'
+            mv=max(0,min(3,(c["h"]-c["t"]["lh"]*c["t"]["n"])/2)) if c.get("t") else 3
+            if mv<3 and c.get("t"): tx=tx.replace('<a:spcPct val="100000"/>',f'<a:spcPts val="{int(round(c["t"]["lh"]*60))}"/>')  # صفوف متراصّة: ارتفاع سطر ثابت مثل الويب
+            pr=f'<a:tcPr marL="{e(c["pl"]*.45)}" marR="{e(c["pr"]*.7)}" marT="{e(mv)}" marB="{e(mv)}" anchor="ctr">{L("lnL",{"c":"0C1D38","a":.13} if k==0 else None)}{L("lnR",br if br and br.get("c") else ({"c":"0C1D38","a":.13} if k+cs>=nc else None),(br or {}).get("w",1) if br and br.get("c") else 1)}{L("lnT",c.get("bt"))}{L("lnB",bot)}{fill(mix(c["bg"])["c"]) if c.get("bg") else no}</a:tcPr>'
             rows+=f'<a:tc{at}><a:txBody><a:bodyPr/><a:lstStyle/>{tx}</a:txBody>{pr}</a:tc>'
         rows+='</a:tr>'
     i=S.nid(); b=dict(x=u[0],y=it['y'],w=u[-1]-u[0],h=it['h'])

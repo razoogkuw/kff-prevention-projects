@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>نموذج تجهيز نسخة الاختبار</title>
+<link rel="icon" href="../../../assets/ikhtabar-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{--n:#0f2459;--p:#5b3fa6;--ps:#f0ecfa;--g:#17a862;--gs:#eaf5f0;--ink:#0c1d38;--mute:#5a6a85;--panel:#f2f5fa;--line:#d9e0ec;--fd:Alexandria,Tahoma,sans-serif;--fb:"IBM Plex Sans Arabic",Tahoma,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{height:100%}body{margin:0;min-height:100%;display:flex;flex-direction:column}main{flex:1}
+body{font:500 18px/1.55 var(--fb);color:var(--ink);background:#fff}
+header{background:var(--n);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px}
+h1{font:700 21px/1.5 var(--fd);margin:0}
+.tag{font:600 15px/1.5 var(--fb);background:rgba(255,255,255,.14);border-radius:99px;padding:5px 16px;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:26px;padding:20px 24px;align-items:stretch}
+main>section{display:flex;flex-direction:column;justify-content:space-between}
+.r2{display:flex;flex-wrap:wrap;gap:0 40px}
+#spec button{padding:9px 12px;font-size:16.5px}#spec{gap:7px}
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+legend{font:700 18px/1.5 var(--fd);padding:0;margin-bottom:6px;color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 17px/1.4 var(--fb);color:var(--ink);background:var(--panel);border:2px solid transparent;border-radius:12px;padding:8px 15px;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+button:hover{border-color:#b9c4d8}
+button:focus-visible{outline:3px solid #2a5db0;outline-offset:2px}
+button[aria-pressed=true]{background:var(--n);color:#fff}
+.cat button[aria-pressed=true]{background:var(--p)}
+.tot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--ps);border-radius:16px;padding:12px 20px;margin-top:2px}
+.tot b{font:800 56px/1.1 var(--fd);color:var(--p);font-variant-numeric:tabular-nums;min-width:118px;text-align:center}
+.tot small{display:block;font:600 16px/1.3 var(--fb);color:var(--mute);text-align:center}
+.stk{display:flex;height:50px;border-radius:11px;overflow:hidden;background:#fff}
+.stk i{display:grid;place-items:center;font:700 17px/1 var(--fd);font-style:normal;color:#fff;overflow:hidden;transition:flex-basis .9s cubic-bezier(.3,.7,.2,1);flex:0 0 0%;white-space:nowrap;border-inline-start:2px solid #fff}
+.stk i:first-child{border:0}
+.k0{background:#a897d6}.k1{background:#8a72cf}.k2{background:#6f55bb}.k3{background:#4a3190}
+.lg{font-size:15.5px;color:var(--mute);margin-top:7px;line-height:1.5}
+.paper{background:#fff;border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(12,29,56,.12);padding:18px 24px 0;overflow:hidden;position:relative;height:100%;min-height:440px}
+.ph{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--line);padding-bottom:9px;font-size:14.5px;color:var(--mute)}
+.ph img{height:36px;display:block}
+.paper h2{font:700 20px/1.5 var(--fd);text-align:center;margin:10px 0 0}
+.sub{text-align:center;font-size:16px;color:var(--mute);margin:0 0 8px}
+.q{padding:9px 0 11px;border-top:1px solid #e9edf4}
+.q p{margin:0;font-weight:700;font-size:18px;line-height:1.5}
+.q p span{font-weight:500;color:#7b889f;font-size:14.5px;white-space:nowrap}
+.q ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 22px;font-size:17.5px}
+.q li{display:flex;gap:6px}.q li.ok{font-weight:700;color:#0d6b3d;background:var(--gs);border-radius:7px;padding:0 9px;margin:0 -9px}
+.two .q{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .q>div+div{border-inline-start:1px solid #e9edf4;padding-inline-start:14px}
+.two .q{padding:6px 0 7px}.two .q p,.two .q ul{font-size:15px}.two .q ul{gap:1px 14px}.two .q p span{font-size:13px}
+.end{position:absolute;inset:auto 0 0;height:54px;background:linear-gradient(to bottom,rgba(255,255,255,.01),#fff 70%)}
+.st{position:absolute;inset-inline-end:18px;bottom:14px;z-index:1;font:700 15px/1.4 var(--fd);border-radius:99px;padding:5px 15px;background:var(--panel);color:var(--ink)}
+.st.ex{background:var(--g);color:#fff}
+@media (max-width:820px){main>section{display:block}#spec button{font-size:14.5px;padding:7px 11px}body{font-size:15.5px}header{padding:10px 14px;flex-wrap:wrap;gap:6px}h1{font-size:16.5px}.tag{font-size:12.5px;padding:3px 11px}main{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}legend{font-size:14.5px;margin-bottom:5px}button{font-size:14.5px;padding:7px 11px;border-radius:10px}.seg{gap:6px}fieldset{margin-bottom:11px}.tot{padding:10px 14px;gap:12px}.tot b{font-size:38px;min-width:80px}.tot small{font-size:13.5px}.stk{height:40px}.stk i{font-size:13.5px}.lg{font-size:13.5px}.paper{padding:14px 16px 46px;min-height:0}.paper h2{font-size:16.5px}.sub,.q p,.q ul{font-size:14.5px}.two .q{grid-template-columns:1fr}.two .q>div+div{border:0;padding:0}}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>تجهيز نسخة الاختبار</h1><span class="tag">نموذج توضيحي · الأسئلة ليست من البنك</span></header>
+<main>
+<section aria-label="الخيارات">
+<fieldset><legend>1. التخصص</legend><div class="seg" id="spec"></div></fieldset>
+<fieldset><legend>2. الفئة</legend><div class="seg cat" id="cat"></div></fieldset>
+<div class="r2"><fieldset><legend>3. اللغة</legend><div class="seg" id="lang"></div></fieldset>
+<fieldset><legend>4. النسخة</legend><div class="seg" id="copy"></div></fieldset></div>
+<div class="tot"><div><b id="n">0</b><small>عدد الأسئلة</small></div><div><div class="stk" id="stk" aria-hidden="true"><i class="k0"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></div><div class="lg" id="lg"></div></div></div>
+</section>
+<section aria-label="معاينة الاختبار" aria-live="polite"><div class="paper" id="paper"></div></section>
+</main>
+<script>
+/* أعداد الأسئلة من جداول العرض: تراكمية، كل فئة تشمل أسئلة الفئات الأدنى */
+const C=['الرابعة','الثالثة','الثانية','الأولى'],CE=['Fourth','Third','Second','First'];
+const SP=[['مكافحة الحريق','Fire Fighting',1,[175,205,228,364]],['إنذار الحريق وإنارة الطوارئ','Fire Alarm and Emergency Lighting',2,[140,171,192,194]],['التهوية وسحب الدخان','Ventilation and Smoke Exhaust',3,[0,0,145,191]],['شبكات الغاز المسال','LPG Networks',4,[0,0,63,96]],['المصاعد والسلالم المتحركة','Lifts and Escalators',5,[56,118,158,221]]];
+const LG=['العربية','English','المتقابلة'],CP=['ملف البنك','نسخة المختبر','نسخة المصحح'];
+const S={s:4,c:3,l:0,v:0},$=i=>document.getElementById(i);
+const seg=(id,a,cur,k)=>$(id).innerHTML=a.map(([t,v])=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('');
+const opt=(a,ok)=>{const L='abcd';return `<ul>${a.map((t,i)=>`<li class="${i===ok&&S.v!==1?'ok':''}"><span dir="ltr">${L[i]})</span> ${t}</li>`).join('')}</ul>`};
+const ref=e=>S.v===0?` <span>${e?'(p. …)':'(ص …)'}</span>`:'';
+function qs(){const [ar,en,tb,n]=SP[S.s],k=n.filter(Boolean).length,low=n.findIndex(Boolean)===S.c;
+ return [
+ [`كم فئة في جدول تصنيف مقاولي ${ar}؟`,['فئة واحدة','فئتان','ثلاث فئات','أربع فئات'],k-1,`How many categories are in the ${en} contractors table?`,['One','Two','Three','Four']],
+ [`ما رقم جدول التصنيف الخاص بمقاولي ${ar}؟`,[1,2,3,4,5].filter(x=>tb===5?x>1:x<5).map(x=>`الجدول (${x})`),tb===5?3:tb-1,`What is the number of the ${en} contractors table?`,[1,2,3,4,5].filter(x=>tb===5?x>1:x<5).map(x=>`Table (${x})`)],
+ low?['ترقيم الأسئلة في نسخة الاختبار يبدأ من 1.',['صح','خطأ'],0,'Question numbering in the exam copy starts from 1.',['True','False']]
+ :[`يشمل اختبار الفئة ${C[S.c]} أسئلة الفئات الأدنى منها.`,['صح','خطأ'],0,`The ${CE[S.c]} Category exam includes the questions of the lower categories.`,['True','False']]];}
+let shown=0,raf=0;
+function count(to){cancelAnimationFrame(raf);const from=shown,t0=performance.now();shown=to;if(matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.webdriver){$('n').textContent=to;return}(function f(t){const p=Math.min(1,(t-t0)/800);$('n').textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)raf=requestAnimationFrame(f)})(t0)}
+function draw(){const [ar,en,tb,n]=SP[S.s];if(!n[S.c])S.c=n.findIndex(Boolean);
+ seg('spec',SP.map((x,i)=>[x[0],i]),S.s,'s');seg('cat',C.map((x,i)=>[x,i]).filter(([,i])=>n[i]),S.c,'c');seg('lang',LG.map((x,i)=>[x,i]),S.l,'l');seg('copy',CP.map((x,i)=>[x,i]),S.v,'v');
+ const inc=n.map((x,i)=>x-(i?n[i-1]:0)),top=n[3];[...$('stk').children].forEach((e,i)=>{const on=i<=S.c&&inc[i]>0,w=on?inc[i]/top*100:0;e.style.flexBasis=w+'%';e.style.borderInlineStartWidth=on&&i&&n[i-1]?'2px':'0';e.textContent=w>6?inc[i]:''});
+ $('lg').textContent=inc.map((x,i)=>x>0&&i<=S.c?`${C[i]} ${x}`:'').filter(Boolean).join(' + ')+(S.c>n.findIndex(Boolean)?` = ${n[S.c]}`:'');count(n[S.c]);
+ const two=S.l===2,A=S.l!==1,E=S.l!==0,one=(q,e,i)=>e?`<div dir="ltr" lang="en"><p>${i+1}. ${q[3]}${ref(1)}</p>${opt(q[4],q[2])}</div>`:`<div><p>${i+1}. ${q[0]}${ref(0)}</p>${opt(q[1],q[2])}</div>`;
+ $('paper').className='paper'+(two?' two':'');
+ $('paper').innerHTML=`<div class="ph"><img src="../../../assets/kff-emblem.png" alt=""><span>قوة الإطفاء العام · قطاع الوقاية</span></div>${A?`<h2>اختبار مقاولي ${ar}</h2>`:`<h2 dir="ltr">${en} Contractors Exam</h2>`}<p class="sub">${A?`الفئة ${C[S.c]} · الجدول (${tb}) · ${n[S.c]} سؤالاً`:`<span dir="ltr">${CE[S.c]} Category · Table (${tb}) · ${n[S.c]} questions</span>`}</p>${qs().map((q,i)=>`<div class="q">${A?one(q,0,i):''}${E?one(q,1,i):''}</div>`).join('')}<div class="end"></div><div class="st ${S.v===2?'ex':''}">${CP[S.v]}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;stop();S[b.dataset.k]=+b.dataset.v;const k=b.dataset.k,v=b.dataset.v;draw();document.querySelector(`button[data-k="${k}"][data-v="${v}"]`)?.focus()});
+/* العرض يستدعي demo(): الفئات تتراكم، ثم تتحول النسخة. أول لمسة توقفه */
+let dt=[];const stop=()=>{dt.forEach(clearTimeout);dt=[]},set=o=>{Object.assign(S,o);draw()};
+window.demo=()=>{stop();if(navigator.webdriver&&!window.__play)return set({s:4,c:3,l:0,v:2});set({s:4,c:0,l:0,v:0});scrollTo(0,0);if(innerWidth<=820)dt.push(setTimeout(()=>scrollTo({top:document.getElementById('paper').offsetTop-90,behavior:'smooth'}),6300));[[1700,{c:1}],[3300,{c:2}],[4900,{c:3}],[6900,{v:1}],[8900,{v:2}],[10900,{l:2}]].forEach(([t,o])=>dt.push(setTimeout(()=>set(o),t)))};
+['pointerdown','wheel','touchstart'].forEach(v=>addEventListener(v,stop,{passive:true}));
+addEventListener('keydown',e=>{if(['PageDown','PageUp','ArrowRight','ArrowLeft'].includes(e.key)&&parent!==window){e.preventDefault();stop();try{parent.dispatchEvent(new KeyboardEvent('keydown',{key:e.key}))}catch(_){}}});
+draw();
+</script>
+</body>
+</html>

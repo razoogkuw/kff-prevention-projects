@@ -10,14 +10,8 @@ const binder=(x,y,c)=>`<g><rect x="${x}" y="${y}" width="30" height="84" rx="4" 
 const lens=(x,y,k=1,c=N)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"><circle cx="24" cy="24" r="20" fill="rgba(255,255,255,.55)"/><path d="M39 39 58 58"/></g>`;
 const S=(c,w=220,h=120)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${c}</svg>`;
 const D={
- piles:S(pile(10,102,5)+pile(80,102,7,2)+pile(150,102,4,4)+sheet(160,28,38,30,-8)),
  binders:S(binder(20,18,'#6f7f9b')+binder(54,18,Y2)+binder(88,18,'#8d9ab2')+`<g transform="rotate(14 150 60)">${binder(128,16,N)}</g>`+sheet(158,34,42,58,16)),
- pages:S(sheet(28,22,58,78,-14)+sheet(60,14,58,82,-4)+sheet(96,16,58,82,7)+lens(132,44,1,R)),
- again:S(`<path d="M150 34A48 48 0 1 0 158 74" fill="none" stroke="${R}" stroke-width="9" stroke-linecap="round"/><path d="M160 12 158 46 128 32z" fill="${R}"/>`+sheet(90,34,40,52,0)),
- type:S(`<rect x="8" y="32" width="204" height="56" rx="28" fill="${W}" stroke="${N}" stroke-width="4"/>${lens(158,40,.62,N)}<text x="98" y="69" text-anchor="middle" fill="${N}" font-family="Alexandria" font-weight="700" font-size="28" direction="ltr">03-06</text><rect x="46" y="46" width="4" height="28" rx="2" fill="${G}"/>`),
- list:S(`<rect x="22" y="8" width="176" height="104" rx="12" fill="${W}" stroke="${L}" stroke-width="2"/><rect x="32" y="18" width="156" height="26" rx="7" fill="${G}"/><rect x="104" y="28" width="74" height="6" rx="3" fill="${W}"/><rect x="42" y="28" width="30" height="6" rx="3" fill="rgba(255,255,255,.7)"/>${[52,82].map(y=>`<rect x="32" y="${y}" width="156" height="24" rx="7" fill="${B}"/><rect x="112" y="${y+9}" width="66" height="6" rx="3" fill="#8d9ab2"/><rect x="42" y="${y+9}" width="30" height="6" rx="3" fill="${L}"/>`).join('')}`),
  file:S(`<path d="M74 6h52l28 28v72a8 8 0 0 1-8 8H74a8 8 0 0 1-8-8V14a8 8 0 0 1 8-8z" fill="${W}" stroke="${N}" stroke-width="4"/><path d="M126 6v28h28" fill="none" stroke="${N}" stroke-width="4" stroke-linejoin="round"/><rect x="82" y="46" width="54" height="6" rx="3" fill="${L}"/><rect x="82" y="60" width="40" height="6" rx="3" fill="${L}"/><rect x="82" y="74" width="48" height="6" rx="3" fill="${L}"/><circle cx="154" cy="92" r="22" fill="${G}"/><path d="M144 92l8 8 14-15" fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`),
- done:S(`<circle cx="110" cy="62" r="46" fill="none" stroke="${W}" stroke-width="8"/><path d="M110 34v28l20 14" fill="none" stroke="${W}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="98" y="0" width="24" height="10" rx="4" fill="${W}"/>`),
  /* أيقونات المقارنة */
  cloud:S(`<path d="M34 92a26 26 0 0 1 2-52 36 36 0 0 1 68-8 30 30 0 0 1 8 60z" fill="${N}"/><path d="M50 52h14l5 6h22v24H50z" fill="${W}"/>`,140,110),
  pile1:S(pile(8,94,5,1)+pile(74,94,6,3),140,110), flip:S(sheet(20,16,50,72,-10)+sheet(48,12,50,74,5)+lens(76,46,.86,R),140,110),
@@ -27,8 +21,6 @@ const D={
  hand:S(sheet(16,14,52,76,-6)+sheet(56,14,52,76,4)+`<circle cx="106" cy="78" r="22" fill="${R}"/><path d="M98 71a8 8 0 1 1 11 8c-3 1.5-3 3-3 5" fill="none" stroke="${W}" stroke-width="5" stroke-linecap="round"/><circle cx="106" cy="91" r="3" fill="${W}"/>`,140,110),
  audit:S(`<rect x="18" y="10" width="78" height="90" rx="8" fill="${W}" stroke="${N}" stroke-width="4"/>${[28,50,72].map((y,i)=>`<circle cx="80" cy="${y+3}" r="7" fill="${i===1?Y:G}"/><rect x="32" y="${y}" width="36" height="6" rx="3" fill="${L}"/>`).join('')}${lens(74,46,.95,N)}`,140,110)
 };
-const st=(i,d,h,c='')=>`<div class="stp rv ${c}" style="--k:${i}">${d}<p><span>${h}</span></p></div>`;
-const lane=(cls,name,sub,items)=>`<div class="lane ${cls}"><div class="ln rv"><b>${name}</b><small>${sub}</small></div>${items.map((x,i)=>(i?`<div class="aw rv" style="--k:${i}">${AR()}</div>`:'')+st(i,D[x[0]],x[1],x[2])).join('')}</div>`;
 const vs=(t,p,pt,d,dt,i)=>`<div class="vr rv" style="--i:${i}"><div class="vp">${D[p]}<p>${pt}</p></div><b>${t}</b><div class="vd">${D[d]}<p>${dt}</p></div></div>`;
 
 const ARCH={
@@ -50,21 +42,15 @@ ${vs('البحث','flip','تقليب الملفات واحدًا واحدًا','
 ${vs('الوصول','room','يلزم الحضور إلى مكان الملف','dev','من الكمبيوتر أو الهاتف، للمصرّح لهم فقط',7)}
 ${vs('المراجعة','hand','النقص والتكرار لا يظهران إلا بفحص كل ملف','audit','فحص تلقائي يكشف المكرر والناقص',9)}</div>`},
 
-{ch:0,k:'مثال',t:'البحث عن معاملة اعتماد رؤوس مرشات',type:'html',html:`<div class="lanes">
-${lane('lp','ورقي','بحث يدوي',[['piles','تحديد مكان الملف المحتمل'],['binders','فتح الملفات واحدًا واحدًا'],['pages','تقليب الأوراق'],['again','لم تظهر؟ إعادة البحث من البداية','bad']])}
-${lane('ld','رقمي','بحث في النظام',[['type',`كتابة رقم المعدة ${num('03-06')}`],['list','ظهور المعاملات المطابقة'],['file','فتح ملف المعاملة'],['done','خلال ثوانٍ','ok']])}</div>`},
-
-{ch:1,k:'الهيكل',t:'فريقان ونظام واحد',type:'html',html:`<div class="org2"><div class="mgr rv" style="--i:2"><small>مدير المشروع</small><b>ملازم عبدالرزاق العبدالرزاق</b><span>هندسة كهربائية</span></div>
-<div class="wire rv" style="--i:4"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i></div>
-<div class="tmc rv" style="--i:6"><span class="no">1</span><h3>فريق الإدخال</h3><p>فرز المعاملات القديمة حسب الشركة ونوع المعاملة وإدخالها</p></div>
-<div class="tmc rv" style="--i:8"><span class="no">2</span><h3>فريق التصنيف</h3><p>تصنيف آلي للمعاملة الجديدة فور إدخالها</p></div></div>`},
+{ch:1,k:'الهيكل',t:'فريقان ونظام واحد',type:'html',html:`<div class="org2"><div class="tmc rv" style="--i:3">${D.binders}<span class="no">1</span><h3>فريق الإدخال</h3><p>فرز المعاملات القديمة حسب الشركة ونوع المعاملة وإدخالها</p></div>
+<div class="tmc rv" style="--i:6">${D.file}<span class="no">2</span><h3>فريق التصنيف</h3><p>تصنيف آلي للمعاملة الجديدة فور إدخالها</p></div></div>`},
 
 {ch:1,cls:'vside',bg:['sort.mp4','img/sort.webp'],k:'الفريق 1',t:'فريق الإدخال',lead:'فرز المعاملات حسب الشركة ونوع المعاملة',type:'html',html:`<ol class="stl">${['حصر معاملات آخر 3 سنوات','الفرز حسب الشركة: ملف رئيسي لكل شركة','الفرز حسب نوع المعاملة: ملف فرعي لكل نوع','إدخال كل معاملة في ملف نوعها داخل شركتها'].map((x,i)=>`<li class="rv" style="--i:${i+4}"><span class="no">${i+1}</span><p>${x}</p></li>`).join('')}</ol>
 <div class="tree rv" style="--i:9"><small>هيكل الملفات</small><div><b>الشركة</b>${AR()}<b>نوع المعاملة</b>${AR()}<b>المعاملات</b></div></div>`},
 
 {ch:1,k:'الفريق 2',t:'فريق التصنيف',lead:'تصنيف آلي للمعاملة فور إدخالها',type:'split',gc:'1.4fr .6fr',
  panes:[{items:['**1.** رفع المعاملة على النظام','**2.** توليد رقم تسلسلي خاص لكل معاملة','**3.** الذكاء الاصطناعي يقرأ المعاملة ويحدد شركتها ونوعها','**4.** حفظ المعاملة تلقائيًا في ملفها المخصص']},
-  {h:'الاحتياج',items:['نماذج لكل نوع معاملة','ربط الذكاء الاصطناعي بالأرشيف','**الشروط:** خبرة في الذكاء الاصطناعي']}]},
+  {h:'الاحتياج',items:['نماذج لكل نوع معاملة','ربط الذكاء الاصطناعي بالأرشيف']}]},
 
 {ch:2,k:'الترقيم',t:'رقم مميز لكل معاملة',lead:'من الرقم وحده تعرف الشركة والقسم ونوع المعدة والخدمة والسنة',parts:[
  {type:'html',html:`<div class="cards" style="--n:6" dir="ltr">${[['050','الشركة','رقم الشركة'],['03','القسم','المجلد الرئيسي'],['06','النوع','نوع المعدة'],['01','الخدمة','نوع الطلب','c-g solid'],['26','السنة','سنة التقديم'],['000012','التسلسل','لا يتكرر']].map(([n,a,b,c],i)=>`<div class="card rv ${c||''}" style="--i:${i+3}"><div><h3 style="font-size:40px">${n}</h3><p><b>${a}</b> · ${b}</p></div></div>`).join('')}</div>`},

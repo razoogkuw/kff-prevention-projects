@@ -152,6 +152,17 @@ S.muejam=(A,T)=>`<svg viewBox="0 0 400 260" class="sc sc-g" aria-hidden="true" f
 <g class="dots">${[0,1,2].map(i=>`<circle style="--d:${i}" cx="${300+i*16}" cy="170" r="5" fill="${A}"/>`).join("")}</g>
 </svg>`;
 
+S.lithium=(A,T)=>`<svg viewBox="0 0 400 260" class="sc sc-g" aria-hidden="true" focusable="false">
+<rect width="400" height="260" fill="${T}"/>
+<rect x="60" y="236" width="280" height="4" rx="2" fill="${M}"/>
+<g class="hv"><rect x="88" y="28" width="224" height="206" rx="10" fill="#fff" stroke="${N}" stroke-width="9"/>
+<path d="M182 33h36v4a18 11 0 0 1-36 0z" fill="${N}"/><circle cx="200" cy="40" r="2.6" fill="#fff"/>
+${[0,1].map(i=>`<path class="tw" style="--d:${i}" d="M${186-i*9} ${57+i*8}q${14+i*9} ${10+i*3} ${28+i*18} 0" fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" opacity="${i?.45:.9}"/>`).join("")}
+<rect x="104" y="148" width="192" height="5" rx="2.5" fill="${N}"/><rect x="104" y="219" width="192" height="5" rx="2.5" fill="${N}"/>
+${Array.from({length:8},(_,i)=>{const c=i%4,r=Math.floor(i/4),x=112+c*46,y=87+r*71,hot=i===5;return `<g class="pop" style="--d:${c+r*2}"><rect x="${x+12}" y="${y}" width="14" height="9" rx="2.5" fill="${hot?"#D9272E":A}"/><rect x="${x}" y="${y+5}" width="38" height="56" rx="7" fill="${hot?"#D9272E":"#fff"}" stroke="${hot?"#D9272E":A}" stroke-width="2.4"/>${hot?`<path d="M${x+20} ${y+15}c2 8 11 11 11 22a12 12 0 0 1-24 0c0-6 3-9 5-13 1 4 3 5 5 5 2-5 1-9 3-14z" fill="#fff"/>`:[0,1,2].map(k=>`<rect x="${x+7}" y="${y+14+k*14}" width="24" height="10" rx="3" fill="${A}" opacity="${k?.85-.1*(2-k):.3}"/>`).join("")}</g>`}).join("")}</g>
+<g class="pop" style="--d:8"><rect x="8" y="104" width="96" height="52" rx="13" fill="#fff" stroke="${G}" stroke-width="1.6"/><text x="56" y="128" text-anchor="middle" fill="${A}" style="font-size:18px">ساعتان</text><text x="56" y="146" text-anchor="middle" fill="#55617F" class="sm">مقاومة الحريق</text></g>
+</svg>`;
+
 let uid=0;
 window.SCENE=(p)=>{if(!p.theme||!S[p.theme.scene])return "";const n=++uid;return S[p.theme.scene](p.theme.acc,p.theme.tint).replace(/(bl-map|lf-cab|lf-in|lf-dr)/g,"$1-"+n)};
 })();

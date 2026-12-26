@@ -221,6 +221,13 @@ nav.main a.on{background:var(--navy);color:#fff}
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
 @media(max-width:980px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.sgrid{grid-template-columns:1fr}}
+/* a card left alone on the last row takes the whole row, picture beside the text */
+@media(min-width:981px){.sgrid>:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row}
+  .sgrid>:last-child:nth-child(3n+1) .scene{width:calc((100% - 2*clamp(14px,2vw,22px))/3);flex:none;border-bottom:0;border-inline-end:1px solid color-mix(in srgb,var(--acc) 14%,var(--line))}
+  .sgrid>:last-child:nth-child(3n+1) .body{justify-content:center;padding-inline:clamp(20px,3vw,40px)}}
+@media(min-width:861px) and (max-width:980px){.sgrid>:last-child:nth-child(2n+1){grid-column:1/-1;flex-direction:row}
+  .sgrid>:last-child:nth-child(2n+1) .scene{width:calc((100% - clamp(14px,2vw,22px))/2);flex:none;border-bottom:0;border-inline-end:1px solid color-mix(in srgb,var(--acc) 14%,var(--line))}
+  .sgrid>:last-child:nth-child(2n+1) .body{justify-content:center}}
 a.pcard.s{text-decoration:none;color:inherit}
 .pcard.s .scene{aspect-ratio:400/230}
 .pcard.s .scene svg{height:auto;margin-top:-3.75%}
@@ -368,6 +375,15 @@ nav.sw a.on,.swm a.on{background:var(--acc);color:#fff}
 nav.sw a.on::before,.swm a.on::before{background:#fff}
 @media(min-width:861px){body.inproj nav.main{display:none}body.inproj nav.sw{display:flex}}
 @media(min-width:861px) and (max-width:1100px){nav.sw a{padding:8px 10px;font-size:14.5px}}
+/* many side projects: the names stay on one line beside the brand, and slide if the window is narrow */
+@media(min-width:861px){
+  .brand{flex:none}.brand span{white-space:nowrap}
+  nav.sw{min-width:0;overflow-x:auto;scrollbar-width:none;padding-block:4px}
+  nav.sw::-webkit-scrollbar{display:none}
+  nav.sw a{flex:none}
+  nav.sw:has(a:nth-child(7)){gap:2px}
+  nav.sw:has(a:nth-child(7)) a{padding:8px 9px;font-size:14.5px}
+}
 .swm{display:none}
 @media(max-width:860px){
   .swm{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*clamp(18px,4vw,36px)) 2px;padding:2px clamp(18px,4vw,36px)}
@@ -605,8 +621,8 @@ nav.sw a.on::before,.swm a.on::before{background:#fff}
   </div>
 </footer>
 
-<script src="data.js?v=20261225g"></script>
-<script src="scenes.js"></script>
+<script src="data.js?v=20261226a"></script>
+<script src="scenes.js?v=20261226a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -666,8 +682,8 @@ let netPick="identity",netSmall=null;
 function drawNet(){
   const SM=innerWidth<=860;if(SM===netSmall)return;netSmall=SM;
   const C0=SM?[200,244]:[400,322],R1=SM?41:56,R2=SM?37:45,HR=SM?44:66;
-  const POS=SM?{ikhtabar:[350,278],qbank:[336,154],muejam:[262,56],identity:[138,58],lift:[56,152],balagh:[50,278],archive:[332,392],codes:[248,452],cladding:[152,452],humat:[68,392]}
-    :{ikhtabar:[718,352],qbank:[664,196],muejam:[540,94],identity:[260,94],lift:[136,196],balagh:[82,352],archive:[650,494],codes:[486,562],cladding:[314,562],humat:[150,494]};
+  const POS=SM?{ikhtabar:[350,278],qbank:[336,154],muejam:[262,56],identity:[138,58],lift:[56,152],balagh:[50,278],archive:[342,374],codes:[286,450],lithium:[200,488],cladding:[114,450],humat:[58,374]}
+    :{ikhtabar:[718,352],qbank:[664,196],muejam:[540,94],identity:[260,94],lift:[136,196],balagh:[82,352],archive:[676,470],codes:[554,544],lithium:[400,566],cladding:[246,544],humat:[124,470]};
   /* where each link's words sit (rtl: "start" is the right edge) */
   const LBL={"qbank>ikhtabar":[652,284,"start"],"muejam>qbank":[612,122,"end"],"muejam>identity":[412,76,"middle"],"lift>identity":[186,122,"start"],"lift>balagh":[148,284,"end"]};
   const rad=k=>byId(k).main?R1:R2;
@@ -680,7 +696,7 @@ function drawNet(){
   o+=`<g id="runs"></g><circle cx="${C0[0]}" cy="${C0[1]}" r="${HR}" fill="url(#hubg)"/><image href="assets/mark-white.png" x="${C0[0]-HR*.58}" y="${C0[1]-HR*.52}" width="${HR*1.16}" height="${HR*1.04}"/>`;
   P.filter(p=>POS[p.id]).forEach((p,i)=>{const [x,y]=POS[p.id],r=rad(p.id),w=(p.mapName||p.name).split(" ");
     o+=`<g class="nd${p.main?" m":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}" style="--c:${th(p).acc};--d:${i}"><circle class="halo" cx="${x}" cy="${y}" r="${r+(SM?8:11)}"/><circle class="b" cx="${x}" cy="${y}" r="${r}"/>${w.length>1?`<text x="${x}" y="${y-4}">${esc(w[0])}</text><text x="${x}" y="${y+(SM?16:19)}">${esc(w.slice(1).join(" "))}</text>`:`<text x="${x}" y="${y+6.5}">${esc(w[0])}</text>`}</g>`});
-  $("net").setAttribute("viewBox",SM?"0 0 400 502":"0 0 800 624");$("net").innerHTML=o;pickNet(netPick,true);
+  $("net").setAttribute("viewBox",SM?"0 0 400 536":"0 0 800 624");$("net").innerHTML=o;pickNet(netPick,true);
 }
 function pickNet(k,first){
   netPick=k;const net=$("net"),p=byId(k),on=LINKS.map((l,i)=>i).filter(i=>LINKS[i][0]===k||LINKS[i][1]===k),near=new Set([k,...on.flatMap(i=>[LINKS[i][0],LINKS[i][1]])]);
@@ -741,7 +757,7 @@ function renderProject(p){
   document.title=p.name+" · مشاريع قطاع الوقاية";
   pr.classList.remove("enter");void pr.offsetWidth;pr.classList.add("enter");
   watch(pr);
-  const sm=$("swm"),so=sm.querySelector(".on");if(so&&sm.scrollWidth>sm.clientWidth)sm.scrollLeft+=so.getBoundingClientRect().left-sm.getBoundingClientRect().left-(sm.clientWidth-so.offsetWidth)/2;
+  [$("swm"),$("sw")].forEach(sm=>{const so=sm.querySelector(".on");if(so&&sm.scrollWidth>sm.clientWidth)sm.scrollLeft+=so.getBoundingClientRect().left-sm.getBoundingClientRect().left-(sm.clientWidth-so.offsetWidth)/2});
 }
 document.addEventListener("click",e=>{const a=e.target.closest("[data-scroll]");if(!a)return;e.preventDefault();$(a.dataset.scroll).scrollIntoView({behavior:rm?"auto":"smooth",block:"start"})});
 

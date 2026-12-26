@@ -65,7 +65,7 @@ h1,h2,h3,p,ul{margin:0}
   .bar{display:none}
   .pages{display:block;padding:0}
   .page{display:block;box-shadow:none;width:auto;min-height:0;padding:0;break-after:page}
-  .ft{margin-top:4mm;padding-top:3mm}
+  .ft{margin-top:2.5mm;padding-top:2.5mm}
   .blk{margin-bottom:3mm}
   .sum{margin-bottom:4mm}
   .kpis{margin-bottom:4mm}
@@ -81,7 +81,7 @@ h1,h2,h3,p,ul{margin:0}
   <button type="button" class="pr" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><b style="font-weight:600"><span>اطبع أو احفظ </span>PDF</b></button>
 </div>
 <div class="pages" id="pages"></div>
-<script src="data.js?v=20261225g"></script>
+<script src="data.js?v=20261226a"></script>
 <script>
 {
 const P=window.PROJECTS, LINKS=window.CONNECTIONS||[];
@@ -92,7 +92,7 @@ const nm=k=>(P.find(p=>p.id===k)||{}).name||k;
 const page=p=>{
   const t=p.theme||{acc:"#12235A",tint:"#EEF1F8"}, R=p.report;
   const rel=LINKS.filter(l=>l[0]===p.id||l[1]===p.id).map(l=>l[0]===p.id?`يخدم «${esc(nm(l[1]))}»: ${esc(l[2])}`:`يستفيد من «${esc(nm(l[0]))}»: ${esc(l[2])}`);
-  const links=[...(p.external?[["العرض التفاعلي",p.external]]:[]),...(p.links||[]).filter(([,u])=>u!==p.external)];
+  const links=[...(p.external?[["العرض التفاعلي",p.external]]:[]),...(p.links||[]).filter(([,u])=>u!==p.external&&!/\.docx$/.test(u))];
   return `<article class="page" style="--acc:${t.acc};--tint:${t.tint}">
   <header class="hd"><img src="assets/mark-navy.png" alt=""><div><b>قوة الإطفاء العام</b>قطاع الوقاية · مشاريع التطوير</div><div class="doc"><b>تقرير مختصر</b>ديسمبر 2026</div></header>
   <div class="ttl"><span class="chip">${p.main?"مشروع أساسي":"مشروع مساند"}</span>${p.group!==(p.main?"مشروع أساسي":"مشروع مساند")?`<span class="grp">${esc(p.group)}</span>`:""}<h1>${esc(p.name)}</h1></div>
@@ -103,7 +103,7 @@ const page=p=>{
   <div class="meta">
     <div><h3>فريق العمل</h3><p class="team">${p.team.map(t=>{const [n,sp]=t.split(" · ");return esc(n)+(sp?` (${esc(sp)})`:"")}).join("، ")}</p></div>
     <div>${rel.length?`<h3>الارتباط بالمشاريع الأخرى</h3><ul>${rel.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
-      ${links.length?`<h3 style="margin-top:3mm">على الموقع</h3><p class="team">${links.map(([n,u])=>`${esc(n)} <span class="u">${esc(abs(u).replace(/^https?:\/\//,""))}</span>`).join(" · ")}</p>`:""}</div>
+      ${links.length?`<h3${rel.length?' style="margin-top:3mm"':""}>على الموقع</h3><p class="team">${links.map(([n,u])=>`${esc(n)} <span class="u">${esc(abs(u).replace(/^https?:\/\//,""))}</span>`).join(" · ")}</p>`:""}</div>
   </div>
   <footer class="ft"><span>مشاريع قطاع الوقاية · ${esc(p.name)}</span><span class="u">${BASE}#${esc(p.id)}</span></footer>
 </article>`};

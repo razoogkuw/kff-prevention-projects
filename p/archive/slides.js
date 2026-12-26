@@ -2,15 +2,15 @@
 (()=>{
 const num=s=>`<span dir="ltr">${s}</span>`;
 const AR=(st='')=>`<svg data-arrow viewBox="0 0 46 22" style="${st}" aria-hidden="true"><path fill="currentColor" d="M0 11 19.4 0v6H46v10H19.4v6z"/></svg>`;
-/* ---- رسومات: الورق بالأصفر والرمادي (أكياس الصورة)، والرقمي بالكحلي والأخضر ---- */
+/* ---- رسومات: الورق بالأصفر والرمادي (أكوام الملفات)، والرقمي بالكحلي والأخضر ---- */
 const N='#0f2459',Y='#f2c230',Y2='#d9a514',G='#17a862',R='#c8222a',L='#c9d2e1',W='#fff',B='#dfe8f5';
-const bag=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M30 26 46 6l14 16z" fill="${W}" stroke="${L}" stroke-width="2"/><path d="M42 20 62 2l10 20z" fill="${B}" stroke="${L}" stroke-width="2"/><path d="M16 30Q50 14 84 30Q100 62 90 92Q50 104 10 92Q0 62 16 30Z" fill="${Y}"/><path d="M16 30Q50 40 84 30Q50 14 16 30Z" fill="${Y2}"/><path d="M30 48Q24 68 30 86M66 46Q74 66 68 88" fill="none" stroke="${Y2}" stroke-width="3" stroke-linecap="round"/></g>`;
+const pile=(x,y,n,s=0)=>Array.from({length:n},(_,i)=>{const c=[Y,'#8d9ab2',N,Y2,'#6f7f9b'][(i+s)%5];return `<g transform="translate(${x+[0,6,-3,4,-5,2,5][(i+s)%7]} ${y-i*14.5})"><rect width="60" height="13" rx="3" fill="${c}"/><path d="M9 3H60V10H9z" fill="${W}"/><path d="M13 6.500H56" stroke="${L}" stroke-width="1.600"/></g>`}).join('');
 const sheet=(x,y,w,h,r=0,c=L)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="${w}" height="${h}" rx="4" fill="${W}" stroke="${c}" stroke-width="2"/>${[.2,.38,.56,.74].map((v,i)=>`<rect x="${w*.16}" y="${h*v}" width="${w*(i%2?.5:.68)}" height="4" rx="2" fill="${L}"/>`).join('')}</g>`;
 const binder=(x,y,c)=>`<g><rect x="${x}" y="${y}" width="30" height="84" rx="4" fill="${c}"/><rect x="${x+6}" y="${y+12}" width="18" height="24" rx="2" fill="${W}"/><circle cx="${x+15}" cy="${y+66}" r="5" fill="none" stroke="${W}" stroke-width="3"/></g>`;
 const lens=(x,y,k=1,c=N)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"><circle cx="24" cy="24" r="20" fill="rgba(255,255,255,.55)"/><path d="M39 39 58 58"/></g>`;
 const S=(c,w=220,h=120)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${c}</svg>`;
 const D={
- bags:S(bag(4,18,.86)+bag(128,20,.84)+bag(64,8,1.02)),
+ piles:S(pile(10,102,5)+pile(80,102,7,2)+pile(150,102,4,4)+sheet(160,28,38,30,-8)),
  binders:S(binder(20,18,'#6f7f9b')+binder(54,18,Y2)+binder(88,18,'#8d9ab2')+`<g transform="rotate(14 150 60)">${binder(128,16,N)}</g>`+sheet(158,34,42,58,16)),
  pages:S(sheet(28,22,58,78,-14)+sheet(60,14,58,82,-4)+sheet(96,16,58,82,7)+lens(132,44,1,R)),
  again:S(`<path d="M150 34A48 48 0 1 0 158 74" fill="none" stroke="${R}" stroke-width="9" stroke-linecap="round"/><path d="M160 12 158 46 128 32z" fill="${R}"/>`+sheet(90,34,40,52,0)),
@@ -20,7 +20,7 @@ const D={
  done:S(`<circle cx="110" cy="62" r="46" fill="none" stroke="${W}" stroke-width="8"/><path d="M110 34v28l20 14" fill="none" stroke="${W}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="98" y="0" width="24" height="10" rx="4" fill="${W}"/>`),
  /* أيقونات المقارنة */
  cloud:S(`<path d="M34 92a26 26 0 0 1 2-52 36 36 0 0 1 68-8 30 30 0 0 1 8 60z" fill="${N}"/><path d="M50 52h14l5 6h22v24H50z" fill="${W}"/>`,140,110),
- bag1:S(bag(20,4,1),140,110), flip:S(sheet(20,16,50,72,-10)+sheet(48,12,50,74,5)+lens(76,46,.86,R),140,110),
+ pile1:S(pile(8,94,5,1)+pile(74,94,6,3),140,110), flip:S(sheet(20,16,50,72,-10)+sheet(48,12,50,74,5)+lens(76,46,.86,R),140,110),
  find:S(`<rect x="10" y="22" width="120" height="66" rx="12" fill="${W}" stroke="${N}" stroke-width="4"/><rect x="22" y="34" width="96" height="16" rx="8" fill="${B}"/><rect x="22" y="58" width="96" height="8" rx="4" fill="${G}"/><rect x="22" y="72" width="66" height="6" rx="3" fill="${L}"/>${lens(84,30,.5,N)}`,140,110),
  room:S(`<rect x="22" y="12" width="60" height="86" rx="4" fill="#8d9ab2"/><rect x="28" y="18" width="48" height="80" fill="${W}"/><path d="M28 18l34 12v80l-34-12z" fill="#6f7f9b"/><circle cx="55" cy="66" r="4" fill="${Y}"/>${sheet(92,46,32,44,8)}`,140,115),
  dev:S(`<rect x="8" y="18" width="92" height="60" rx="7" fill="${N}"/><rect x="15" y="25" width="78" height="46" rx="2" fill="${B}"/><rect x="42" y="78" width="24" height="10" fill="${N}"/><rect x="30" y="87" width="48" height="7" rx="3.5" fill="${N}"/><rect x="92" y="36" width="38" height="62" rx="7" fill="${W}" stroke="${N}" stroke-width="4"/><rect x="100" y="48" width="22" height="6" rx="3" fill="${G}"/><rect x="100" y="60" width="22" height="5" rx="2.5" fill="${L}"/><rect x="100" y="70" width="15" height="5" rx="2.5" fill="${L}"/>`,140,110),
@@ -39,19 +39,19 @@ chapters:['الورقي والرقمي','فريقا العمل','الترقيم 
 slides:[
 {by:['ملازم/ عبدالرزاق العبدالرزاق','هندسة كهربائية'],ch:0,type:'cover',cls:'vcov',bg:['team.mp4','img/team.webp'],art:[],org:'مشروع الأرشفة الإلكترونية',title:'نظام أرشفة\nالمعاملات',sub:'من الملفات الورقية إلى أرشيف رقمي مصنّف وسهل البحث',teamLabel:'مدير المشروع',team:['ملازم **عبدالرزاق العبدالرزاق** هندسة كهربائية']},
 
-{ch:0,cls:'sbs',k:'قبل وبعد',t:'من أكياس الورق إلى أرشيف رقمي',type:'html',html:`<div class="ba">
- <figure class="bf rv" style="--i:3"><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/bags.webp" alt="ملفات ورقية محفوظة في أكياس"></button><figcaption><b>قبل</b><span>ملفات ورقية وبحث يدوي</span></figcaption></figure>
+{ch:0,cls:'sbs',k:'قبل وبعد',t:'من أكوام الورق إلى أرشيف رقمي',type:'html',html:`<div class="ba">
+ <figure class="bf rv" style="--i:3"><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/before.webp" alt="أكوام من الملفات الورقية على الأرض قبل الأرشفة"></button><figcaption><b>قبل</b><span>ملفات ورقية وبحث يدوي</span></figcaption></figure>
  <div class="aw rv" style="--i:7">${AR()}</div>
  <figure class="af rv" style="--i:9"><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/search.webp" alt="تبويب البحث في نظام أرشفة المعاملات"></button><figcaption><b>بعد</b><span>كل معاملة برقمها ومكانها، وتظهر بالبحث خلال ثوانٍ</span></figcaption></figure></div>`,src:'صورة النظام للتوضيح: أسماء الشركات والأرقام غير حقيقية'},
 
 {ch:0,k:'المقارنة',t:'الفرق بين الورقي والرقمي',type:'html',html:`<div class="vs"><div class="vh rv" style="--i:2"><span>الأرشيف الورقي</span><i></i><span>الأرشيف الرقمي</span></div>
-${vs('المكان','bag1','أكياس وملفات متفرقة','cloud','مجلد واحد مرتّب حسب الشركة والقسم',3)}
+${vs('المكان','pile1','أكوام ملفات متفرقة','cloud','مجلد واحد مرتّب حسب الشركة والقسم',3)}
 ${vs('البحث','flip','تقليب الملفات واحدًا واحدًا','find','بالشركة أو المعدة أو الرقم، خلال ثوانٍ',5)}
 ${vs('الوصول','room','يلزم الحضور إلى مكان الملف','dev','من الكمبيوتر أو الهاتف، للمصرّح لهم فقط',7)}
 ${vs('المراجعة','hand','النقص والتكرار لا يظهران إلا بفحص كل ملف','audit','فحص تلقائي يكشف المكرر والناقص',9)}</div>`},
 
 {ch:0,k:'مثال',t:'البحث عن معاملة اعتماد رؤوس مرشات',type:'html',html:`<div class="lanes">
-${lane('lp','ورقي','بحث يدوي',[['bags','تحديد الكيس أو الملف المحتمل'],['binders','فتح الملفات واحدًا واحدًا'],['pages','تقليب الأوراق'],['again','لم تظهر؟ إعادة البحث من البداية','bad']])}
+${lane('lp','ورقي','بحث يدوي',[['piles','تحديد مكان الملف المحتمل'],['binders','فتح الملفات واحدًا واحدًا'],['pages','تقليب الأوراق'],['again','لم تظهر؟ إعادة البحث من البداية','bad']])}
 ${lane('ld','رقمي','بحث في النظام',[['type',`كتابة رقم المعدة ${num('03-06')}`],['list','ظهور المعاملات المطابقة'],['file','فتح ملف المعاملة'],['done','خلال ثوانٍ','ok']])}</div>`},
 
 {ch:1,k:'الهيكل',t:'فريقان ونظام واحد',type:'html',html:`<div class="org2"><div class="mgr rv" style="--i:2"><small>مدير المشروع</small><b>ملازم عبدالرزاق العبدالرزاق</b><span>هندسة كهربائية</span></div>
@@ -59,7 +59,7 @@ ${lane('ld','رقمي','بحث في النظام',[['type',`كتابة رقم ا
 <div class="tmc rv" style="--i:6"><span class="no">1</span><h3>فريق الإدخال</h3><p>فرز المعاملات القديمة حسب الشركة ونوع المعاملة وإدخالها</p></div>
 <div class="tmc rv" style="--i:8"><span class="no">2</span><h3>فريق التصنيف</h3><p>تصنيف آلي للمعاملة الجديدة فور إدخالها</p></div></div>`},
 
-{ch:1,cls:'vside',bg:['sort.mp4','img/sort.webp'],k:'الفريق 1',t:'فريق الإدخال',lead:'فرز المعاملات حسب الشركة ونوع المعاملة',type:'html',html:`<ol class="stl">${['حصر معاملات آخر 3 سنوات','الفرز حسب الشركة: ملف رئيسي لكل شركة','الفرز حسب نوع المعاملة: ملف فرعي لكل نوع','إدخال كل معاملة في ملف نوعها داخل شركتها'].map((x,i)=>`<li class="rv" style="--i:${i+4}"><span class="no">${i+1}</span><p>${x}</p></li>`).join('')}</ol>
+{ch:1,cls:'vside',bg:['entry.mp4','img/entry.webp'],k:'الفريق 1',t:'فريق الإدخال',lead:'فرز المعاملات حسب الشركة ونوع المعاملة',type:'html',html:`<ol class="stl">${['حصر معاملات آخر 3 سنوات','الفرز حسب الشركة: ملف رئيسي لكل شركة','الفرز حسب نوع المعاملة: ملف فرعي لكل نوع','إدخال كل معاملة في ملف نوعها داخل شركتها'].map((x,i)=>`<li class="rv" style="--i:${i+4}"><span class="no">${i+1}</span><p>${x}</p></li>`).join('')}</ol>
 <div class="tree rv" style="--i:9"><small>هيكل الملفات</small><div><b>الشركة</b>${AR()}<b>نوع المعاملة</b>${AR()}<b>المعاملات</b></div></div>`},
 
 {ch:1,k:'الفريق 2',t:'فريق التصنيف',lead:'تصنيف آلي للمعاملة فور إدخالها',type:'split',gc:'1.4fr .6fr',

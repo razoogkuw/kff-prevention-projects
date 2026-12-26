@@ -1,4 +1,4 @@
-/* عرض فحص التكسيات: الرسومات والتنسيق الخاص في theme.css. مجلد app نسخة من البرنامج نفسه (نفس المواد والبنود والقواعد) بمثال توضيحي */
+/* عرض فحص التكسيات: الرسومات والتنسيق الخاص في theme.css. مجلد app نسخة من البرنامج نفسه (نفس المواد والبنود والقواعد) بمثال توضيحي، يفتح من صفحة المشروع في الواجهة وليس من العرض */
 /* رسم واجهة المبنى التوضيحي: نفس مواد المثال داخل البرنامج. t من 0 إلى 1 للمسح، وt=null رسم ثابت بالألوان */
 const F=(()=>{
 const box=(x,y,w,h,f,s='',r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${s}/>`;
@@ -71,8 +71,8 @@ const D={
 /* المباني الثلاثة: 17 بكسل لكل متر، وخطا 12.2 م و15 م على نفس المقياس */
 const Hs=(()=>{ const g=322,m=17,col=c=>1456-242.7-c*485.3; let s=''; [[9,'#8fa6cc'],[13.5,'#3f5f9f'],[18,N]].forEach(([h,f],i)=>{ const H=h*m,x=col(i)-95,n=Math.round(h/3); s+=`<rect x="${x}" y="${g-H}" width="190" height="${H}" fill="${f}"/>`; for(let r=0;r<n;r++) for(let c=0;c<4;c++) s+=`<rect x="${x+16+c*42}" y="${g-H+14+r*(H/n)}" width="32" height="${H/n-24}" rx="2" fill="${W}" opacity=".85"/>`; });
  for(const [v,c] of [[15,R],[12.2,A]]) s+=`<path d="M0 ${g-v*m}H1456" stroke="${c}" stroke-width="4" stroke-dasharray="14 9"/>`; return S(s+`<path d="M0 ${g+2}H1456" stroke="${Gy}" stroke-width="5"/>`,1456,328); })();
-/* الواجهة: نفس مواد المثال في البرنامج وبنفس أحكامه */
-const FM=[['stone','حجر طبيعي','غير قابل للاشتعال، ولا يحتاج شهادات','ok','مطابق'],['acp','ألواح ACP','شهادة A2 من مختبر مسجل، وعليها ختمه','ok','مطابق'],['fabric','مظلات قماش','لها شهادة، وتلزم موافقة الإطفاء','app','يحتاج موافقة'],['alu','ألواح ألمنيوم','النوع غير محدد: مصمت أو مركّب','inc','ناقص'],['sign','لوحة إعلانية','بلا شهادة، وبلا نتيجة ASTM D635','inc','ناقص'],['wood','بروز خشبي','بروز إنشائي من مادة قابلة للاشتعال','vio','مخالف']];
+/* الواجهة والأحكام في شريحة واحدة: نفس مواد المثال في البرنامج وبنفس أحكامه، وحكم المبنى أشد حكم بين مواده */
+const FM=[['stone','حجر طبيعي','غير قابل للاشتعال، ولا يحتاج شهادات','ok'],['acp','ألواح ACP','شهادة A2 من مختبر مسجل، وعليها ختمه','ok'],['fabric','مظلات قماش','المطلوب: موافقة قوة الإطفاء','app'],['alu','ألواح ألمنيوم','المطلوب: تحديد النوع، مصمت أو مركّب','inc'],['sign','لوحة إعلانية','المطلوب: شهادة، ونتيجة ASTM D635','inc'],['wood','بروز خشبي','ممنوع: بروز إنشائي قابل للاشتعال','vio']];
 const facade=`<svg viewBox="10 70 880 520" aria-hidden="true" focusable="false">${F.building(F.DAY)}${FM.map(([k,,,v],i)=>{const p=F.P[k],[x,y]=p.i||[p.x+p.w/2,p.y+p.h/2];return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="none" stroke="${F.V[v]}" stroke-width="5" rx="4"/><circle cx="${x}" cy="${y}" r="27" fill="${F.V[v]}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+9.5}" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="27" fill="#fff" direction="ltr">${i+1}</text>`;}).join('')}</svg>`;
 
 const ph=(inner,cls='',i=3)=>`<div class="ph ${cls} rv" style="--i:${i}">${inner}</div>`;
@@ -82,12 +82,15 @@ const lane=(cls,name,sub,items)=>`<div class="lane ${cls}"><div class="ln rv"><b
 const vs=(t,p,pt,d,dt,i)=>`<div class="vr rv" style="--i:${i}"><div class="vp">${D[p]}<p>${pt}</p></div><b>${t}</b><div class="vd">${D[d]}<p>${dt}</p></div></div>`;
 const ic=(a)=>`<div class="ics">${a.map(([d,h,p,ref,c],i)=>`<div class="ic rv ${c||''}" style="--i:${i+2}">${D[d]}<div><h3>${h}</h3><p>${p}</p><small>${ref}</small></div></div>`).join('')}</div>`;
 const VI={ok:F.icon('ok',0,0,1),app:F.icon('app',0,0,1),inc:F.icon('inc',0,0,1),vio:F.icon('vio',0,0,1)}, vi=v=>`<svg class="vi" viewBox="-28 -28 56 56" aria-hidden="true">${VI[v]}</svg>`;
+const VD=[['ok','مطابق','مادة غير قابلة للاشتعال، أو شهادة A1 أو A2 من مختبر مسجل وعليها ختمه'],['app','يحتاج موافقة','مادة قابلة للاشتعال معها شهادة'],['inc','ناقص','شهادة أو ختم أو معلومة غير مكتملة'],['vio','مخالف','مختبر غير مسجل، أو بروز قابل للاشتعال، أو تجاوز حد الـ 10%']];
+const verdicts=`<div class="fac"><div class="fd"><div class="bld rv" style="--i:2">${facade}</div><div class="bv v-vio rv" style="--i:14">${vi('vio')}<div><h3>حكم المبنى: مخالف</h3><p>يأخذ المبنى أشد حكم بين مواده</p></div></div></div>
+<div class="vg"><div class="vgh rv" style="--i:3"><span>الحكم ومتى يصدر</span><span>مواد الواجهة والمطلوب من المقاول</span></div>${VD.map(([v,h,d],i)=>`<div class="vgr v-${v} rv" style="--i:${i*2+4}">${vi(v)}<div class="vt"><h3>${h}</h3><p>${d}</p></div><ul>${FM.map((m,k)=>[m,k]).filter(([m])=>m[3]===v).map(([m,k])=>`<li><span class="no">${k+1}</span><div><b>${m[1]}</b><p>${m[2]}</p></div></li>`).join('')}</ul></div>`).join('')}</div></div>`;
 
 const CLAD={
 title:'نظام فحص التكسيات الخارجية — العرض التفاعلي', brand:'فحص التكسيات', logo:'../../assets/mark-navy.png', back:'../../#cladding', pptx:'../../pptx/cladding.pptx', pptxName:'فحص التكسيات الخارجية.pptx',
 foot:'../../assets/kff-emblem.png',
 art:['../../assets/mark-white.png'],
-chapters:['اليدوي والبرنامج','الاشتراطات','البرنامج'],
+chapters:['اليدوي والبرنامج','الاشتراطات','البرنامج','الملحق'],
 slides:[
 {by:['ملازم/ عمر الوهيب','هندسة مدنية'],ch:0,type:'cover',cls:'vcov',bg:['scan.mp4','img/scan.webp'],art:[],org:'قوة الإطفاء العام · قطاع الوقاية · ديسمبر 2026',title:'نظام فحص\nالتكسيات الخارجية',sub:'برنامج على الهاتف يفحص مواد الواجهة ببنود كودات قوة الإطفاء 2020 واشتراطات IBC 2021 المكمّلة',teamLabel:'مقدم من',team:['ملازم **عمر الوهيب** هندسة مدنية']},
 
@@ -109,9 +112,6 @@ ${lane('ld','البرنامج','على الهاتف',[['r1','اختيار الم
  ['prj','البروزات','لا يُسمح ببروز إنشائي من مادة قابلة للاشتعال.','الكتاب 01 · ص 42'],
  ['gap','سد الفراغات','يُسد الفراغ بين بلاطة كل دور والتكسية بنظام مختبر.','الكتاب 05 · ص 313']])},
 
-{ch:1,k:'الارتفاع',t:'ارتفاع المبنى يحدد نوع الاختبار',type:'html',html:`<div class="hg"><div class="hgd rv" style="--i:2">${Hs}<b class="h15">15 م</b><b class="h12">12.2 م</b></div>
-<div class="hgc">${[['حتى 12.2 م','يكفي اختبار كل منتج بشكل منفرد.','الكتاب 05 · 1/4/1'],['من 12.2 إلى 15 م','الكود الكويتي يكتفي باختبار المنتج، وتضيف IBC اختبار النظام لألواح ACP.','IBC 1406'],['أعلى من 15 م','يلزم نجاح النظام كاملًا في اختبار مثل BS 8414 أو NFPA 285.','الكتاب 05 · 1/4/2']].map(([h,p,r],i)=>`<div class="hc3 rv" style="--i:${i*2+4}"><h3>${h}</h3><p>${p}</p><small>${r}</small></div>`).join('')}</div></div>`},
-
 {ch:1,k:'IBC 2021 · مكمّل للكود الكويتي',t:'اشتراطات إضافية من IBC',type:'html',html:ic([
  ['ten','حد الـ 10%','لا تتجاوز التكسيات القابلة للاشتعال 10% من مساحة الجدار، عند مسافة فصل للحريق 1.52 م أو أقل.','IBC 1405.1.1'],
  ['acp','ألواح ACP','فوق 12.2 م يلزم اختبار النظام NFPA 285.','IBC 1406'],
@@ -120,30 +120,28 @@ ${lane('ld','البرنامج','على الهاتف',[['r1','اختيار الم
  ['sgn','اللوحات الإعلانية','البلاستيك يجتاز ASTM D635، ولا يزيد الوجه الواحد على 18.6 م².','IBC H107'],
  ['info','ملاحظة','اشتراطات IBC غير ملزمة في الكويت إلا إذا اعتمدتها قوة الإطفاء.','قرار الإدارة','solid']])},
 
-{ch:2,k:'الفكرة',t:'واجهة واحدة، ولكل مادة حكمها',type:'html',html:`<div class="fac"><div class="fd rv" style="--i:2">${facade}</div><ol class="fl">${FM.map(([,n,d,v,s],i)=>`<li class="rv v-${v}" style="--i:${i*2+4}"><span class="no">${i+1}</span><div><h3>${n}</h3><p>${d}</p></div><em>${s}</em></li>`).join('')}</ol></div>`,src:'مبنى توضيحي، والأحكام ناتجة من البرنامج نفسه'},
-
 {ch:2,k:'الخطوات',t:'الفحص بثلاث خطوات من الهاتف',type:'html',html:`<div class="p3">${[['step1','بيانات المبنى','الارتفاع والأدوار والارتداد'],['step2','المواد والشهادات','حكم فوري لكل مادة'],['step3','النتيجة','الحكم والمطلوب من المقاول']].map(([n,h,d],i)=>(i?`<div class="aw rv" style="--i:${i*4+2}">${AR()}</div>`:'')+`<figure class="rv" style="--i:${i*4+3}"><div class="ph sm"><button type="button" data-zoom aria-label="تكبير الصورة"><img src="img/${n}.webp" alt="${h}"></button></div><figcaption><span class="no">${i+1}</span><div><h3>${h}</h3><p>${d}</p></div></figcaption></figure>`).join('')}</div>`},
-
-{ch:2,cls:'phs',k:'البرنامج',t:'جرّب البرنامج من داخل العرض',lead:'يعمل على الهاتف، وقواعده وبنوده محفوظة داخله',type:'html',html:ph(`<div class="scr"><iframe src="app/" title="نموذج فحص التكسيات" loading="eager"></iframe></div>`)+`<div class="pts">${[['ابدأ بالمثال','مبنى تجاري فيه ست مواد، والحكم ظاهر لكل مادة.'],['غيّر أي معلومة','مثل درجة الشهادة أو المختبر، ويتغير الحكم مباشرة.'],['أو أنشئ فحصًا جديدًا','بيانات المبنى، ثم المواد، ثم النتيجة.']].map(([h,d],i)=>`<div class="card rv" style="--i:${i*2+5}"><span class="no">${i+1}</span><div><h3>${h}</h3><p>${d}</p></div></div>`).join('')}</div>`,src:'نموذج توضيحي لا يحفظ أي بيانات، اضغط عليه للتجربة'},
-
-{ch:2,cls:'phs',k:'النتيجة',t:'حكم واضح، والمطلوب من المقاول جاهز',type:'html',html:pim('need','قائمة المطلوب من المقاول في البرنامج')+`<div class="vds">${[['ok','مطابق','مادة غير قابلة للاشتعال، أو شهادة A1 أو A2 من مختبر مسجل وعليها ختمه.'],['app','يحتاج موافقة','مادة قابلة للاشتعال معها شهادة.'],['inc','ناقص','شهادة أو ختم أو معلومة غير مكتملة.'],['vio','مخالف','مختبر غير مسجل، أو بروز قابل للاشتعال، أو تجاوز حد الـ 10%.']].map(([v,h,d],i)=>`<div class="vd1 v-${v} rv" style="--i:${i*2+4}">${vi(v)}<div><h3>${h}</h3><p>${d}</p></div></div>`).join('')}</div>`,note:'حكم المبنى هو أشد حكم بين مواده، والتقرير يُنسخ كنص'},
-
-{ch:2,cls:'phs',k:'المرجعية',t:'مع كل حكم رقم البند ونصه',lead:'الضغط على أي بند يفتح نصه ورقم صفحته في الكتاب',type:'html',html:pim('clause','نص البند داخل البرنامج')+`<div class="nums">${[['24','بندًا','من كودات قوة الإطفاء 2020'],['14','بندًا','مكمّلًا من IBC 2021، ومعلّمًا بكلمة IBC'],['38','مادة','مصنّفة في مكتبة المواد']].map(([n,u,d],i)=>`<div class="rv" style="--i:${i*2+4}"><b data-count="${n}">${n}</b><h3>${u}</h3><p>${d}</p></div>`).join('')}</div>`,note:'القواعد ثابتة داخل البرنامج: نفس المدخلات تعطي نفس الحكم',noteCls:'soft'},
 
 {ch:2,cls:'phs',k:'في الموقع بدون شهادات',t:'التعرف على نوع الألمنيوم',lead:'من حافة اللوح ولون القلب والسماكة وصوت الطرق',type:'html',html:pim('alu','التعرف على الألمنيوم داخل البرنامج')+`<div class="als">${[['cs','مصمت','طبقة واحدة، وصوت الطرق رنين معدني.','غير قابل للاشتعال','ok'],['cc','مركّب ACP','طبقتان بينهما قلب، والقلب الغامق غالبًا PE قابل للاشتعال.','يحتاج شهادة','inc'],['ch','خلايا سداسية','وجهان بينهما خلايا ألمنيوم، والسماكة أكبر.','يحتاج شهادة','inc']].map(([d,h,p,e,v],i)=>`<div class="al v-${v} rv" style="--i:${i*2+4}">${D[d]}<h3>${h}</h3><p>${p}</p><em>${e}</em></div>`).join('')}</div>`,note:'إلى أن يُحسم النوع يُعامل كقابل للاشتعال، وتُطلب الشهادات',noteCls:'warn'},
 
-{ch:2,type:'end',title:'فحص موحّد لكل واجهة، وحكم مبني على الكود',sub:'بيانات المبنى، ثم المواد والشهادات، ثم الحكم والمطلوب من المقاول',org:'النتيجة'}
+{ch:2,cls:'vrd',k:'النتيجة',t:'حكم واضح، والمطلوب من المقاول جاهز',lead:'واجهة واحدة، ولكل مادة حكمها',type:'html',html:verdicts,src:'مبنى توضيحي، والأحكام ناتجة من البرنامج نفسه'},
+
+{ch:2,cls:'phs',k:'المرجعية',t:'مع كل حكم رقم البند ونصه',lead:'الضغط على أي بند يفتح نصه ورقم صفحته في الكتاب',type:'html',html:pim('clause','نص البند داخل البرنامج')+`<div class="nums">${[['24','بندًا','من كودات قوة الإطفاء 2020'],['14','بندًا','مكمّلًا من IBC 2021، ومعلّمًا بكلمة IBC'],['38','مادة','مصنّفة في مكتبة المواد']].map(([n,u,d],i)=>`<div class="rv" style="--i:${i*2+4}"><b data-count="${n}">${n}</b><h3>${u}</h3><p>${d}</p></div>`).join('')}</div>`,note:'القواعد ثابتة داخل البرنامج: نفس المدخلات تعطي نفس الحكم',noteCls:'soft'},
+
+{ch:2,type:'end',title:'فحص موحّد لكل واجهة، وحكم مبني على الكود',sub:'بيانات المبنى، ثم المواد والشهادات، ثم الحكم والمطلوب من المقاول',org:'النتيجة'},
+
+{ch:3,k:'ملحق',t:'ارتفاع المبنى يحدد نوع الاختبار',type:'html',html:`<div class="hg"><div class="hgd rv" style="--i:2">${Hs}<b class="h15">15 م</b><b class="h12">12.2 م</b></div>
+<div class="hgc">${[['حتى 12.2 م','يكفي اختبار كل منتج بشكل منفرد.','الكتاب 05 · 1/4/1'],['من 12.2 إلى 15 م','الكود الكويتي يكتفي باختبار المنتج، وتضيف IBC اختبار النظام لألواح ACP.','IBC 1406'],['أعلى من 15 م','يلزم نجاح النظام كاملًا في اختبار مثل BS 8414 أو NFPA 285.','الكتاب 05 · 1/4/2']].map(([h,p,r],i)=>`<div class="hc3 rv" style="--i:${i*2+4}"><h3>${h}</h3><p>${p}</p><small>${r}</small></div>`).join('')}</div></div>`}
 ]};
 DECK(CLAD);
 /* اسم مقدّم كل شريحة وتخصصه أعلى اليسار: الحقل by على أول شريحة لكل مقدّم، ويستمر حتى المقدّم التالي (طلب عبدالرزاق 25 ديسمبر) */
 { let by=null; document.querySelectorAll('.sc').forEach((el,i)=>{ by=CLAD.slides[i].by||by;
   if(by){ const b=document.createElement('div'); b.className='by'; ['b','small'].forEach((t,k)=>{ const x=document.createElement(t); x.textContent=by[k]; b.append(x); }); el.prepend(b); } }); }
 
-/* فيديو الخلفية يعمل والشريحة معروضة فقط، ونموذج البرنامج يبدأ عند فتح شريحته */
+/* فيديو الخلفية يعمل والشريحة معروضة فقط */
 const els=[...document.querySelectorAll('.sc')];
 els.forEach((el,i)=>{ const s=CLAD.slides[i]; if(s.cls) el.classList.add(s.cls); if(!s.bg) return;
   const b=document.createElement('div'); b.className='vbg'; b.innerHTML=`<video muted loop playsinline preload="metadata" poster="${s.bg[1]}" src="${s.bg[0]}" aria-hidden="true" tabindex="-1"></video><i class="sh1"></i><i class="sh2"></i>`; el.prepend(b); });
-const sync=el=>{ const on=el.classList.contains('on'); el.querySelectorAll('.vbg video').forEach(v=>{ v.muted=true; on?v.play().catch(()=>{}):v.pause(); });
-  const f=el.querySelector('.scr iframe'); if(f&&on){ const go=()=>{ try{ f.contentWindow.demo&&f.contentWindow.demo(); }catch(_){} }; f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentWindow.demo?go():f.addEventListener('load',go,{once:true}); } };
+const sync=el=>{ const on=el.classList.contains('on'); el.querySelectorAll('.vbg video').forEach(v=>{ v.muted=true; on?v.play().catch(()=>{}):v.pause(); }); };
 els.forEach(el=>{ let was=el.classList.contains('on'); if(was) sync(el); new MutationObserver(()=>{ const on=el.classList.contains('on'); if(on!==was){ was=on; sync(el); } }).observe(el,{attributes:true,attributeFilter:['class']}); });
 })();
